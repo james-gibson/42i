@@ -1,0 +1,590 @@
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import {
+  SITE,
+  countsOf,
+  loadLedger,
+  targetStatus,
+} from './ledger.mjs'
+
+const root = process.cwd()
+const dist = join(root, 'dist')
+
+const esc = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[c])
+
+const href = (path = '') => `${SITE.base}${String(path).replace(/^\//, '')}`
+const absolute = (path = '') => `${SITE.origin}${href(path)}`
+const short = (commit) => (commit ? commit.slice(0, 12) : '—')
+const commitUrl = (repo, commit) => `${repo.replace(/\.git$/, '')}/commit/${commit}`
+const repoName = (repo) => repo.replace(/\.git$/, '').replace(/\/$/, '').split('/').pop()
+
+const { targets, versions, errors } = loadLedger(root)
+if (errors.length) {
+  console.error('ledger: refusing to build')
+  for (const error of errors) console.error(`  ! ${error}`)
+  process.exit(1)
+}
+
+targets.sort((a, b) => a.id.localeCompare(b.id))
+const counts = countsOf(versions, targets)
+const targetStates = new Map(targets.map((target) => [target.id, targetStatus(target, versions)]))
+const generated = new Date().toISOString()
+
+function badge(state) {
+  return `<span class="badge badge-${esc(state)}">${esc(state)}</span>`
+}
+
+function table(caption, headers, rows) {
+  return `<div class="table-wrap"><table><caption class="sr-only">${esc(caption)}</caption><thead><tr>${headers
+    .map((header) => `<th scope="col">${header}</th>`)
+    .join('')}</tr></thead><tbody>${rows
+    .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`)
+    .join('')}</tbody></table></div>`
+}
+
+function layout({ title, description, path, body }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(absolute(path))}">
+<link rel="stylesheet" href="${href('assets/styles.css')}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="${href()}" aria-label="42i home">42i</a>
+  <nav aria-label="Site">
+    <a href="${href('contract/')}">Contract</a>
+    <a href="${href('ledger.json')}">ledger.json</a>
+    <a href="${SITE.repo}">GitHub</a>
+    <a href="${SITE.coordinate}">le.gume</a>
+  </nav>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="site-footer">
+  <p>The ledger checks receipts and pins; it does not run Lean. A receipt is evidence, not a proof by itself.</p>
+  <p>Built ${esc(generated.slice(0, 10))} · <a href="${SITE.repo}">source</a> · <a href="${href('llms.txt')}">llms.txt</a></p>
+</footer>
+</body>
+</html>
+`
+}
+
+function targetCard(target) {
+  const status = targetStates.get(target.id)
+  const by = status.by.length
+    ? ` <span class="by">Recorded by ${status.by
+        .map((id) => `<a href="${href(`versions/${id}/`)}">${esc(id)}</a>`)
+        .join(', ')}.</span>`
+    : ''
+  return `<article class="target" id="target-${esc(target.id)}">
+  <div class="target-head">
+    <p class="kicker">Target</p>
+    ${badge(status.state)}
+  </div>
+  <h3>${esc(target.title)}</h3>
+  <p>${esc(target.statement)}</p>
+  <p class="label">Intended Lean statement — not checked until a version pins it</p>
+  <pre><code>${esc(target.formal)}</code></pre>
+  <p class="meta">Open lemmas on this route: ${target.open_lemmas
+    .map((lemma) => `<code>${esc(lemma)}</code>`)
+    .join(' · ')}</p>
+  <p class="meta">Spec: <a href="${href(target.spec.path)}">${esc(target.spec.path)}</a> <span class="hash">${esc(
+    target.spec.sha256,
+  )}</span></p>
+  <p class="note">${esc(target.note)}${by}</p>
+</article>`
+}
+
+function versionRow(version) {
+  return [
+    `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a>`,
+    esc(version.title),
+    `<code>${esc(version.theorem.name)}</code>`,
+    `<a href="${commitUrl(version.proof.repo, version.proof.commit)}"><code>${esc(
+      short(version.proof.commit),
+    )}</code></a>`,
+    esc(version.date),
+  ]
+}
+
+function conditionalRow(version) {
+  return [
+    `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a>`,
+    esc(version.title),
+    version.hypotheses.map((hypothesis) => `<code>${esc(hypothesis)}</code>`).join(' '),
+    `<a href="${commitUrl(version.proof.repo, version.proof.commit)}"><code>${esc(
+      short(version.proof.commit),
+    )}</code></a>`,
+    esc(version.date),
+  ]
+}
+
+function retractedRow(version) {
+  return [
+    `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a>`,
+    esc(version.title),
+    esc(version.reason),
+    esc(version.retracted_at.slice(0, 10)),
+  ]
+}
+
+function empty(message) {
+  return `<p class="empty">${message}</p>`
+}
+
+const verified = versions.filter((version) => version.status === 'verified')
+const conditional = versions.filter((version) => version.status === 'conditional')
+const retracted = versions.filter((version) => version.status === 'retracted')
+
+const specPaths = [...new Set([
+  ...targets.map((target) => target.spec.path),
+  ...versions.map((version) => version.spec.path),
+])].sort()
+
+const homeBody = `<section class="hero">
+  <p class="kicker">42i · verified versions</p>
+  <h1>Formal versions, with receipts.</h1>
+  <p class="lead">${esc(SITE.tagline)} A version is listed as verified only when a pinned Lean
+  build produces a receipt: the build passes, <code>sorry</code> is zero, the axioms are within
+  Lean's three standard ones, and the theorem statement hashes to the value in the record. The
+  check lives here; the proof lives in another repository.</p>
+  <dl class="stats">
+    <div><dt>Verified</dt><dd>${counts.verified}</dd></div>
+    <div><dt>Conditional</dt><dd>${counts.conditional}</dd></div>
+    <div><dt>Targets proved</dt><dd>${counts.proved}<span class="of"> / ${counts.targets}</span></dd></div>
+  </dl>
+</section>
+
+<section id="targets" class="band">
+  <div class="section-head">
+    <h2>The target</h2>
+    <p>The claim the versions are measured against. Its status is derived, never authored.</p>
+  </div>
+  ${targets.length ? targets.map(targetCard).join('\n') : empty('No target is recorded.')}
+</section>
+
+<section id="verified" class="band">
+  <div class="section-head">
+    <h2>Verified versions</h2>
+    <p>Unconditional: no open hypotheses, zero <code>sorry</code>, four checks in agreement.</p>
+  </div>
+  ${
+    verified.length
+      ? table('Verified versions', ['Version', 'Title', 'Theorem', 'Proof commit', 'Date'], verified.map(versionRow))
+      : empty('No verified versions yet. A version appears here only after <code>add-version</code> accepts a receipt with <code>status: verified</code>, zero <code>sorry</code>, and the standard axioms.')
+  }
+</section>
+
+<section id="conditional" class="band">
+  <div class="section-head">
+    <h2>Conditional versions</h2>
+    <p>A machine-checked theorem with named hypotheses. It proves the conditional statement,
+    not the target.</p>
+  </div>
+  ${
+    conditional.length
+      ? table(
+          'Conditional versions',
+          ['Version', 'Title', 'Hypotheses', 'Proof commit', 'Date'],
+          conditional.map(conditionalRow),
+        )
+      : empty('No conditional versions yet. A conditional version names the hypotheses its theorem takes, such as <code>H_pos</code> and <code>H_cal</code>.')
+  }
+</section>
+
+${
+  retracted.length
+    ? `<section id="retracted" class="band">
+  <div class="section-head">
+    <h2>Retracted versions</h2>
+    <p>Kept for history. A retraction is a decision with a reason, not a deletion.</p>
+  </div>
+  ${table('Retracted versions', ['Version', 'Title', 'Reason', 'Retracted'], retracted.map(retractedRow))}
+</section>`
+    : ''
+}
+
+<section id="verified-means" class="band split">
+  <div>
+    <h2>What “verified” means</h2>
+    <p>A version is a record plus a receipt. Four checks must agree before the record can say
+    <code>verified</code>:</p>
+    <ol class="checks">
+      <li><strong>Pinned inputs.</strong> The proof repository, commit, toolchain and mathlib
+      commit are fixed in the record.</li>
+      <li><strong>The build passes.</strong> The receipt says <code>build: pass</code> and carries
+      the run URL that produced it.</li>
+      <li><strong>No escape hatch.</strong> <code>sorry_count</code> is zero, and every axiom is
+      within Lean's three standard ones.</li>
+      <li><strong>The statement is pinned.</strong> The Lean text hashes to
+      <code>statement_sha256</code>; the fingerprint covers the whole record.</li>
+    </ol>
+    <p><a href="${href('contract/')}">The full verification contract</a> names the fields, the
+    statuses, and what the guard cannot check.</p>
+  </div>
+  <aside class="aside">
+    <h3>The brief</h3>
+    <p>The formal work targets the 42i brief. Each version pins a snapshot, so a later edit to
+    the live brief does not rewrite what was verified.</p>
+    <ul class="links">
+      ${specPaths.map((path) => `<li><a href="${href(path)}">${esc(path)}</a></li>`).join('')}
+    </ul>
+    <h3>Read with it</h3>
+    <ul class="links">
+      <li><a href="${SITE.coordinate}">A coordinate, not a proof</a> — what 42i measures, and what stays open.</li>
+      <li><a href="${SITE.reading}">Pearl</a> — the rotation reading, re-run in one request.</li>
+    </ul>
+  </aside>
+</section>
+
+<section id="not" class="band">
+  <div class="section-head">
+    <h2>What it does not mean</h2>
+  </div>
+  <p>A verified version proves its recorded Lean statement under its pinned toolchain. It does not
+  prove the Riemann hypothesis unless the statement is the target's, the version carries no open
+  hypotheses, and the target's own status says <code>proved</code>. A conditional version is a
+  formal result about a conditional statement; it is not a proof of RH. This ledger will not say
+  otherwise, whatever a commit message claims.</p>
+  <p class="meta">The guard is the gate: <code>npm run build</code> runs the ledger checks and then
+  the site checks. A record that cannot defend its receipt stops the deploy.</p>
+</section>
+
+<section id="add" class="band">
+  <div class="section-head">
+    <h2>Add a version</h2>
+    <p>The proof repository's CI produces a candidate receipt. This repository records it, verifies
+    the internal consistency, and publishes it.</p>
+  </div>
+  <pre><code>node scripts/add-version.mjs path/to/receipt.json
+npm run build</code></pre>
+  <p>The script computes the spec and statement hashes, refuses to overwrite an existing version,
+  and writes <code>receipts/&lt;id&gt;.json</code> and <code>versions/&lt;id&gt;.json</code>. It
+  refuses <code>verified</code> when a hypothesis is present, <code>sorry</code> is non-zero, the
+  build failed, or an axiom is outside the allowlist. See the <a href="${href('contract/')}">contract</a>
+  for the field list.</p>
+</section>`
+
+const contractBody = `<article class="prose">
+  <p class="kicker">Contract</p>
+  <h1>What a verified version is</h1>
+  <p class="lead">This repository owns the ledger, not the Lean development. A version is a record
+  plus a receipt. The record pins the inputs; the receipt is the evidence a build produced them.
+  The guard checks that the two agree and that every hash matches. It does not run Lean.</p>
+
+  <h2>The record</h2>
+  <p>Each file in <code>versions/</code> is immutable once published. Its fields:</p>
+  <div class="table-wrap"><table>
+    <caption class="sr-only">Version record fields</caption>
+    <thead><tr><th scope="col">Field</th><th scope="col">What it pins</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code>, <code>date</code>, <code>title</code>, <code>summary</code></td><td>the label and the one-paragraph claim</td></tr>
+      <tr><td><code>status</code></td><td><code>verified</code>, <code>conditional</code>, or <code>retracted</code></td></tr>
+      <tr><td><code>spec</code></td><td>the brief snapshot and its SHA-256</td></tr>
+      <tr><td><code>proof</code></td><td>repository, commit, file, Lean toolchain, mathlib commit</td></tr>
+      <tr><td><code>theorem</code></td><td>the Lean name, the exact statement text, and its hash</td></tr>
+      <tr><td><code>checks</code></td><td>build result, <code>sorry</code> count, axioms, allowed axioms, run URL, command, timestamp, receipt hash</td></tr>
+      <tr><td><code>hypotheses</code></td><td>the named hypotheses the theorem takes</td></tr>
+      <tr><td><code>fingerprint</code></td><td>SHA-256 over the canonical record, receipt hash included</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The checks</h2>
+  <div class="table-wrap"><table>
+    <caption class="sr-only">What the guard checks</caption>
+    <thead><tr><th scope="col">Check</th><th scope="col">It refuses</th></tr></thead>
+    <tbody>
+      <tr><td>Spec hash</td><td>a version whose brief snapshot changed</td></tr>
+      <tr><td>Build</td><td>a version whose receipt says the build failed</td></tr>
+      <tr><td><code>sorry_count</code></td><td>any <code>sorry</code> in a verified or conditional version</td></tr>
+      <tr><td>Axioms</td><td>anything outside <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; <code>sorryAx</code> always</td></tr>
+      <tr><td>Statement hash</td><td>a record whose statement text does not hash to its pin</td></tr>
+      <tr><td>Receipt</td><td>a receipt that disagrees with the record, or a record whose receipt hash changed</td></tr>
+      <tr><td>Fingerprint</td><td>any edit to a published record</td></tr>
+      <tr><td>Status rules</td><td><code>verified</code> with hypotheses; <code>conditional</code> without them; a retraction without a reason</td></tr>
+      <tr><td>Target</td><td>a version that targets a statement other than the target's</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The statuses</h2>
+  <div class="table-wrap"><table>
+    <caption class="sr-only">Version statuses</caption>
+    <thead><tr><th scope="col">Status</th><th scope="col">What it claims</th></tr></thead>
+    <tbody>
+      <tr><td>${badge('verified')}</td><td>The build passes, no <code>sorry</code>, axioms within the allowlist, and the theorem has no open hypotheses.</td></tr>
+      <tr><td>${badge('conditional')}</td><td>The same checks pass, but the theorem takes named hypotheses. It proves a conditional statement, not the target.</td></tr>
+      <tr><td>${badge('retracted')}</td><td>Kept for history with a reason and a timestamp. A retraction does not delete the evidence.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The fingerprint</h2>
+  <p>The fingerprint is a SHA-256 over the canonical JSON of the record, with the fingerprint field
+  removed and the receipt hash included. Change a commit, a statement, an axiom, a timestamp, or a
+  byte of the receipt, and the fingerprint no longer matches. The site prints it on every version
+  page; <code>ledger.json</code> carries it too.</p>
+
+  <h2>The target rule</h2>
+  <p>A target is a claim with an intended Lean statement. Its status is computed from the versions:
+  <strong>proved</strong> only when a <code>verified</code> version targets it, carries no
+  hypotheses, and pins the same statement hash; <strong>conditional</strong> when a conditional
+  version targets it; <strong>unproved</strong> otherwise. No one edits the target's status.</p>
+
+  <h2>What the guard cannot check</h2>
+  <p>It cannot re-run Lean, audit mathlib, or know that the recorded statement is the theorem you
+  meant. The receipt's <code>run_url</code> is the external witness, and the pinned commit and
+  toolchain are what make a re-run possible. The guard enforces that the receipt and the record
+  agree; a human or CI still has to produce the receipt.</p>
+
+  <h2>Add a version</h2>
+  <pre><code>node scripts/add-version.mjs path/to/receipt.json
+npm run build</code></pre>
+  <p>The candidate carries the same fields as the record, minus the fingerprint and the receipt
+  hash. The script fills the spec and statement hashes, refuses an existing id, writes the receipt
+  and the record, and validates both. A failed validation deletes both files.</p>
+
+  <h2>What a verified version is not</h2>
+  <p>It is not a proof of the Riemann hypothesis by itself, and this site never labels it one. The
+  target's status is the only place that claim can appear, and only when the formal conditions are
+  met.</p>
+
+  <p class="back"><a href="${href()}">← All versions</a></p>
+</article>`
+
+function versionPage(version) {
+  const target = version.target ? targets.find((candidate) => candidate.id === version.target) : null
+  const mathlib = version.proof.mathlib
+    ? `<a href="https://github.com/leanprover-community/mathlib4/commit/${esc(version.proof.mathlib)}"><code>${esc(
+        short(version.proof.mathlib),
+      )}</code></a>`
+    : '<span class="muted">none</span>'
+  const hypotheses = version.hypotheses.length
+    ? `<ul class="chips">${version.hypotheses
+        .map((hypothesis) => `<li><code>${esc(hypothesis)}</code></li>`)
+        .join('')}</ul>`
+    : '<p>None. This version is unconditional.</p>'
+  const targetLine = target
+    ? `<p class="meta">Target: <a href="${href()}#target-${esc(target.id)}">${esc(target.title)}</a> — ${badge(
+        targetStates.get(target.id).state,
+      )}</p>`
+    : ''
+  return `<article class="prose version">
+  <p class="kicker">Version ${esc(version.id)} · ${esc(version.date)}</p>
+  <h1>${esc(version.title)}</h1>
+  <p class="lead">${esc(version.summary)}</p>
+  <p>${badge(version.status)} ${targetLine}</p>
+
+  <h2>The theorem</h2>
+  <p class="label">Pinned Lean statement</p>
+  <pre><code>${esc(version.theorem.statement)}</code></pre>
+  <p class="meta">Name: <code>${esc(version.theorem.name)}</code> · Statement hash:
+  <span class="hash">${esc(version.theorem.statement_sha256)}</span></p>
+
+  <h2>Pins</h2>
+  ${table('Proof pins', ['What', 'Value'], [
+    ['Spec', `<a href="${href(version.spec.path)}">${esc(version.spec.path)}</a><br><span class="hash">${esc(version.spec.sha256)}</span>`],
+    ['Repository', `<a href="${esc(version.proof.repo)}">${esc(version.proof.repo)}</a>`],
+    ['Commit', `<a href="${commitUrl(version.proof.repo, version.proof.commit)}"><code>${esc(version.proof.commit)}</code></a>`],
+    ['File', `<code>${esc(version.proof.path)}</code>`],
+    ['Toolchain', `<code>${esc(version.proof.toolchain)}</code>`],
+    ['Mathlib', mathlib],
+  ])}
+
+  <h2>Checks</h2>
+  ${table('Build checks', ['Check', 'Value'], [
+    ['Build', `<code>${esc(version.checks.build)}</code>`],
+    ['Sorry count', `<code>${esc(version.checks.sorry_count)}</code>`],
+    ['Axioms', version.checks.axioms.length ? version.checks.axioms.map((axiom) => `<code>${esc(axiom)}</code>`).join(' ') : '<span class="muted">none</span>'],
+    ['Allowed', version.checks.allowed_axioms.map((axiom) => `<code>${esc(axiom)}</code>`).join(' ')],
+    ['Run', `<a href="${esc(version.checks.run_url)}">${esc(version.checks.run_url)}</a>`],
+    ['Built at', `<code>${esc(version.checks.built_at)}</code>`],
+    ['Command', `<code>${esc(version.checks.command)}</code>`],
+  ])}
+
+  <h2>Hypotheses</h2>
+  ${hypotheses}
+
+  <h2>Receipt and fingerprint</h2>
+  <p>Receipt: <a href="${href(`receipts/${version.id}.json`)}"><code>receipts/${esc(version.id)}.json</code></a>
+  · SHA-256 <span class="hash">${esc(version.checks.receipt_sha256)}</span></p>
+  <p>Fingerprint: <span class="hash">${esc(version.fingerprint)}</span></p>
+
+  <h2>Reproduce</h2>
+  <p>The receipt was produced by the pinned repository. Re-run the same command at the same commit
+  and compare the statement hash and the receipt:</p>
+  <pre><code>git clone ${esc(version.proof.repo)}
+cd ${esc(repoName(version.proof.repo))}
+git checkout ${esc(version.proof.commit)}
+${esc(version.checks.command)}</code></pre>
+  <p>The ledger cannot run this for you; the <a href="${esc(version.checks.run_url)}">run URL</a>
+  is the external witness.</p>
+
+  <h2>What would invalidate this version</h2>
+  <ul>
+    <li>A different proof commit, toolchain, or mathlib commit.</li>
+    <li>A change to the pinned statement, or a receipt that no longer hashes to its pin.</li>
+    <li>A re-run that reports a non-zero <code>sorry</code> count or an axiom outside the allowlist.</li>
+    <li>A verdict that the statement is not the one the target names.</li>
+  </ul>
+
+  <p class="back"><a href="${href()}">← All versions</a></p>
+</article>`
+}
+
+// --- write dist -----------------------------------------------------------
+rmSync(dist, { recursive: true, force: true })
+mkdirSync(join(dist, 'assets'), { recursive: true })
+mkdirSync(join(dist, 'contract'), { recursive: true })
+mkdirSync(join(dist, 'specs'), { recursive: true })
+mkdirSync(join(dist, 'receipts'), { recursive: true })
+
+for (const path of specPaths) {
+  const source = join(root, path)
+  if (existsSync(source)) cpSync(source, join(dist, path))
+}
+for (const version of versions) {
+  const source = join(root, 'receipts', `${version.id}.json`)
+  if (existsSync(source)) cpSync(source, join(dist, 'receipts', `${version.id}.json`))
+}
+
+writeFileSync(
+  join(dist, 'index.html'),
+  layout({
+    title: SITE.title,
+    description: SITE.description,
+    path: '',
+    body: homeBody,
+  }),
+  'utf8',
+)
+
+writeFileSync(
+  join(dist, 'contract', 'index.html'),
+  layout({
+    title: `The verification contract · ${SITE.name}`,
+    description:
+      'The record, the receipt, the fingerprint, and what the 42i ledger checks before it calls a version verified.',
+    path: 'contract/',
+    body: contractBody,
+  }),
+  'utf8',
+)
+
+for (const version of versions) {
+  mkdirSync(join(dist, 'versions', version.id), { recursive: true })
+  writeFileSync(
+    join(dist, 'versions', version.id, 'index.html'),
+    layout({
+      title: `${version.id} — ${version.title} · ${SITE.name}`,
+      description: version.summary,
+      path: `versions/${version.id}/`,
+      body: versionPage(version),
+    }),
+    'utf8',
+  )
+}
+
+writeFileSync(
+  join(dist, '404.html'),
+  layout({
+    title: `Not found · ${SITE.name}`,
+    description: 'That route is not in the ledger.',
+    path: '404.html',
+    body: `<section class="prose"><p class="kicker">404</p><h1>That route is not in the ledger.</h1>
+<p><a href="${href()}">Back to the versions</a></p></section>`,
+  }),
+  'utf8',
+)
+
+writeFileSync(join(dist, '.nojekyll'), '')
+writeFileSync(
+  join(dist, 'robots.txt'),
+  ['User-agent: *', 'Allow: /', '', `Sitemap: ${absolute('sitemap.xml')}`, ''].join('\n'),
+  'utf8',
+)
+
+const routes = ['', 'contract/', ...versions.map((version) => `versions/${version.id}/`)]
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...routes.map((route) => `  <url><loc>${absolute(route)}</loc></url>`),
+  '</urlset>',
+  '',
+].join('\n')
+writeFileSync(join(dist, 'sitemap.xml'), sitemap, 'utf8')
+
+const ledger = {
+  schema: 1,
+  site: SITE.title,
+  generated,
+  counts,
+  targets: targets.map((target) => ({ ...target, status: targetStates.get(target.id) })),
+  versions,
+}
+writeFileSync(join(dist, 'ledger.json'), `${JSON.stringify(ledger, null, 2)}\n`, 'utf8')
+
+const llms = [
+  `# ${SITE.title}`,
+  '',
+  `> ${SITE.description}`,
+  '',
+  `Live: ${absolute()}`,
+  `Repo: ${SITE.repo}`,
+  `Ledger: ${absolute('ledger.json')}`,
+  `Contract: ${absolute('contract/')}`,
+  '',
+  '## Rule',
+  '',
+  'A version is verified only when a pinned Lean build produces a receipt: the build passes,',
+  '`sorry_count` is zero, every axiom is within propext / Classical.choice / Quot.sound, the',
+  'theorem statement hashes to the pinned value, and the receipt and the record agree. A',
+  'conditional version proves a theorem with named hypotheses; it is not a proof of the target.',
+  '',
+  '## Target',
+  '',
+  ...targets.map((target) => {
+    const state = targetStates.get(target.id)
+    return `- ${target.title} (${state.state}): ${target.statement} — ${absolute()}#target-${target.id}`
+  }),
+  '',
+  '## Versions',
+  '',
+  ...(versions.length
+    ? versions.map(
+        (version) =>
+          `- ${version.id} — ${version.title} (${version.status}; theorem ${version.theorem.name}; ${absolute(
+            `versions/${version.id}/`,
+          )})`,
+      )
+    : ['- None recorded yet.']),
+  '',
+  '## Contract',
+  '',
+  `- [What a verified version is](${absolute('contract/')}): the record, the receipt, the fingerprint, and the checks.`,
+  '',
+  '## Commands',
+  '',
+  '    node scripts/add-version.mjs path/to/receipt.json',
+  '    npm run build',
+  '',
+].join('\n')
+writeFileSync(join(dist, 'llms.txt'), llms, 'utf8')
+
+writeFileSync(join(dist, 'assets', 'styles.css'), readFileSync(join(root, 'src', 'styles.css')), 'utf8')
+
+console.log(
+  `build: ${counts.verified} verified, ${counts.conditional} conditional, ${counts.retracted} retracted, ${counts.targets} target(s) — ${versions.length} version(s)`,
+)

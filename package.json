@@ -1,0 +1,16 @@
+{
+  "name": "42i",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A ledger of verified versions of the 42i formal proof.",
+  "homepage": "https://james-gibson.github.io/42i/",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs",
+    "add-version": "node scripts/add-version.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

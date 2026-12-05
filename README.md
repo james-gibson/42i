@@ -1,0 +1,87 @@
+# 42i — verified versions
+
+A dedicated GitHub Pages deploy for the 42i formal proof effort. It tracks **versions**, not
+prose: each version pins a Lean repository, commit, toolchain, mathlib commit and theorem
+statement, and carries a receipt that the build passed, `sorry` is zero, and the axioms are within
+Lean's three standard ones.
+
+Live: <https://james-gibson.github.io/42i/> · Repo: `james-gibson/42i`
+
+**The Lean development lives in another repository.** This repository is the ledger: the records,
+the receipts, the contract and the site. It does not build Lean and it does not claim a theorem is
+true because a commit message says so.
+
+## Current state
+
+- **0 verified versions.**
+- **0 conditional versions.**
+- **1 target** — Riemann invariance under 42i — unproved.
+
+That is the honest state until another repository produces a receipt. The first version is added
+with `add-version`, not written by hand.
+
+## What a version is
+
+A **record** (`versions/<id>.json`) and a **receipt** (`receipts/<id>.json`):
+
+- the record pins the brief snapshot, the proof repository, its commit, the file, the Lean
+  toolchain, the mathlib commit, the theorem name and the exact statement text;
+- the receipt is the candidate that `add-version` accepted: build result, `sorry` count, axioms,
+  run URL, command and timestamp;
+- the record stores the receipt's SHA-256 and a fingerprint over the whole record, so neither can
+  change silently.
+
+A version is **verified** only when the build passes, `sorry_count` is 0, every axiom is in
+`propext` / `Classical.choice` / `Quot.sound`, the theorem carries no open hypotheses, and the
+receipt and record agree. A **conditional** version is the same machine check with the theorem
+taking named hypotheses (`H_pos`, `H_cal`); it proves the conditional statement, not the target.
+A **retracted** version stays for history with a reason.
+
+## Add a version
+
+The proof repository's CI produces a candidate receipt. It has the record's fields minus the
+fingerprint and the receipt hash:
+
+```sh
+node scripts/add-version.mjs path/to/receipt.json
+npm run build
+```
+
+The script computes the spec and statement hashes, refuses to overwrite an existing version,
+writes both files, and validates the result. A failed validation deletes both. `--dry-run`
+validates without writing.
+
+## Build
+
+```sh
+npm run build    # renders dist/, then the guard
+npm run verify   # the guard alone, against an existing dist/
+```
+
+No dependencies. Node 22 or newer. The guard is the gate: it recomputes every hash, checks the
+record/receipt agreement, enforces the status rules, proves every internal link resolves, and
+refuses a placeholder, a local path, a credential, or an empty state that contradicts the ledger.
+The deploy runs the same command.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `prompt.md` | the live brief (may change) |
+| `specs/` | immutable brief snapshots, one per version lineage |
+| `targets/` | the claims versions are measured against |
+| `versions/` | immutable version records |
+| `receipts/` | immutable build receipts, one per version |
+| `scripts/` | the builder, the guard, the add-version tool, the schema |
+| `src/styles.css` | the site's only stylesheet |
+| `dist/` | generated; never edited, never committed |
+
+## The rule
+
+A version that cannot defend its receipt stops the deploy. A target is marked proved only when a
+verified version carries no hypotheses and pins the target's statement hash; the site never marks
+it by hand.
+
+The coordinate this formal work starts from is
+[A coordinate, not a proof](https://james-gibson.github.io/le.gume/docs/42i/), and the runnable
+reading is [Pearl](https://james-gibson.github.io/le.gume/isotopes/pearl/).

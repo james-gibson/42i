@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "riemann-invariance-42i",
+  "title": "Riemann invariance under 42i",
+  "statement": "Every non-trivial zero of the Riemann zeta function has real part 1/2; equivalently, every zero of the completed xi function corresponds to a real t.",
+  "formal": "theorem riemann_invariance_42i (s : ℂ)\n    (hζ : riemannZeta s = 0) (hne : s ≠ 1)\n    (hpos : 0 < s.re) (hlt : s.re < 1) : s.re = 1 / 2",
+  "formal_sha256": "dc956f2cc05ac64569c2bbe45984a75d6b538d232bacd18c3633644b20a3c5b3",
+  "open_lemmas": [
+    "H_pos",
+    "H_cal"
+  ],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "The formal text is the intended Lean statement, not a checked proof. The 42i route names H_pos and H_cal as the open lemmas; neither is discharged here."
+}

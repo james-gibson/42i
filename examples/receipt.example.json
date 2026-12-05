@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "example": true,
+  "id": "0.1.0",
+  "date": "2026-12-05",
+  "title": "An example receipt — not a version",
+  "status": "conditional",
+  "summary": "This file shows the candidate shape. add-version refuses it because example is true.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "0000000000000000000000000000000000000000",
+    "path": "42i/Riemann.lean",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "mathlib": "0000000000000000000000000000000000000000"
+  },
+  "theorem": {
+    "name": "example_theorem",
+    "statement": "theorem example_theorem : True := by trivial",
+    "statement_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [],
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/0",
+    "built_at": "2026-12-05T00:00:00Z",
+    "command": "lake build"
+  },
+  "hypotheses": ["H_example"]
+}
