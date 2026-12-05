@@ -11,14 +11,15 @@ Live: <https://james-gibson.github.io/42i/> · Repo: `james-gibson/42i`
 the receipts, the contract and the site. It does not build Lean and it does not claim a theorem is
 true because a commit message says so.
 
-## Current state
+## At seed time (2026-12-05)
 
 - **0 verified versions.**
 - **0 conditional versions.**
 - **1 target** — Riemann invariance under 42i — unproved.
 
 That is the honest state until another repository produces a receipt. The first version is added
-with `add-version`, not written by hand.
+with `add-version`, not written by hand. The live site and `ledger.json` are the current state; this
+section records where the ledger started.
 
 ## What a version is
 

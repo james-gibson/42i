@@ -55,6 +55,11 @@ const required = [
 for (const file of required) {
   if (!existsSync(join(dist, file))) fail('required-file', `dist/${file} is missing`)
 }
+if (failures.length) {
+  console.error('guard: refusing the build')
+  for (const failure of failures) console.error(`  ! ${failure}`)
+  process.exit(1)
+}
 
 // --- 2. the mount agrees with package.json -------------------------------
 const pkg = JSON.parse(read('package.json'))
