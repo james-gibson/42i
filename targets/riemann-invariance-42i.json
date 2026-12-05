@@ -13,5 +13,5 @@
     "path": "specs/2026-12-05-15aab2a4.md",
     "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
   },
-  "note": "The formal text is the intended Lean statement, not a checked proof. The 42i route names H_pos and H_cal as the open lemmas; H_pos is the condition that the wobble — the disagreement between the folded charges at a displaced 42i zero — is zero. Neither is discharged here."
+  "note": "The formal text is the intended Lean statement, not a checked proof. The 42i route names H_pos and H_cal as the open lemmas; H_pos is the condition that the wobble — the disagreement between the folded charges at a displaced 42i zero — is zero. 42i's own claim is perfect wobble tracing, not the absence of the wobble; this target is the absence. Neither is discharged here."
 }
