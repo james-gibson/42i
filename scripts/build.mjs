@@ -106,6 +106,15 @@ function targetCard(target) {
     target.spec.sha256,
   )}</span></p>
   <p class="note">${esc(target.note)}${by}</p>
+  ${
+    target.reference
+      ? `<p class="meta">External proof: <a href="${commitUrl(target.reference.repo, target.reference.commit)}">${esc(
+          target.reference.title,
+        )}</a> — <code>${esc(target.reference.theorem)}</code> · <a href="${esc(
+          target.reference.paper,
+        )}">paper</a></p>`
+      : ''
+  }
 </article>`
 }
 

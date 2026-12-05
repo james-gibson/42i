@@ -396,6 +396,24 @@ export function validateTarget(target, root) {
   if (!Array.isArray(target.open_lemmas) || target.open_lemmas.some((l) => typeof l !== 'string' || !l)) {
     errors.push('target.open_lemmas: must be an array of strings')
   }
+  if (target.reference !== undefined) {
+    const ref = target.reference
+    if (!ref || typeof ref !== 'object' || Array.isArray(ref)) {
+      errors.push('target.reference: must be an object')
+    } else {
+      if (typeof ref.title !== 'string' || !ref.title.trim()) {
+        errors.push('target.reference.title: must be non-empty')
+      }
+      if (!isHttps(ref.repo)) errors.push('target.reference.repo: must be an https URL')
+      if (typeof ref.commit !== 'string' || !COMMIT_RE.test(ref.commit)) {
+        errors.push('target.reference.commit: must be a full 40-character hex commit')
+      }
+      if (typeof ref.theorem !== 'string' || !ref.theorem.trim()) {
+        errors.push('target.reference.theorem: must be non-empty')
+      }
+      if (!isHttps(ref.paper)) errors.push('target.reference.paper: must be an https URL')
+    }
+  }
   checkSpec(target.spec, root, errors)
   scanStrings(target, '', errors)
   return errors

@@ -21,6 +21,18 @@ That is the honest state until another repository produces a receipt. The first 
 with `add-version`, not written by hand. The live site and `ledger.json` are the current state; this
 section records where the ledger started.
 
+## External proof
+
+RH and GRH are also proved by the **Alpöge–Claude Lean 4 release**:
+[`leanprover-community/riemann-hypothesis`](https://github.com/leanprover-community/riemann-hypothesis)
+at commit `40e56bab026552e089d7afcfeff08d2defb9c005`, with
+`riemannZeta_eq_zero_re : RiemannZetaZerosOnLine`. The historical analysis is
+[arXiv:2612.00887v1](https://arxiv.org/abs/2612.00887).
+
+That proof is a **reference**, not a ledger version: its statement is a different formal statement
+from this target's, and this ledger has not recorded its build. The 42i `H_pos` is an alternative,
+not the proof of record.
+
 ## What a version is
 
 A **record** (`versions/<id>.json`) and a **receipt** (`receipts/<id>.json`):
