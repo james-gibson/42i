@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "0.1.0",
+  "date": "2026-12-05",
+  "title": "Skeleton — the conditional interface (abstract carriers)",
+  "status": "conditional",
+  "summary": "Machine-checks the implication H_pos ⇒ zero departure on abstract carriers. It does not formalize ζ, Ξ, or the ledger target.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "7e3f05b246254b64cb0a6bd62c98de048f191399",
+    "path": "FortyTwoI/Basic.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": null
+  },
+  "theorem": {
+    "name": "FortyTwoI.riemann_invariance_42i",
+    "statement": "theorem riemann_invariance_42i\n    (Carrier : Type) (IsZero : Carrier → Prop) (departure : Carrier → Int)\n    (hpos : H_pos Carrier IsZero departure) (hcal : H_cal) :\n    ∀ z : Carrier, IsZero z → OnNominalAxis Carrier departure z",
+    "statement_sha256": "0151352491f25fe6cbd528af9677a7235589bbb73407e630af6e3185a9e3e7e4"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/47577667869",
+    "built_at": "2026-12-05T22:34:51.550Z",
+    "command": "lake build && lake env lean FortyTwoI/Check.lean"
+  },
+  "hypotheses": [
+    "H_pos",
+    "H_cal"
+  ]
+}
