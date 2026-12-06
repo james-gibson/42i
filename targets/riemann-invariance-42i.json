@@ -6,7 +6,7 @@
   "formal": "theorem riemann_invariance_42i (s : ℂ)\n    (hζ : riemannZeta s = 0) (hne : s ≠ 1)\n    (hpos : 0 < s.re) (hlt : s.re < 1) : s.re = 1 / 2",
   "formal_sha256": "dc956f2cc05ac64569c2bbe45984a75d6b538d232bacd18c3633644b20a3c5b3",
   "open_lemmas": [
-    "H_pos_sign",
+    "H_bridge",
     "H_zero_symmetry",
     "H_cal"
   ],
@@ -21,5 +21,5 @@
     "theorem": "riemannZeta_eq_zero_re : RiemannZetaZerosOnLine",
     "paper": "https://arxiv.org/abs/2612.00887"
   },
-  "note": "The formal text is the intended Lean statement, not a checked proof. The 42i route names H_pos and H_cal as the open lemmas; H_pos is the condition that the wobble — the disagreement between the folded charges at a displaced 42i zero — is zero, and the polarity at each layer is the alignment that has to agree. H_pos is local to a direction, and in the nominal direction it gives Re(s) = 1/2 locally; this target quantifies over every direction. H_pos is split into H_pos_sign (one-sided: no zero below 1/2) and H_zero_symmetry (the functional equation); h_pos_of_parts assembles them. The one-sided sign is the hard analytic half. The rung budgets are operational mesh-security budgets, not the proof's; this target is the RH specialisation, conditional on those lemmas. 42i's own claim is perfect wobble tracing, not the absence of the wobble; this target is the absence. Neither is discharged here. The external Alpöge–Claude Lean proof is a reference, not a ledger version: its RiemannZetaZerosOnLine is a different formal statement, and this target remains unproved by this ledger's own receipt standard."
+  "note": "The formal text is the intended Lean statement, not a checked proof. The 42i route names H_pos and H_cal as the open lemmas; H_pos is the condition that the wobble — the disagreement between the folded charges at a displaced 42i zero — is zero, and the polarity at each layer is the alignment that has to agree. H_pos is local to a direction, and in the nominal direction it gives Re(s) = 1/2 locally; this target quantifies over every direction. H_pos is split into H_bridge (folded-charge agreement at every zero forces the one-sided sign; the derivation may use only the LocalZeroAnchor, the OrdinalCoherence, the PlaneChargeInvolution and the DeduplicatedQuorum) and H_zero_symmetry (the functional equation); h_pos_sign_of_bridge and h_pos_of_parts assemble them. The bridge is the hard analytic half. The rung budgets are operational mesh-security budgets, not the proof's; this target is the RH specialisation, conditional on those lemmas. 42i's own claim is perfect wobble tracing, not the absence of the wobble; this target is the absence. Neither is discharged here. The external Alpöge–Claude Lean proof is a reference, not a ledger version: its RiemannZetaZerosOnLine is a different formal statement, and this target remains unproved by this ledger's own receipt standard."
 }
