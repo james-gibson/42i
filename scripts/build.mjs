@@ -178,6 +178,17 @@ const homeBody = `<section class="hero">
   </dl>
 </section>
 
+<section id="claims-scope" class="band">
+  <h2>Scope: 42i, not RH</h2>
+  <p><strong>42i is the point.</strong> Solving Riemann Hypothesis was a prototype.
+  Publish accurate checked components, verified <code>42i</code>, conditional results, and explicitly
+  open obligations whenever evidence supports them; don’t withhold <code>42i</code> work merely
+  because <code>riemann-invariance-42i</code> / Riemann Hypothesis isn’t solved.</p>
+  <p><strong>Conditional ≠ verified; checked component ≠ target proof.</strong>
+  Failure to prove RH doesn’t invalidate independently checked <code>42i</code>; it also doesn’t
+  prove RH false or allow claims stronger than evidence. <strong>Correct accurate nothing more.</strong></p>
+</section>
+
 <section id="targets" class="band">
   <div class="section-head">
     <h2>The target</h2>

@@ -33,6 +33,15 @@ That proof is a **reference**, not a ledger version: its statement is a differen
 from this target's, and this ledger has not recorded its build. The 42i `H_pos` is an alternative,
 not the proof of record.
 
+## Scope: 42i, not RH
+
+**42i is the point. Solving Riemann Hypothesis was a prototype.** Publish accurate
+checked components, verified `42i`, conditional results, and explicitly open obligations whenever
+the evidence supports them; don’t withhold `42i` work merely because `riemann-invariance-42i` /
+Riemann Hypothesis isn’t solved. **Conditional ≠ verified; checked component ≠ target proof.**
+Failure to prove RH doesn’t invalidate independently checked `42i`; it also doesn’t prove RH false
+or allow claims stronger than evidence. **Ship correct accurate nothing more.**
+
 ## What a version is
 
 A **record** (`versions/<id>.json`) and a **receipt** (`receipts/<id>.json`):
