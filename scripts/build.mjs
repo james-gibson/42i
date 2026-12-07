@@ -172,9 +172,9 @@ const homeBody = `<section class="hero">
   Lean's three standard ones, and the theorem statement hashes to the value in the record. The
   check lives here; the proof lives in another repository.</p>
   <dl class="stats">
-    <div><dt>Verified</dt><dd>${counts.verified}</dd></div>
-    <div><dt>Conditional</dt><dd>${counts.conditional}</dd></div>
-    <div><dt>Targets proved</dt><dd>${counts.proved}<span class="of"> / ${counts.targets}</span></dd></div>
+    <div><dt>Verified</dt> <dd data-stat="verified" data-value="${counts.verified}">${counts.verified}</dd></div>
+    <div><dt>Conditional</dt> <dd data-stat="conditional" data-value="${counts.conditional}">${counts.conditional}</dd></div>
+    <div><dt>Targets proved</dt> <dd data-stat="proved" data-value="${counts.proved}" data-total="${counts.targets}">${counts.proved}<span class="of"> / ${counts.targets}</span></dd></div>
   </dl>
 </section>
 
