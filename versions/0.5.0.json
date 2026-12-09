@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "0.5.0",
+  "date": "2026-12-09",
+  "title": "Conditional GroundedCarrier route to Re(s)=1/2",
+  "summary": "Machine-checks GroundedCarrier + CarrierZero + FoldedCarrier.calibrated + FoldedCarrier.reflect_swaps + NontrivialZero ↔ CarrierZero matching + NontrivialZero implies Re(s)=1/2. Conditional only; extra GroundedCarrier fields not used in checked proof; no verified target, no rendered claim, no RH; repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "1313d909a6e0a9008a219656e1e2223d6b8d596e",
+    "path": "FortyTwoI/CheckCarrier.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Analytic.riemann_invariance_42i_grounded",
+    "statement": "theorem riemann_invariance_42i_grounded\n    (c : FortyTwoI.CarrierBridge.GroundedCarrier)\n    (h_bridge : ∀ s : ℂ, FortyTwoI.Analytic.NontrivialZero s ↔ FortyTwoI.CarrierBridge.CarrierZero c.toFoldedCarrier s)\n    (s : ℂ) (hs : FortyTwoI.Analytic.NontrivialZero s) :\n    FortyTwoI.Plane.OnNominalPlane s",
+    "statement_sha256": "6b4d399981979ec94e24a6a566be59b04ea78fe1c8814d1338382057c5076874"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48212661729",
+    "built_at": "2026-12-09T02:25:14.0429795Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-carrier.sh",
+    "receipt": "receipts/0.5.0.json",
+    "receipt_sha256": "d6f92e601aa896064efde06f32e7650718d3cd4d3de96b2f618bd066fce101c5"
+  },
+  "status": "conditional",
+  "hypotheses": [
+    "GroundedCarrier c",
+    "FoldedCarrier.calibrated c.toFoldedCarrier",
+    "FoldedCarrier.reflect_swaps c.toFoldedCarrier",
+    "∀ s, NontrivialZero s ↔ CarrierZero c.toFoldedCarrier s",
+    "NontrivialZero s"
+  ],
+  "fingerprint": "aa58670226fa9c05986ffbcd9b7a8fd9c3490d9e148b48dede23925b7d67f228"
+}
