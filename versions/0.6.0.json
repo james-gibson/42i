@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "0.6.0",
+  "date": "2026-12-09",
+  "title": "Conditional 42i trust zones — AssumedTrue + VerifiedPrivate split",
+  "summary": "Machine-checks corrected TrustZone classification; falseZone disjointness; positive_quadrant_dichotomy; nominal_line_is_assumedTrue; verifiedPrivate_not_assumedTrue; verifiedPrivate_no_reflection_to_falseZone; reflect_verifiedPrivate_lands_falseZone. Conditional only; no rendered, verified, target, RH, or rendered claim. Repo-wide h_pos_sign sorry remains disclosed.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "34ce4b9a326eca1171bf9a8c9de639b4e53e9c2d",
+    "path": "FortyTwoI/TrustZone.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.TrustZone.positive_quadrant_dichotomy",
+    "statement": "theorem positive_quadrant_dichotomy (s : ℂ)\n    (hre : 0 < s.re) (him : 0 ≤ s.im) :\n    IsAssumedTrue s ∨ IsVerifiedPrivate s",
+    "statement_sha256": "ac2ff79e6c052f5c241d549637dda1237609504f06546a70d5a2b4be56a592b3"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48214604785",
+    "built_at": "2026-12-09T02:39:39.1758678Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-trust-zone.sh",
+    "receipt": "receipts/0.6.0.json",
+    "receipt_sha256": "352ae9212f272d037a56d17946134331d93082e32770247dba13c25acdf06981"
+  },
+  "status": "conditional",
+  "hypotheses": [
+    "0 < s.re",
+    "s.im ≥ 0"
+  ],
+  "fingerprint": "42736de33c4f89b2fe4b86c2fa1965ae8abb4c68cf41ec6b5a07870d03ea6fc2"
+}
