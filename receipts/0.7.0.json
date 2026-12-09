@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "0.7.0",
+  "date": "2026-12-09",
+  "title": "Conditional quadrature scaffold — phase closure + named analytic link",
+  "summary": "Checked e^(iπ)=-1; 1 + e^(iπ)=0; oriented phase closure; Nat.Coprime from prime + distinct; null flip; 0.5.0 GroundedCarrier; 0.6.0 AssumedTrue / VerifiedPrivate. Conditional on explicit h_closure; no discharge of h_closure, no claim H_bridge, H_zero_symmetry, H_pos, H_cal, rendered, verified target, RH; no invented p₀, no p₀ convention, no concrete FoldedCarrier. Repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "54237772fb8676777f499475bf600b6cbbfddeb2",
+    "path": "FortyTwoI/CheckQuadrature.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Quadrature.quadrature_invariance_conditional",
+    "statement": "theorem quadrature_invariance_conditional\n    (c : FortyTwoI.Quadrature.QuadratureGroundedCarrier)\n    (s : ℂ)\n    (h_re : 0 < s.re)\n    (h_im : 0 ≤ s.im)\n    (h_zone : FortyTwoI.Quadrature.ZoneInput s)\n    (h_closure :\n      FortyTwoI.Quadrature.tickPhaseFactor .proactive +\n        FortyTwoI.Quadrature.tickPhaseFactor .reactive = 0 → s.re = 1 / 2) :\n    s.re = 1 / 2",
+    "statement_sha256": "8c6a156411e83b9c9a50ddfce46646ee9a6316db1042bc4241e1c5f8f6b43db5"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48218705190",
+    "built_at": "2026-12-09T03:11:45.7556345Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-quadrature.sh"
+  },
+  "status": "conditional",
+  "hypotheses": [
+    "GroundedCarrier c",
+    "FoldedCarrier.calibrated c.toFoldedCarrier",
+    "FoldedCarrier.reflect_swaps c.toFoldedCarrier",
+    "p₀,p_k : Nat; Nat.Prime p₀; Nat.Prime p_k; p₀≠p_k",
+    "ordinality : NullOrdinality",
+    "0 < s.re",
+    "s.im ≥ 0",
+    "ZoneInput s = IsAssumedTrue s ∨ IsVerifiedPrivate s",
+    "h_closure : tickPhaseFactor proactive + tickPhaseFactor reactive = 0 → s.re=1/2"
+  ]
+}
