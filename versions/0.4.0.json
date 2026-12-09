@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "0.4.0",
+  "date": "2026-12-09",
+  "title": "Conditional FoldedCarrier route to Re(s)=1/2",
+  "summary": "Machine-checks FoldedCarrier + CarrierZero + FoldedCarrier.calibrated + FoldedCarrier.reflect_swaps + NontrivialZero ↔ CarrierZero matching implies Re(s)=1/2. Checked conditional component; no target, verified RH, or RH claim. Repo-wide h_pos_sign sorry remains disclosed.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "9ea9b9e9aae7a244fb4d6cd66c05cd7dff9d21dc",
+    "path": "FortyTwoI/CheckCarrier.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "CheckCarrier.riemann_invariance_42i_of_foldedCarrier",
+    "statement": "theorem riemann_invariance_42i_of_foldedCarrier\n    (c : FoldedCarrier)\n    (hZC : ∀ s : ℂ, FortyTwoI.Analytic.NontrivialZero s ↔ CarrierZero c s)\n    (s : ℂ) (hs : FortyTwoI.Analytic.NontrivialZero s) : s.re = 1 / 2",
+    "statement_sha256": "99ccd2705aac1cee9c162df791cd9477c2fb0b7e2070b8f6ed338ebebdbe0115"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48210486538",
+    "built_at": "2026-12-09T02:09:04.5295452Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-carrier.sh",
+    "receipt": "receipts/0.4.0.json",
+    "receipt_sha256": "dbc9643688c355d0d3e7c9d58c44fc0f16fee17c8443aaaae48b4619f276d758"
+  },
+  "status": "conditional",
+  "hypotheses": [
+    "FoldedCarrier c",
+    "FoldedCarrier.calibrated c",
+    "FoldedCarrier.reflect_swaps c",
+    "∀ s, NontrivialZero s ↔ CarrierZero c s",
+    "NontrivialZero s"
+  ],
+  "fingerprint": "c887c648ffd50ca7764615a78f63403bbe29806e0555d79577d4cdfd2130bc59"
+}
