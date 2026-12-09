@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "0.3.0",
+  "date": "2026-12-09",
+  "title": "Checked conditional 42i component — H_pos_sign implies H_pos",
+  "summary": "Machine-checks H_pos_sign + checked H_zero_symmetry + checked h_pos_of_parts implies H_pos. H_pos_sign remains an explicit named hypothesis; no target, verified RH, or RH claim. Checks are for checked conditional theorem output; repo-wide h_pos_sign sorry is disclosed.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "33c4334da273feb143417b491a18150564908bd4",
+    "path": "FortyTwoI/Check42i.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "Check42i.h_pos_of_h_pos_sign",
+    "statement": "theorem h_pos_of_h_pos_sign (h_pos_sign : H_pos_sign) : H_pos",
+    "statement_sha256": "e37ac6c73a08e12f2740aad873eed8f3f8681998268fd894e3d7a792befdf3d2"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/47770472569",
+    "built_at": "2026-12-07T07:18:07.8584011Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-42i.sh",
+    "receipt": "receipts/0.3.0.json",
+    "receipt_sha256": "402d53efbd19b2037dbe02782925185b32da3f1842725da52dedded79e6446ab"
+  },
+  "status": "conditional",
+  "hypotheses": [
+    "H_pos_sign"
+  ],
+  "fingerprint": "b722458a4ca3ea1594ee274331e579c067ccc981c60a463c94f872829a323261"
+}

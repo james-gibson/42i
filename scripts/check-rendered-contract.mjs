@@ -55,7 +55,10 @@ function audit(html) {
   }
 
   if (!plain.includes('Verified 0')) hit('rendered text does not contain Verified 0')
-  if (!plain.includes('Conditional 2')) hit('rendered text does not contain Conditional 2')
+  const conditionalCount = stats.get('conditional')?.value
+  if (conditionalCount === undefined || !plain.includes(`Conditional ${conditionalCount}`)) {
+    hit(`rendered text does not contain Conditional ${conditionalCount ?? '<missing>'}`)
+  }
   if (!plain.includes('Targets proved 0 / 1')) {
     hit('rendered text does not contain Targets proved 0 / 1')
   }
