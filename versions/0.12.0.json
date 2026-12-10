@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.12.0",
+  "date": "2026-12-10",
+  "title": "Verified null-below-zero order — information order vs truth order",
+  "summary": "Verified 42i component: under the chosen WithBot Nat embedding, GroundOrdinal.null is bottom (⊥) and witnessNull is 0, so null < 0 and null != 0. That is the information order, not the numeric order. The module also records nullable as the information-order bottom with falsum and verum incomparable, and the separate truth order false < true, so 0 > 1 is false. The embedding is a model choice, not an order already present on GroundOrdinal. This is not the riemann-invariance-42i target and discharges no analytic bridge; the checked module is sorry-free, and the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "1a578b2dbd69574a642c939c0fcf6e20002d643d",
+    "path": "FortyTwoI/CheckNullOrder.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.NullOrder.null_order_layer",
+    "statement": "theorem null_order_layer :\n    FortyTwoI.NullOrder.NullOrderLayer",
+    "statement_sha256": "7c8c028b9793319700484deac8eea7452acb37f1ed5ba555aba863991c294ae2"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48498602335",
+    "built_at": "2026-12-10T07:49:25.599Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-null-order.sh",
+    "receipt": "receipts/0.12.0.json",
+    "receipt_sha256": "d6c6e3cf83ce382dd205b762fc59ece138a2cc8b729505fb02785cb00f01ca56"
+  },
+  "status": "verified",
+  "hypotheses": [],
+  "fingerprint": "54035ad118309f3e42a64d201c0486f493bca34c010f663f7660bbd6bef40a11"
+}
