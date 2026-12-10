@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.17.0",
+  "date": "2026-12-10",
+  "title": "Verified negative zero — zero magnitude keeps its 42i status",
+  "summary": "Verified 42i claim-plane component: OrientedMagnitude carries magnitude, a nonneg proof, and a Status; toComplex maps it to magnitude * direction. negZero has magnitude 0 and verifiedFalse status, while posZero has magnitude 0 and verifiedTrue status, so both complex values are 0 but the statuses differ. Multiplication multiplies magnitudes and combines statuses: negZero * presumedFalse has magnitude 0 and status presumedTrue, while its complex value remains 0. The examples record verifiedFalseHalf as -1/2 and presumedFalseHalf as -(1/2)i. This keeps numerical -0 and the 42i status separate, which ordinary complex arithmetic cannot do. It is claim-plane/status nomenclature only: no ζ/RH bridge and no merge with the critical line. The checked module is sorry-free; the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "40f4ebdc823aa65728f6734687eedbadceba1710",
+    "path": "FortyTwoI/CheckNegativeZero.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.NegativeZero.negative_zero_layer",
+    "statement": "theorem negative_zero_layer :\n    FortyTwoI.NegativeZero.NegativeZeroLayer",
+    "statement_sha256": "fb183212eb4747b83d63cb4151d176082739a944b65cacec8b63398c17c23877"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48518977485",
+    "built_at": "2026-12-10T09:55:33.243Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-negative-zero.sh",
+    "receipt": "receipts/0.17.0.json",
+    "receipt_sha256": "75b6baf6b375a47c942cbf7972d36d52c2252b0293d6545fe05adc1419e4be6a"
+  },
+  "status": "verified",
+  "hypotheses": [],
+  "fingerprint": "33cbe1b71dd9a710e32774e37cabec21f92c6cbf7a86a9ccd4d9f9df730c16b9"
+}
