@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.13.0",
+  "date": "2026-12-10",
+  "title": "Verified coordinate window — 1 and 2 induce the 1/2 center and reflection conjugacy",
+  "summary": "Verified 42i coordinate component: lower boundary 1, upper boundary 2, center 1/2 as lower/upper, geometric real-part reflections across Re = a/2, the normalization s -> s/2 conjugating the upper reflection s -> 2 - s to the lower reflection s -> 1 - s, the upper center landing on 1/2, and a neutral three-way tag on naturals (0 below 1, 1 at 1, n >= 2 at or above 2). The reflections are coordinate maps only: this does not formalize or claim the analytic functional equations, L-functions, BSD, ranks, or Faltings' theorem. It is not the riemann-invariance-42i target and discharges no analytic bridge; the checked module is sorry-free, and the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "1cd8894873aaadbd6cdea1079c87f14cb814b983",
+    "path": "FortyTwoI/CheckCoordinateWindow.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.CoordinateWindow.coordinate_window_layer",
+    "statement": "theorem coordinate_window_layer :\n    FortyTwoI.CoordinateWindow.CoordinateWindowLayer",
+    "statement_sha256": "d8867273ad84670a1524c554f0aac5e73bf8c6e9aff9ffa0b538d6ff619020c6"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48502345655",
+    "built_at": "2026-12-10T08:14:31.387Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-coordinate-window.sh",
+    "receipt": "receipts/0.13.0.json",
+    "receipt_sha256": "e9793c189dfe46ff6ec77b85e437522319ad669564faa49888e0258d3382747b"
+  },
+  "status": "verified",
+  "hypotheses": [],
+  "fingerprint": "898946cfde7ededbf9926c9a0b4739d52144e327357695f0e6f7bec3daee16bd"
+}
