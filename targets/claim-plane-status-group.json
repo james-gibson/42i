@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "claim-plane-status-group",
+  "title": "42i claim-plane status multiplication is a commutative group",
+  "statement": "The four 42i statuses form a commutative group under status multiplication, with verifiedTrue as identity and an inverse for every status.",
+  "formal": "theorem claim_plane_status_group :\n    (∀ a b c : FortyTwoI.TruthStatus.Status,\n      FortyTwoI.TruthStatus.mul (FortyTwoI.TruthStatus.mul a b) c =\n        FortyTwoI.TruthStatus.mul a (FortyTwoI.TruthStatus.mul b c)) ∧\n    (∀ a b : FortyTwoI.TruthStatus.Status,\n      FortyTwoI.TruthStatus.mul a b =\n        FortyTwoI.TruthStatus.mul b a) ∧\n    (∀ a : FortyTwoI.TruthStatus.Status,\n      FortyTwoI.TruthStatus.mul FortyTwoI.TruthStatus.Status.verifiedTrue a = a) ∧\n    (∀ a : FortyTwoI.TruthStatus.Status,\n      ∃ b : FortyTwoI.TruthStatus.Status,\n        FortyTwoI.TruthStatus.mul a b = FortyTwoI.TruthStatus.Status.verifiedTrue)",
+  "formal_sha256": "92056818bf0762697c37b617cb273da2ee62c3433c2627f9d665855dbcc60800",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "A claim-plane algebra target, independent of ζ and RH. It upgrades the 0.16.0 status multiplication table to a commutative group: associativity, commutativity, verifiedTrue identity, and an inverse for every status. Proved by 0.19.0; the Riemann target remains separate and unproved."
+}

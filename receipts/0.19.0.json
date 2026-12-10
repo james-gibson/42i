@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "0.19.0",
+  "date": "2026-12-10",
+  "title": "Verified claim-plane status group — multiplication is associative, commutative, and invertible",
+  "summary": "Verified claim-plane algebra target: the four 42i statuses form a commutative group under mul. Associativity, commutativity, verifiedTrue as identity, and an inverse for every status are proved by finite case analysis. This upgrades the 0.16.0 multiplication table to group laws and is independent of ζ and RH. It is not the riemann-invariance-42i target and discharges no analytic bridge; the checked module is sorry-free, and the repo-wide h_pos_sign sorry in Analytic remains.",
+  "target": "claim-plane-status-group",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "28ffb7d1eb7583f795cc67494e5943da3e05b1d5",
+    "path": "FortyTwoI/CheckStatusGroup.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.StatusGroup.claim_plane_status_group",
+    "statement": "theorem claim_plane_status_group :\n    (∀ a b c : FortyTwoI.TruthStatus.Status,\n      FortyTwoI.TruthStatus.mul (FortyTwoI.TruthStatus.mul a b) c =\n        FortyTwoI.TruthStatus.mul a (FortyTwoI.TruthStatus.mul b c)) ∧\n    (∀ a b : FortyTwoI.TruthStatus.Status,\n      FortyTwoI.TruthStatus.mul a b =\n        FortyTwoI.TruthStatus.mul b a) ∧\n    (∀ a : FortyTwoI.TruthStatus.Status,\n      FortyTwoI.TruthStatus.mul FortyTwoI.TruthStatus.Status.verifiedTrue a = a) ∧\n    (∀ a : FortyTwoI.TruthStatus.Status,\n      ∃ b : FortyTwoI.TruthStatus.Status,\n        FortyTwoI.TruthStatus.mul a b = FortyTwoI.TruthStatus.Status.verifiedTrue)",
+    "statement_sha256": "92056818bf0762697c37b617cb273da2ee62c3433c2627f9d665855dbcc60800"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48525948452",
+    "built_at": "2026-12-10T10:34:38.557Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-status-group.sh"
+  },
+  "status": "verified",
+  "hypotheses": []
+}
