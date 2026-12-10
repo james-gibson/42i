@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "0.15.0",
+  "date": "2026-12-10",
+  "title": "Verified 42i claim-plane registers and ladder — rotation, plane, charge, reality kept separate",
+  "summary": "Verified 42i claim-plane component: registers R0..R3 map to planes 42+0i, 0+42i, -42+0i, -42i; anchors are 42 or 42i; charge is +1 at R0 and -1 otherwise; drift is the signed 42i part and distance its absolute value; R2 and R3 are the sign flips of R0 and R1. The ladder records null (no plane), null exists (the empty fact), 0 is not null, and -1 < 0 < 1. Charge admissibility is q_a + q_b = 0 with zero excluded, so opposite charges 1/-1 are admissible while 0/0 and 1/0 are not. realityRelation interpretation/fiction is kept epistemic and separate from plane and rotation. This is claim-plane nomenclature only: it does not merge with the ζ critical line, does not prove ζ or RH, and discharges no analytic bridge. The checked module is sorry-free; the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "ece10f8d068be8f46d94b2548855ac783657404e",
+    "path": "FortyTwoI/CheckRotation.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Rotation.rotation_layer",
+    "statement": "theorem rotation_layer :\n    FortyTwoI.Rotation.RotationLayer",
+    "statement_sha256": "521f500771e1bcb78bc647408462ee626ab2ee6ce8fd2704b444ea01dd53ecc5"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48513639477",
+    "built_at": "2026-12-10T09:24:02.256Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-rotation.sh"
+  },
+  "status": "verified",
+  "hypotheses": []
+}
