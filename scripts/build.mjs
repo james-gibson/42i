@@ -35,6 +35,13 @@ if (errors.length) {
 targets.sort((a, b) => a.id.localeCompare(b.id))
 const counts = countsOf(versions, targets)
 const targetStates = new Map(targets.map((target) => [target.id, targetStatus(target, versions)]))
+const provedTargetIds = targets
+  .filter((target) => targetStates.get(target.id)?.state === 'proved')
+  .map((target) => target.id)
+const unprovedTargetIds = targets
+  .filter((target) => targetStates.get(target.id)?.state !== 'proved')
+  .map((target) => target.id)
+const targetList = (ids) => (ids.length ? ids.map((id) => `<code>${esc(id)}</code>`).join(', ') : 'none')
 const generated = new Date().toISOString()
 
 function badge(state) {
@@ -97,11 +104,15 @@ function targetCard(target) {
   </div>
   <h3>${esc(target.title)}</h3>
   <p>${esc(target.statement)}</p>
-  <p class="label">Intended Lean statement — not checked until a version pins it</p>
+  <p class="label">Intended Lean statement${status.state === 'proved' ? ' — pinned by a verified version' : ' — not checked until a version pins it'}</p>
   <pre><code>${esc(target.formal)}</code></pre>
-  <p class="meta">Open lemmas on this route: ${target.open_lemmas
-    .map((lemma) => `<code>${esc(lemma)}</code>`)
-    .join(' · ')}</p>
+  ${
+    target.open_lemmas.length
+      ? `<p class="meta">Open lemmas on this route: ${target.open_lemmas
+          .map((lemma) => `<code>${esc(lemma)}</code>`)
+          .join(' · ')}</p>`
+      : ''
+  }
   <p class="meta">Spec: <a href="${href(target.spec.path)}">${esc(target.spec.path)}</a> <span class="hash">${esc(
     target.spec.sha256,
   )}</span></p>
@@ -174,8 +185,16 @@ const homeBody = `<section class="hero">
   <dl class="stats">
     <div><dt>Verified</dt> <dd data-stat="verified" data-value="${counts.verified}">${counts.verified}</dd></div>
     <div><dt>Conditional</dt> <dd data-stat="conditional" data-value="${counts.conditional}">${counts.conditional}</dd></div>
-    <div><dt>Targets proved</dt> <dd data-stat="proved" data-value="${counts.proved}" data-total="${counts.targets}">${counts.proved}<span class="of"> / ${counts.targets}</span></dd></div>
+    <div><dt>Targets</dt> <dd data-stat="proved" data-value="${counts.proved}" data-total="${counts.targets}">${counts.proved} proved<span class="of"> · ${counts.targets - counts.proved} unproved</span></dd></div>
   </dl>
+  <p class="note"><strong>Target scope:</strong> proved: ${targetList(provedTargetIds)} · unproved: ${targetList(unprovedTargetIds)}. A proved target is a pinned claim, not a difficulty score; the Riemann target remains separate.</p>
+  <p class="note"><strong>Repo-wide gap:</strong> <code>h_pos_sign</code> is still a <code>sorry</code> in <code>FortyTwoI/Analytic.lean</code>. A version is verified against its pinned module and commit; it is not a claim that the whole repository is <code>sorry</code>-free.</p>
+</section>
+
+<section id="limits" class="band">
+  <h2>What “verified” does not mean</h2>
+  <p>A verified version may be trivial. The standard measures fidelity to a pinned statement, not difficulty: a four-line <code>cases a &lt;;&gt; rfl</code> and a five-thousand-line analytic proof both read <code>verified</code>. The typechecker confirms the statement, not the mathematics.</p>
+  <p>It also does not mean the repository is globally <code>sorry</code>-free. The checked module is clean; <code>h_pos_sign</code> remains a <code>sorry</code> in <code>FortyTwoI/Analytic.lean</code>.</p>
 </section>
 
 <section id="claims-scope" class="band">
@@ -191,8 +210,8 @@ const homeBody = `<section class="hero">
 
 <section id="targets" class="band">
   <div class="section-head">
-    <h2>The target</h2>
-    <p>The claim the versions are measured against. Its status is derived, never authored.</p>
+    <h2>The targets</h2>
+    <p>The claims the versions are measured against. Their statuses are derived, never authored.</p>
   </div>
   ${targets.length ? targets.map(targetCard).join('\n') : empty('No target is recorded.')}
 </section>
@@ -362,6 +381,15 @@ const contractBody = `<article class="prose">
   <strong>proved</strong> only when a <code>verified</code> version targets it, carries no
   hypotheses, and pins the same statement hash; <strong>conditional</strong> when a conditional
   version targets it; <strong>unproved</strong> otherwise. No one edits the target's status.</p>
+
+  <h2>Fidelity, not difficulty</h2>
+  <p>A verified version may be trivial. The standard measures fidelity to a pinned statement, not
+  difficulty: a four-line <code>cases a &lt;;&gt; rfl</code> and a five-thousand-line analytic proof
+  both read <code>verified</code>. That is intentional; the typechecker confirms the statement, not
+  the mathematics.</p>
+  <p>Nor is a version a claim that the whole repository is <code>sorry</code>-free. It is checked
+  against its pinned module and commit; a <code>sorry</code> elsewhere in the repository is outside
+  that receipt.</p>
 
   <h2>What the guard cannot check</h2>
   <p>It cannot re-run Lean, audit mathlib, or know that the recorded statement is the theorem you

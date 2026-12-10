@@ -44,7 +44,10 @@ function audit(html) {
     if (!stats.has(name)) hit(`missing data-stat="${name}"`)
   }
   for (const [name, stat] of stats) {
-    const expected = name === 'proved' ? `${stat.value} / ${stat.total}` : stat.value
+    const expected =
+      name === 'proved'
+        ? `${stat.value} proved · ${Number(stat.total) - Number(stat.value)} unproved`
+        : stat.value
     if (expected !== stat.rendered) {
       hit(`data-stat="${name}" value ${expected} renders as "${stat.rendered}"`)
     }
@@ -59,7 +62,7 @@ function audit(html) {
   const merged = []
   if (verifiedCount !== undefined) merged.push(`Verified${verifiedCount}`)
   if (conditionalCount !== undefined) merged.push(`Conditional${conditionalCount}`)
-  if (provedValue !== undefined) merged.push(`Targets proved${provedValue}`)
+  if (provedValue !== undefined) merged.push(`Targets${provedValue}`)
   for (const token of merged) {
     if (noSpace.includes(token)) hit(`tag-deleted extraction merges ${token}`)
   }
@@ -73,10 +76,14 @@ function audit(html) {
   if (
     provedValue === undefined ||
     provedTotal === undefined ||
-    !plain.includes(`Targets proved ${provedValue} / ${provedTotal}`)
+    !plain.includes(
+      `Targets ${provedValue} proved · ${Number(provedTotal) - Number(provedValue)} unproved`,
+    )
   ) {
     hit(
-      `rendered text does not contain Targets proved ${provedValue ?? '<missing>'} / ${provedTotal ?? '<missing>'}`,
+      `rendered text does not contain Targets ${provedValue ?? '<missing>'} proved · ${
+        provedTotal === undefined ? '<missing>' : Number(provedTotal) - Number(provedValue)
+      } unproved`,
     )
   }
   if (!plain.includes('Conditional ≠ verified')) {
@@ -95,7 +102,7 @@ function audit(html) {
 const args = process.argv.slice(2)
 if (args.includes('--self-test')) {
   const findings = audit(
-    '<dl><div><dt>Verified</dt><dd data-stat="verified" data-value="0">0</dd></div><div><dt>Conditional</dt><dd data-stat="conditional" data-value="2">2</dd></div><div><dt>Targets proved</dt><dd data-stat="proved" data-value="0" data-total="1">0<span> / 1</span></dd></div></dl>',
+    '<dl><div><dt>Verified</dt><dd data-stat="verified" data-value="0">0</dd></div><div><dt>Conditional</dt><dd data-stat="conditional" data-value="2">2</dd></div><div><dt>Targets</dt><dd data-stat="proved" data-value="0" data-total="1">0 proved<span> · 1 unproved</span></dd></div></dl>',
   )
   if (!findings.some((finding) => finding.includes('Verified0'))) {
     console.error('rendered-contract: self-test did not fail merged counters')
