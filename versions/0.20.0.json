@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.20.0",
+  "date": "2026-12-10",
+  "title": "Verified nominal-line geometry — 42i form of zeros-on-line",
+  "summary": "Verified 42i geometry: the nominal line is the affine line Re(s)=1/2; the quadrature signs its upper (q1=i) and lower (q3=-i) rays, and the line is their union. The tick rotation z->i z maps the nominal line to the horizontal affine line Im(s)=1/2, and four ticks return it. RotationalZerosOnNominalLine is proved equivalent to the statement that every nontrivial zero has real part 1/2. The geometry is verified; the ζ-zero membership remains open, so this does not prove RH. It is a faithful 42i reading of RiemannZetaZerosOnLine, not a weaker theorem. The checked module is sorry-free; the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "94f0b88c0e38704195edc3fae2f250b1e75cabba",
+    "path": "FortyTwoI/CheckNominalLine.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.NominalLine.nominal_line_layer",
+    "statement": "theorem nominal_line_layer :\n    FortyTwoI.NominalLine.NominalLineLayer",
+    "statement_sha256": "14be90673aa9641eb2de05e0ab5fac621aa8a6e54d5b510e6fa1c0b8ddf2176b"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48529336008",
+    "built_at": "2026-12-10T10:55:17.890Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-nominal-line.sh",
+    "receipt": "receipts/0.20.0.json",
+    "receipt_sha256": "de13d0010b984b70f537c20eeb3a2ce266387b21cda36c55ebd00f71cc378a80"
+  },
+  "status": "verified",
+  "hypotheses": [],
+  "fingerprint": "adb8ab32aa95d081a90441eddc72536907e7324ea19d446280bd87c2866580e4"
+}
