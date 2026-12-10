@@ -30,10 +30,6 @@ function audit(html) {
   const plain = text(html)
   const noSpace = html.replace(/<[^>]+>/g, '')
 
-  for (const token of ['Verified0', 'Conditional2', 'Targets proved0']) {
-    if (noSpace.includes(token)) hit(`tag-deleted extraction merges ${token}`)
-  }
-
   const stats = new Map(
     [
       ...html.matchAll(
@@ -54,13 +50,34 @@ function audit(html) {
     }
   }
 
-  if (!plain.includes('Verified 0')) hit('rendered text does not contain Verified 0')
+  const verifiedCount = stats.get('verified')?.value
   const conditionalCount = stats.get('conditional')?.value
+  const provedStat = stats.get('proved')
+  const provedValue = provedStat?.value
+  const provedTotal = provedStat?.total
+
+  const merged = []
+  if (verifiedCount !== undefined) merged.push(`Verified${verifiedCount}`)
+  if (conditionalCount !== undefined) merged.push(`Conditional${conditionalCount}`)
+  if (provedValue !== undefined) merged.push(`Targets proved${provedValue}`)
+  for (const token of merged) {
+    if (noSpace.includes(token)) hit(`tag-deleted extraction merges ${token}`)
+  }
+
+  if (verifiedCount === undefined || !plain.includes(`Verified ${verifiedCount}`)) {
+    hit(`rendered text does not contain Verified ${verifiedCount ?? '<missing>'}`)
+  }
   if (conditionalCount === undefined || !plain.includes(`Conditional ${conditionalCount}`)) {
     hit(`rendered text does not contain Conditional ${conditionalCount ?? '<missing>'}`)
   }
-  if (!plain.includes('Targets proved 0 / 1')) {
-    hit('rendered text does not contain Targets proved 0 / 1')
+  if (
+    provedValue === undefined ||
+    provedTotal === undefined ||
+    !plain.includes(`Targets proved ${provedValue} / ${provedTotal}`)
+  ) {
+    hit(
+      `rendered text does not contain Targets proved ${provedValue ?? '<missing>'} / ${provedTotal ?? '<missing>'}`,
+    )
   }
   if (!plain.includes('Conditional ≠ verified')) {
     hit('rendered text does not state conditional ≠ verified')
@@ -78,7 +95,7 @@ function audit(html) {
 const args = process.argv.slice(2)
 if (args.includes('--self-test')) {
   const findings = audit(
-    '<dl><div><dt>Verified</dt><dd>0</dd></div><div><dt>Conditional</dt><dd>2</dd></div><div><dt>Targets proved</dt><dd>0<span> / 1</span></dd></div></dl>',
+    '<dl><div><dt>Verified</dt><dd data-stat="verified" data-value="0">0</dd></div><div><dt>Conditional</dt><dd data-stat="conditional" data-value="2">2</dd></div><div><dt>Targets proved</dt><dd data-stat="proved" data-value="0" data-total="1">0<span> / 1</span></dd></div></dl>',
   )
   if (!findings.some((finding) => finding.includes('Verified0'))) {
     console.error('rendered-contract: self-test did not fail merged counters')

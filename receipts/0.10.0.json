@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "0.10.0",
+  "date": "2026-12-10",
+  "title": "Verified null complementarity — axis exists, zero sign does not, h_bridge is sign-invariant",
+  "summary": "Verified 42i component: the null axis exists as the zero-wobble / nominal-plane state; no NullOrdinality has a zero sign and flip is fixed-point-free; ParadoxicalStationary is equivalent for every SignOrdinality, so a 0.9.0 h_bridge transports across a sign flip without changing its content; and a live 0.8.0 MirrorProxyGrant does not survive a flip of its active null orientation. The NullComplementarity record is proved with no hypotheses. This is not the riemann-invariance-42i target and discharges no analytic bridge; the checked module is sorry-free, and the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "2ac9b65f0921d53b5ab7bf08ac732511bd625ee6",
+    "path": "FortyTwoI/CheckComplementarity.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Complementarity.null_complementarity_invariant",
+    "statement": "theorem null_complementarity_invariant :\n    FortyTwoI.Complementarity.NullComplementarity",
+    "statement_sha256": "5b9b9cd2ddd4c08a751e10ac57f5dd89067beb80f634e698185f8789266b28bf"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48491466238",
+    "built_at": "2026-12-10T06:59:12.548Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-complementarity.sh"
+  },
+  "status": "verified",
+  "hypotheses": []
+}
