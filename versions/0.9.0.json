@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "0.9.0",
+  "date": "2026-12-10",
+  "title": "Conditional parabolic vertex — time-symmetric extremum at operational zero 1/2",
+  "summary": "Machine-checks a parabolic potential centred at the shifted operationalZero (1/2, keeping 0 excluded in AssumedTrue); proves ParadoxicalStationary (vanishing past/future timeGradient) characterizes a parabolic minimum (time flowing towards the locality) for positive SignOrdinality and a parabolic maximum (time flowing away) for negative SignOrdinality, forcing exact s.re = 1/2. Conditional on h_bridge linking calibrated quadrature cancellation to ParadoxicalStationary; no claimed discharge of h_bridge or RH. The checked module is sorry-free; the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "6500404e09315917e65bdf91da45660736b403a4",
+    "path": "FortyTwoI/CheckParabolicVertex.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.ParabolicVertex.parabolic_vertex_invariance_conditional",
+    "statement": "theorem parabolic_vertex_invariance_conditional\n    (c : FortyTwoI.ParabolicVertex.ParabolicCarrier)\n    (s : ℂ)\n    (h_cal : c.calibrated)\n    (h_cancel : c.cancellationHolds)\n    (h_bridge : c.calibrated ∧ c.cancellationHolds → FortyTwoI.ParabolicVertex.ParadoxicalStationary c.ordinality s) :\n    s.re = 1 / 2",
+    "statement_sha256": "49603048c4dbc6a9de020c409b77d7a7e8904856193b3962327f006f5bf85f8d"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48488684661",
+    "built_at": "2026-12-10T06:38:24.477Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-parabolic-vertex.sh",
+    "receipt": "receipts/0.9.0.json",
+    "receipt_sha256": "97540f388225ddf50f9b4602105abda04906c17b50c8147086eac72b8d45b273"
+  },
+  "status": "conditional",
+  "hypotheses": [
+    "ParabolicCarrier c (SignOrdinality, calibrated, cancellationHolds)",
+    "c.calibrated",
+    "c.cancellationHolds",
+    "h_bridge : c.calibrated ∧ c.cancellationHolds → ParadoxicalStationary c.ordinality s"
+  ],
+  "fingerprint": "fad9dfc119387e3f0cea4d03df0c8f45a7aeb650a06991d91011330e530b1f07"
+}
