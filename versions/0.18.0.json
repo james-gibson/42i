@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.18.0",
+  "date": "2026-12-10",
+  "title": "Verified tick rotation — line invariance and complement",
+  "summary": "Verified 42i claim-plane geometry: rotate R0->R1->R2->R3->R0 with rotate^4=id; neg is the 180-degree complement, equals rotate^2, is involutive, and commutes with rotate; plane(rotate r)=i*plane r and plane(neg r)=-plane r. Status complement swaps verifiedTrue/verifiedFalse and presumedTrue/presumedFalse, with dir(complement s)=-dir s and toRegister(complement s)=neg(toRegister s). Under z->i z the image of a line is a line, i * line d = line (i*d), and a vector is its line: vectorLine v = line v, with rotation mapping it to vectorLine (i*v). This is the claim-plane geometric layer: a straight line remains a line under tick rotation, and reversing verified true then rotating gives the complement invariant. It is not a ζ/RH bridge and discharges no analytic bridge. The checked module is sorry-free; the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "68e915c6285cc61c651bc491836b5c338b2ac7c7",
+    "path": "FortyTwoI/CheckTickRotation.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.TickRotation.tick_rotation_layer",
+    "statement": "theorem tick_rotation_layer :\n    FortyTwoI.TickRotation.TickRotationLayer",
+    "statement_sha256": "866ff6e63a635fb4a4cb3d2f02c790c38f2aef57fdf4b3fb55653121597af546"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48522142210",
+    "built_at": "2026-12-10T10:13:17.918Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-tick-rotation.sh",
+    "receipt": "receipts/0.18.0.json",
+    "receipt_sha256": "469dff1eeaa29aacb79169c57070c6386b7735d4f197e7c306d0a25ae4ce44b0"
+  },
+  "status": "verified",
+  "hypotheses": [],
+  "fingerprint": "d51c1098a2792d8bbb3f3cc368586f197bfe8b1c359d402cc1d72af095ff4aac"
+}
