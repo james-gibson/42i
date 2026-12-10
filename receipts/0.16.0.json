@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "0.16.0",
+  "date": "2026-12-10",
+  "title": "Verified 42i truth-status multiplication — verified/presumed versus real/imaginary",
+  "summary": "Verified 42i claim-plane status component: verifiedTrue, presumedTrue, verifiedFalse and presumedFalse align with R0..R3 and the directions +1, +i, -1, -i. Status multiplication is complex multiplication of those directions: verifiedFalse x verifiedFalse = verifiedTrue; verifiedFalse x presumedFalse = presumedTrue; presumedFalse x presumedFalse = verifiedFalse. The real quotient (-1)/(-2) = 1/2 is verified true, while (-1/2) x (-i) = +1/2 i is presumed true. Zero has no status (none) and is not null. This keeps the arithmetic quotient and the 42i status separate. Claim-plane/status nomenclature only: no ζ/RH bridge and no merge with the critical line. The checked module is sorry-free; the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "c6ace02b16413891a946b1eada53a6d192d0830b",
+    "path": "FortyTwoI/CheckTruthStatus.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.TruthStatus.truth_status_layer",
+    "statement": "theorem truth_status_layer :\n    FortyTwoI.TruthStatus.StatusLayer",
+    "statement_sha256": "df210001ec871c0031b98b400383e5650867d96635b77c71c25001e50b33cfc3"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48517312357",
+    "built_at": "2026-12-10T09:45:51.396Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-truth-status.sh"
+  },
+  "status": "verified",
+  "hypotheses": []
+}
