@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.21.0",
+  "date": "2026-12-10",
+  "title": "Verified inversion posture — three inversions decry, four match",
+  "summary": "Verified 42i security-posture component: taking the upstream known answer s.re = 1/2 as a hypothesis, three half-turn inversions s -> -s give -1/2 (decry) while four return 1/2 (match). The same parity holds on the claim plane: three tick rotations send R0 to R3 (the complement) and four return R0; three status complements send verifiedTrue to verifiedFalse and four return verifiedTrue. This is a posture check, not an upstream proof and not a ζ/RH bridge. A model whose inversion does not produce these results fails the check. The checked module is sorry-free; the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "ce4bcbc514aa0a1f2a94e52f4f02b1f037b1c99f",
+    "path": "FortyTwoI/CheckInversionPosture.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.InversionPosture.inversion_posture",
+    "statement": "theorem inversion_posture :\n    FortyTwoI.InversionPosture.PostureLayer",
+    "statement_sha256": "9ed5e5081e660b77444fe5abf7683124ca73d74671a164d8000b3f2d8e248bf4"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48535007256",
+    "built_at": "2026-12-10T11:27:53.643Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-inversion-posture.sh",
+    "receipt": "receipts/0.21.0.json",
+    "receipt_sha256": "c7ac90b966ed473360a572e666616c92f687c3f18c09b9cb3318b0bf20034af4"
+  },
+  "status": "verified",
+  "hypotheses": [],
+  "fingerprint": "9760088f44015157c52e1710dbee3dd609d2e6db2a92e007077877747f27c24d"
+}
