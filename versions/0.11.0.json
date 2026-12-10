@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "0.11.0",
+  "date": "2026-12-10",
+  "title": "Verified three-valued truth layer — nullable, false, true from Option Bool",
+  "summary": "Verified 42i component: the nullable/false/true layer is Option Bool (none = nullable, some false = falsum, some true = verum), not Nat. Every truth value is one of the three; the option reading round-trips both ways; negation is an involution commuting with the option reading; and lt3 is nullable when either side is absent and verum/falsum by < on present naturals, with 0 < 1 true and 0 > 1 false. This keeps nullable (an absent truth value) distinct from GroundOrdinal.null (a present ordinal) and from AssumedTrue (a trust zone). It is not the riemann-invariance-42i target and discharges no analytic bridge; the checked module is sorry-free, and the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "f688c75c1e3b3d7bb40f16ce2487ea2c6e863e42",
+    "path": "FortyTwoI/CheckTruthValue.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Truth.truth_value_layer",
+    "statement": "theorem truth_value_layer :\n    FortyTwoI.Truth.TruthValueLayer",
+    "statement_sha256": "2278075d483b18bf4c6aff76e7f3e2ccb8e5d1f572e1104baf73ed775828baf9"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48497067048",
+    "built_at": "2026-12-10T07:39:07.368Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-truth-value.sh",
+    "receipt": "receipts/0.11.0.json",
+    "receipt_sha256": "4b6756365d544fae85d8f5a56468be8c1f9efd7a8acb925d9e00e626981ee340"
+  },
+  "status": "verified",
+  "hypotheses": [],
+  "fingerprint": "9fcd430fdfd2d2a28111303a48a53ce05aad99c6d9e5a99b27a944749f2d1d34"
+}
