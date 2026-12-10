@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.14.0",
+  "date": "2026-12-10",
+  "title": "Verified limit selection — ratio 1/2 vs additive midpoint 3/2",
+  "summary": "Verified 42i limit component: for any sequences approaching 1 and 2, the ratio a_n / b_n tends to 1/2 while the additive midpoint (a_n + b_n) / 2 tends to 3/2. Both are genuine limits of different functionals; the two centers differ. 42i uses the ratio/normalization functional by definition, and the limit reading does not force that choice. This is not a bridge to ζ or BSD and does not formalize L-functions, ranks, BSD, or Faltings. It is not the riemann-invariance-42i target and discharges no analytic bridge; the checked module is sorry-free, and the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "41fb9032566d646278c5031b135dee434f35cf99",
+    "path": "FortyTwoI/CheckLimitSelection.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.LimitSelection.limit_selection_layer",
+    "statement": "theorem limit_selection_layer :\n    FortyTwoI.LimitSelection.LimitSelectionLayer",
+    "statement_sha256": "1a3a8a84b968cd272e36f4d331464b952547ef58a376d698c331eceab6d887f0"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48504583377",
+    "built_at": "2026-12-10T08:28:40.475Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-limit-selection.sh",
+    "receipt": "receipts/0.14.0.json",
+    "receipt_sha256": "247ff041a0b796d2cfc92807e0a92df390fd5539a54dd67380c3efe80a8e066d"
+  },
+  "status": "verified",
+  "hypotheses": [],
+  "fingerprint": "d9bf40db887037d92658a3eafd3313a7b17f17d08b2036d48130e302b698b24b"
+}
