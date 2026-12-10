@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "0.8.0",
+  "date": "2026-12-10",
+  "title": "Conditional prepayment-gated quadrature — four-step clock + named analytic bridge",
+  "summary": "Checked four-step quadrature (q0..q3) with q.rotate = i * q.unit; signed proactive/reactive cancellation under a caller-supplied null ordinality (±1); null flip revokes a cached prepayment slot; Nat.Coprime from prime + distinct; a prepayment escrow slot, mirror/proxy grant and ReactiveSettlement; and a simplified 3-way real-axis Zone classifier. Conditional on explicit h_bridge; the grant discharges only the phase-cancellation antecedent. The carrier references but does not extend 0.5.0 GroundedCarrier; no claimed discharge of h_bridge, no rendered / verified / RH / verified-target claim. No sorry in the checked module; repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "73f3982bf56f6bfd13f2767ceec4f405cd6f87ac",
+    "path": "FortyTwoI/CheckPrepayment.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Prepayment.prepayment_invariance_conditional",
+    "statement": "theorem prepayment_invariance_conditional\n    {C : Type*}\n    (c : FortyTwoI.Prepayment.PrepaymentCarrier C)\n    (s : ℂ)\n    (h_re : 0 < s.re)\n    (h_im : 0 ≤ s.im)\n    (h_zone : FortyTwoI.Prepayment.classifyZone s = .assumedTrue ∨\n      FortyTwoI.Prepayment.classifyZone s = .verifiedPrivate)\n    (h_cal : c.calibrated)\n    (h_q1 : c.grant.slot.step = .q1)\n    (h_bridge : FortyTwoI.Prepayment.ReactiveSettlement c.grant → s.re = 1 / 2) :\n    s.re = 1 / 2",
+    "statement_sha256": "c6a79e59359595fefcf3241bbd4398f54fddd544ad3372ea6f3f0761dd40038a"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48436050235",
+    "built_at": "2026-12-10T00:04:22Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-prepayment.sh"
+  },
+  "status": "conditional",
+  "hypotheses": [
+    "PrepaymentCarrier C c (base carrier, grant, caller-supplied calibrated : Prop)",
+    "p₀,p_k : Nat; Nat.Prime p₀; Nat.Prime p_k; p₀≠p_k",
+    "0 < s.re",
+    "s.im ≥ 0",
+    "classifyZone s = assumedTrue ∨ classifyZone s = verifiedPrivate",
+    "c.calibrated",
+    "c.grant.slot.step = q1",
+    "h_bridge : ReactiveSettlement c.grant → s.re=1/2"
+  ]
+}
