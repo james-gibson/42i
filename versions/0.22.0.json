@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.22.0",
+  "date": "2026-12-10",
+  "title": "Verified zero-split posture — posZero/negZero with rotations",
+  "summary": "Verified 42i posture component: posZero is magnitude 0, status verifiedTrue, register R0; negZero is magnitude 0, status verifiedFalse, register R2. Complement three times maps posZero to negZero and four times returns; the neg register three times maps R0 to R2 and four times returns; rotate three times maps R0 to R3 (opposing) and four times returns R0, while from R2 it maps to R1 and back. The real half-turn gives -1/2 after three inversions and 1/2 after four. This is a posture check, not an upstream proof and not a ζ/RH bridge. A model whose zero split or rotation parity disagrees decries. The checked module is sorry-free; the repo-wide h_pos_sign sorry in Analytic remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "893b994befded95d823a7d5224a97d2a6e97c833",
+    "path": "FortyTwoI/CheckZeroSplitPosture.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.ZeroSplitPosture.zero_split_posture",
+    "statement": "theorem zero_split_posture :\n    FortyTwoI.ZeroSplitPosture.ZeroSplitLayer",
+    "statement_sha256": "39f7177e0b3219b2366e1f8faa9da4802211f1fb3f4f5ad12563760ef421dbec"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48537181314",
+    "built_at": "2026-12-10T11:40:29.205Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-zero-split-posture.sh",
+    "receipt": "receipts/0.22.0.json",
+    "receipt_sha256": "6a3827e20b5fc43105a211dd280f8c1053536023f172fc9a56283eda292ce93a"
+  },
+  "status": "verified",
+  "hypotheses": [],
+  "fingerprint": "f1838ee24ad9562edde910445c26f6abd14919d026dcec61e657c45bd48ccfdf"
+}
