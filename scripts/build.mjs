@@ -189,7 +189,7 @@ const homeBody = `<section class="hero">
     <div><dt>Targets</dt> <dd data-stat="proved" data-value="${counts.proved}" data-total="${counts.targets}">${counts.proved} proved<span class="of"> · ${counts.targets - counts.proved} unproved</span></dd></div>
   </dl>
   <p class="note"><strong>Target scope:</strong> proved: ${targetList(provedTargetIds)} · unproved: ${targetList(unprovedTargetIds)}. A proved target is a pinned claim, not a difficulty score; the Riemann target remains separate.</p>
-  <p class="note"><strong>Repo-wide gap:</strong> <code>h_pos_sign</code> is still a <code>sorry</code> in <code>FortyTwoI/Analytic.lean</code>. A version is verified against its pinned module and commit; it is not a claim that the whole repository is <code>sorry</code>-free.</p>
+  <p class="note"><strong>Repo-wide gap:</strong> no <code>sorry</code> remains in <code>FortyTwoI/Analytic.lean</code>; <code>H_bridge</code> is a named hypothesis, so <code>riemann_invariance_42i</code> is conditional on it. A version is verified against its pinned module and commit; it is not a claim that the whole repository is <code>sorry</code>-free.</p>
   <p class="note"><strong>Public Lean4 tracking:</strong> the proof part is the ledger's public
   face. Every version pins its toolchain, its mathlib and proof commits, and a re-runnable
   command, so anyone can re-derive the receipt. A bad notation fails <em>in public</em> — a
@@ -199,7 +199,7 @@ const homeBody = `<section class="hero">
 <section id="limits" class="band">
   <h2>What “verified” does not mean</h2>
   <p>A verified version may be trivial. The standard measures fidelity to a pinned statement, not difficulty: a four-line <code>cases a &lt;;&gt; rfl</code> and a five-thousand-line analytic proof both read <code>verified</code>. The typechecker confirms the statement, not the mathematics.</p>
-  <p>It also does not mean the repository is globally <code>sorry</code>-free. The checked module is clean; <code>h_pos_sign</code> remains a <code>sorry</code> in <code>FortyTwoI/Analytic.lean</code>.</p>
+  <p>It also does not mean the repository is globally <code>sorry</code>-free. The checked module is clean, and the open bridge is a named hypothesis <code>H_bridge</code> (no <code>sorry</code>) in <code>FortyTwoI/Analytic.lean</code>; a <code>sorry</code> elsewhere in the repository would still be outside that receipt.</p>
 </section>
 
 <section id="claims-scope" class="band">
@@ -603,8 +603,8 @@ const notationBody = `<section class="hero">
 <section id="untouched" class="band">
   <div class="section-head"><h2>Notation added · target untouched</h2></div>
   <p>Proved: ${targetList(provedTargetIds)} · unproved: ${targetList(unprovedTargetIds)}.
-  <code>riemann-invariance-42i</code> remains unproved and <code>h_pos_sign</code> remains a
-  repo-wide <code>sorry</code>. The ring of notation does not change a target's status.</p>
+  <code>riemann-invariance-42i</code> remains unproved and <code>H_bridge</code> remains a
+  named hypothesis (no <code>sorry</code>). The ring of notation does not change a target's status.</p>
   <p class="meta">The tags on this page are curated (authored), unlike the ledger's statuses, which
   are derived from receipts and never authored.</p>
 </section>`
