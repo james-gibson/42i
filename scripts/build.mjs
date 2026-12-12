@@ -73,6 +73,7 @@ function layout({ title, description, path, body }) {
   <a class="brand" href="${href()}" aria-label="42i home">42i</a>
   <nav aria-label="Site">
     <a href="${href('contract/')}">Contract</a>
+    <a href="${href('notation/')}">Notation</a>
     <a href="${href('ledger.json')}">ledger.json</a>
     <a href="${SITE.repo}">GitHub</a>
     <a href="${SITE.coordinate}">le.gume</a>
@@ -492,10 +493,98 @@ ${esc(version.checks.command)}</code></pre>
 </article>`
 }
 
+// --- notation index (curated, not derived) --------------------------------
+const minorOf = (id) => parseInt(id.split('.')[1] ?? '0', 10)
+
+// The primitives a notation layer reuses. Authored on purpose: these tags are a
+// curated index of the notation ring, not a status. A version may carry several.
+const PRIMITIVES = {
+  '0.19.0': ['± parity'],
+  '0.20.0': ['line'],
+  '0.21.0': ['± parity'],
+  '0.22.0': ['± parity', 'fold'],
+  '0.23.0': ['fold', 'line'],
+  '0.24.0': ['fold', 'line'],
+  '0.25.0': ['line', '± parity'],
+  '0.26.0': ['line', 'fold'],
+  '0.27.0': ['± parity', 'fold'],
+  '0.28.0': ['fold'],
+  '0.29.0': ['line', '± parity'],
+  '0.30.0': ['± parity', 'fold'],
+  '0.31.0': ['± parity', 'fold'],
+  '0.32.0': ['line', '± parity'],
+  '0.33.0': ['± parity', 'fold'],
+  '0.34.0': ['fold', '± parity'],
+  '0.35.0': ['± parity', 'fold', 'line'],
+}
+
+const ringVersions = versions
+  .filter((version) => minorOf(version.id) >= 19)
+  .sort((a, b) => minorOf(a.id) - minorOf(b.id) || a.id.localeCompare(b.id))
+
+const primitiveTag = (primitive) => `<code>${esc(primitive)}</code>`
+
+const notationBody = `<section class="hero">
+  <p class="kicker">Notation index</p>
+  <h1>Three primitives, one ring.</h1>
+  <p class="lead">A curated map of the notation layers onto the three primitives they all reuse.
+  This is <strong>notation</strong>, not status: none of these tags is a target, and none of them
+  moves one. Statuses are derived by the ledger; the tags on this page are authored.</p>
+</section>
+
+<section id="primitives" class="band">
+  <div class="section-head"><h2>The three primitives</h2></div>
+  <article>
+    <h3>± parity</h3>
+    <p>The signed direction. <code>negZero ≠ posZero</code>, <code>AdmissiblePair q (−q)</code>,
+    and the half-turn <code>e^(iπ) = −1</code>. The sign survives a zero magnitude.</p>
+  </article>
+  <article>
+    <h3>fold</h3>
+    <p>The part→whole composition. The bracket/commutator, the boundary <code>∂∂ = 0</code>, the
+    density-weighted sum, the tick multiplication. The whole is the fold of its parts.</p>
+  </article>
+  <article>
+    <h3>line</h3>
+    <p>The nominal line <code>Re = 1/2</code> — the set fixed by <code>reflect</code> (<code>s ↦
+    1 − s</code>). Wobble <code>|Re − 1/2|</code> is zero exactly on it: flat, geodesic, balanced.</p>
+  </article>
+</section>
+
+<section id="ring" class="band">
+  <div class="section-head">
+    <h2>The ring (0.19.0 → 0.35.0)</h2>
+    <p>Notation layers added in this pass, and the primitives each one reuses.</p>
+  </div>
+  ${
+    ringVersions.length
+      ? table(
+          'Notation ring',
+          ['Version', 'Claim', 'Primitives'],
+          ringVersions.map((version) => [
+            `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a> ${badge(version.status)}`,
+            esc(version.title),
+            (PRIMITIVES[version.id] ?? []).map(primitiveTag).join(' '),
+          ]),
+        )
+      : empty('No notation layers yet.')
+  }
+</section>
+
+<section id="untouched" class="band">
+  <div class="section-head"><h2>Notation added · target untouched</h2></div>
+  <p>Proved: ${targetList(provedTargetIds)} · unproved: ${targetList(unprovedTargetIds)}.
+  <code>riemann-invariance-42i</code> remains unproved and <code>h_pos_sign</code> remains a
+  repo-wide <code>sorry</code>. The ring of notation does not change a target's status.</p>
+  <p class="meta">The tags on this page are curated (authored), unlike the ledger's statuses, which
+  are derived from receipts and never authored.</p>
+</section>`
+
 // --- write dist -----------------------------------------------------------
 rmSync(dist, { recursive: true, force: true })
 mkdirSync(join(dist, 'assets'), { recursive: true })
 mkdirSync(join(dist, 'contract'), { recursive: true })
+mkdirSync(join(dist, 'notation'), { recursive: true })
 mkdirSync(join(dist, 'specs'), { recursive: true })
 mkdirSync(join(dist, 'receipts'), { recursive: true })
 
@@ -527,6 +616,18 @@ writeFileSync(
       'The record, the receipt, the fingerprint, and what the 42i ledger checks before it calls a version verified.',
     path: 'contract/',
     body: contractBody,
+  }),
+  'utf8',
+)
+
+writeFileSync(
+  join(dist, 'notation', 'index.html'),
+  layout({
+    title: `Notation index · ${SITE.name}`,
+    description:
+      'A curated map of the 42i notation ring onto three primitives — ± parity, the fold, and the nominal line — none of which moves a target.',
+    path: 'notation/',
+    body: notationBody,
   }),
   'utf8',
 )
@@ -564,7 +665,7 @@ writeFileSync(
   'utf8',
 )
 
-const routes = ['', 'contract/', ...versions.map((version) => `versions/${version.id}/`)]
+const routes = ['', 'contract/', 'notation/', ...versions.map((version) => `versions/${version.id}/`)]
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -593,6 +694,7 @@ const llms = [
   `Repo: ${SITE.repo}`,
   `Ledger: ${absolute('ledger.json')}`,
   `Contract: ${absolute('contract/')}`,
+  `Notation: ${absolute('notation/')}`,
   '',
   '## Rule',
   '',
