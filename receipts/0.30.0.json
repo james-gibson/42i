@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "0.30.0",
+  "date": "2026-12-12",
+  "title": "Verified Whitehead-link carrier — the signed-zero (odd-parity) link",
+  "status": "verified",
+  "summary": "Defines a two-component carrier and its linkingCharge (product of two oriented magnitudes). The trivial unlink is <posZero, posZero> (even parity, status verifiedTrue); the Whitehead link model is <negZero, posZero> (odd parity, status verifiedFalse). Both have linking number 0 (charge magnitude vanishes) yet are distinct: whitehead_ne_unlink uses only that the signed-zero status survives the vanishing charge (negZero != posZero). Each component is individually unknotted (magnitude 0). This is a supplied correspondence: actual link nontriviality and the linking number are topological invariants that no 42i arithmetic reaches; the topological facts that motivate the model (unknotted solid torus has a solid-torus complement; Whitehead's contractible-but-not-R3 manifold) are prose only. Claim-plane/status nomenclature; no ζ/RH claim, no target. The repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "47196d31c8c4b87a87a2d7299b89dc6055de9e93",
+    "path": "FortyTwoI/CheckWhiteheadLink.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.WhiteheadLink.whitehead_link_layer",
+    "statement": "theorem whitehead_link_layer :\n    FortyTwoI.WhiteheadLink.WhiteheadLinkLayer",
+    "statement_sha256": "42e4b7e52bba44862c80a796e19d6890c7a1830a2157f792436462e254535d61"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CheckWhiteheadLink.lean",
+      "FortyTwoI/DeltaMass.lean",
+      "FortyTwoI/Lift.lean",
+      "FortyTwoI/MassDensity.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/WhiteheadLink.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48940962414",
+    "built_at": "2026-12-12T06:23:46.266Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-whitehead-link.sh"
+  },
+  "hypotheses": []
+}
