@@ -414,6 +414,11 @@ npm run build</code></pre>
   target's status is the only place that claim can appear, and only when the formal conditions are
   met.</p>
 
+  <p>The proof part is public Lean4 tracking: each version pins its toolchain, its mathlib and
+  proof commits, and a re-runnable command, so anyone can re-derive the receipt. If the notation is
+  bad, it fails <em>in public</em> — the changed statement no longer matches its pinned hash — not
+  in a private log.</p>
+
   <p class="back"><a href="${href()}">← All versions</a></p>
 </article>`
 
