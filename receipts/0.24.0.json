@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "0.24.0",
+  "date": "2026-12-12",
+  "title": "Verified fold comparison — 1-s preserves wobble, -s and single ticks do not",
+  "status": "verified",
+  "summary": "Compares the three through-and-back operations: T(s)=1-s is an involution that preserves wobble and ParadoxicalStationary; N(s)=-s is an involution but sends the vertex 1/2 to -1/2 with wobble 1 and is not stationary for the positive potential; the 90-degree tick R(s)=i s has R^4=id, restores wobble after four ticks, and sends 1/2 to i/2 with wobble 1/2 after one. Carrier zeros are reflect-closed. This is the fold comparison, not a ζ/RH bridge. No target is claimed; the repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "c7d0390c8b966db4ddc69c83a02a28678481d571",
+    "path": "FortyTwoI/CheckFoldThrough.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Fold.fold_through_42i_layer",
+    "statement": "theorem fold_through_42i_layer :\n    FortyTwoI.Fold.FoldLayer",
+    "statement_sha256": "80b480e56d35ac6a7abe8a919773ca99a85d669eb2b62929bf0e19f93ff2beff"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckFoldThrough.lean",
+      "FortyTwoI/FoldThrough.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/ParabolicVertex.lean",
+      "FortyTwoI/Plane.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48922678105",
+    "built_at": "2026-12-12T03:05:39.770Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-fold-through.sh"
+  },
+  "hypotheses": []
+}
