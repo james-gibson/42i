@@ -190,6 +190,10 @@ const homeBody = `<section class="hero">
   </dl>
   <p class="note"><strong>Target scope:</strong> proved: ${targetList(provedTargetIds)} · unproved: ${targetList(unprovedTargetIds)}. A proved target is a pinned claim, not a difficulty score; the Riemann target remains separate.</p>
   <p class="note"><strong>Repo-wide gap:</strong> <code>h_pos_sign</code> is still a <code>sorry</code> in <code>FortyTwoI/Analytic.lean</code>. A version is verified against its pinned module and commit; it is not a claim that the whole repository is <code>sorry</code>-free.</p>
+  <p class="note"><strong>Public Lean4 tracking:</strong> the proof part is the ledger's public
+  face. Every version pins its toolchain, its mathlib and proof commits, and a re-runnable
+  command, so anyone can re-derive the receipt. A bad notation fails <em>in public</em> — a
+  changed statement stops matching its pinned hash — not in a private log.</p>
 </section>
 
 <section id="limits" class="band">
