@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "0.23.0",
+  "date": "2026-12-12",
+  "title": "Conditional bridge input — 42i through itself",
+  "status": "conditional",
+  "summary": "Native 42i-through-itself composition: a GroundedCarrier proves CarrierZero c s → OnNominalPlane s; BridgeInput supplies h_bridge : NontrivialZero s ↔ CarrierZero c.toFoldedCarrier s; bridge_input_conditional composes them to s.re = 1/2. NontrivialZero is restated with the same definition as FortyTwoI.Analytic.NontrivialZero so the import closure does not include the analytic h_pos_sign sorry. h_bridge is supplied, not proved; no upstream proof is used. The default charge is forward time: qa = +1, qb = -1, qa + qb = 0.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "2bdab5efa6f1b93108d1f286366a1714ae3cf5b1",
+    "path": "FortyTwoI/CheckBridgeInput.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.bridge_input_conditional",
+    "statement": "theorem bridge_input_conditional\n    (input : FortyTwoI.Bridge.BridgeInput) (s : ℂ)\n    (hs : FortyTwoI.Bridge.NontrivialZero s) :\n    s.re = 1 / 2",
+    "statement_sha256": "4508ec5dbcacf16965c14a628669081a9d8b1444668ec754f071a5520c749a07"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/BridgeInput.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckBridgeInput.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48919045005",
+    "built_at": "2026-12-12T02:29:09.404Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-bridge-input.sh"
+  },
+  "hypotheses": [
+    "BridgeInput input (GroundedCarrier + supplied h_bridge)",
+    "NontrivialZero s"
+  ]
+}
