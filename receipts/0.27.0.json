@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "0.27.0",
+  "date": "2026-12-12",
+  "title": "Verified Euler periodicity — u(x,t) = u(x + e_j, t) as Euler's identity",
+  "status": "verified",
+  "summary": "Defines eulerPhase s = exp(2π i s) and the fundamental spatial mode eulerMode j a (x,t) = a t * eulerPhase (x j). Euler's identity exp(π i) + 1 = 0 gives eulerPhase (1/2) = -1 and eulerPhase (1/4) = i, and eulerPhase 1 = 1. A half-step (1/2) e_j inverts the mode (eulerMode (x + (1/2)e_j) = - eulerMode x, so their sum is 0). Two half-steps are one unit step ((1/2)e_j + (1/2)e_j = e_j), and the full unit shift is periodic: eulerMode x = eulerMode (x + e_j), i.e. u(x,t) = u(x + e_j, t). The periodicity is rewritten in Euler form as eulerMode (x + e_j) + exp(π i) * eulerMode x = 0. This is a spatial-periodicity / Fourier statement, not a ζ/RH claim. No target is claimed; the repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "f01f69429b41c301c4fe4c26cf34e57632de6a5b",
+    "path": "FortyTwoI/CheckEulerPeriodicity.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.EulerPeriodicity.euler_periodicity_layer",
+    "statement": "theorem euler_periodicity_layer :\n    FortyTwoI.EulerPeriodicity.EulerPeriodicityLayer",
+    "statement_sha256": "35294f399e0556110697b5d82d8cec9ae1bc6b014dd2ab12009b5cde33559b83"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/CheckEulerPeriodicity.lean",
+      "FortyTwoI/EulerPeriodicity.lean",
+      "FortyTwoI/Lift.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48936491766",
+    "built_at": "2026-12-12T05:34:09.955Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-euler-periodicity.sh"
+  },
+  "hypotheses": []
+}
