@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "0.34.0",
+  "date": "2026-12-12",
+  "title": "Verified Hodge-cycle notation — triangle clusters, folding through the zeroth",
+  "status": "verified",
+  "summary": "Builds the cycle notation out of triangle node clusters (simplices), not algebraic-geometry Chow groups. A triangle cluster is three nodes with an oriented circulation 0→1→2→0; edgeSign gives each node a ± orientation sign per edge. Verified: triangle_boundary_zero (every node nets zero sign, i.e. the boundary of the boundary is zero, so the triangle is a closed cycle); triangle_total_zero (folding the cluster through the zeroth gives total signed measure zero); triangle_parity_pair (the ± signs are AdmissiblePair 1 (-1)); lone_zero_no_orientation. This is the combinatorial/homological shadow of an algebraic cycle, not the Hodge conjecture: the (p,p)/algebraic correspondence is declared, not discharged; 'every Hodge class is algebraic' remains open (known at codim 1, Lefschetz (1,1)). No ζ/RH claim, no target. The repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "b6605bd9f74501d35fac9ead297065c07b881604",
+    "path": "FortyTwoI/CheckHodgeCycle.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.HodgeCycle.hodge_cycle_layer",
+    "statement": "theorem hodge_cycle_layer :\n    FortyTwoI.HodgeCycle.HodgeCycleLayer",
+    "statement_sha256": "0ed3602f635d9f5ec999bebac52a8776c1a9508ba48177d4101ac55d2d05036d"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/AlarmLatch.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CheckHodgeCycle.lean",
+      "FortyTwoI/DeltaMass.lean",
+      "FortyTwoI/HodgeCycle.lean",
+      "FortyTwoI/Lift.lean",
+      "FortyTwoI/MassDensity.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/ThurstonGeometries.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/WhiteheadLink.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/49006709603",
+    "built_at": "2026-12-12T17:58:56.087Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-hodge-cycle.sh",
+    "receipt": "receipts/0.34.0.json",
+    "receipt_sha256": "2e2380d0040470d78321611e7ca79e6ba12d1fa6a14843f79d405941a06b4729"
+  },
+  "hypotheses": [],
+  "fingerprint": "8bdc7e1f7ad354b935a8d5c6992261eb27c48a33e4bd8ae95e48f2fc481444cd"
+}
