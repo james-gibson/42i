@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "0.33.0",
+  "date": "2026-12-12",
+  "title": "Verified alarm latch — pull-low idle, pull-high exposure",
+  "status": "verified",
+  "summary": "The 'unexposed pulled low / exposed pulled high' observation as a notation layer. set latches high (exposure), reset latches low (invalidation); toggle is one tick, mapping set↔reset (the Euler half-turn e^(iπ)=-1, toggling twice returns). On the Status group, tick = ·(+i) is period 4 (tick⁴=id) and tick² is the invalidation ·(-1). The reactant agent isotope is the matched ± pair AdmissiblePair 1 (-1), and a lone zero has no reactant. Charge +1 = pulled high (R0), −1 = pulled low (R1). The trace is an address index Fintype.card (Fin d × Fin k) = d*k. Honesty recorded: a pull-high alarm is O(1)-latency notification (event-driven, not polled), but building the trace is O(n) and it never shortens search. No complexity or ζ/RH claim. The repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "516ed4f8c31d70d9bba28b730dfb918e042d2fe4",
+    "path": "FortyTwoI/CheckAlarmLatch.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.AlarmLatch.alarm_latch_layer",
+    "statement": "theorem alarm_latch_layer :\n    FortyTwoI.AlarmLatch.AlarmLatchLayer",
+    "statement_sha256": "6012e934b7f8fd92b2a8daed8c00472285424993aef2b6c325f05214b8deda0c"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/AlarmLatch.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CheckAlarmLatch.lean",
+      "FortyTwoI/DeltaMass.lean",
+      "FortyTwoI/Lift.lean",
+      "FortyTwoI/MassDensity.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/ThurstonGeometries.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/WhiteheadLink.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48948507469",
+    "built_at": "2026-12-12T07:48:49.487Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-alarm-latch.sh"
+  },
+  "hypotheses": []
+}
