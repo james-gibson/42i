@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "0.28.0",
+  "date": "2026-12-12",
+  "title": "Verified mass — the density functor over a finite partition",
+  "status": "verified",
+  "summary": "Defines DensityField n = Fin n -> OrientedMagnitude (so a cell can be negZero: zero mass with a sign, notated rather than erased) and mass = sum of magnitude * volume, the density functor. Theorems: mass_nonneg (nonnegative volumes give nonnegative mass); mass_single_cell and mass_two_cells (whole = sum of parts over a one-/two-cell partition); two_halves_make_whole (two half-density cells sum to 1, i.e. 2*(1/2)=1); neg_zero_cell_mass_zero and neg_zero_ne_pos_zero_field (a negZero cell has zero mass yet is a distinct field from the all-posZero field). This is the absolutely-continuous part of mass only; the singular (delta) part is separate (0.29.0). Claim-plane/status nomenclature; no ζ/RH claim, no target. The repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "fe531ef661cc63b9a16fd5ca6647b854479abe49",
+    "path": "FortyTwoI/CheckMassDensity.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.MassDensity.mass_density_layer",
+    "statement": "theorem mass_density_layer :\n    FortyTwoI.MassDensity.MassDensityLayer",
+    "statement_sha256": "6f3ec4774b3d19299a6e4317f6c9774838cc3e8ac0cd7fe6b884546f79622ba6"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CheckMassDensity.lean",
+      "FortyTwoI/Lift.lean",
+      "FortyTwoI/MassDensity.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TruthStatus.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48938540606",
+    "built_at": "2026-12-12T05:56:29.326Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-mass-density.sh"
+  },
+  "hypotheses": []
+}

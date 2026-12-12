@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "0.29.0",
+  "date": "2026-12-12",
+  "title": "Verified singular carrier — the delta mass and the signed-zero complement",
+  "status": "verified",
+  "summary": "Defines SingularCarrier (point, pointMassive, density): mass concentrated at a single point with a supplied value pointMassive, and the signed zero negZero everywhere else. The 'infinite density at the point' is a prose convention (a real number cannot be infinite); the concentrated value is supplied, not derived. The canonical carrier is the delta at the nominal origin 1/2 with verifiedFalseHalf (magnitude 1/2, status verifiedFalse, toComplex = -1/2), and negZero off the point: off_point_zero_complex collapses to 0 while the signed-zero status is retained (the 'negative zero t' notation). Completes the mass decomposition with 0.28.0 (density functor = absolutely continuous; delta carrier = singular). Claim-plane/status nomenclature; no ζ/RH claim, no target. The repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "43219939f4ef8416b02a926a3dc8c16e67b194f2",
+    "path": "FortyTwoI/CheckDeltaMass.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.DeltaMass.delta_mass_layer",
+    "statement": "theorem delta_mass_layer :\n    FortyTwoI.DeltaMass.DeltaMassLayer",
+    "statement_sha256": "c462e10929a9d9b122418c30812a94535b18100d97346c81ce0cc5ad77c8ea3b"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CheckDeltaMass.lean",
+      "FortyTwoI/DeltaMass.lean",
+      "FortyTwoI/Lift.lean",
+      "FortyTwoI/MassDensity.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TruthStatus.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48939245220",
+    "built_at": "2026-12-12T06:09:38.193Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-delta-mass.sh"
+  },
+  "hypotheses": []
+}
