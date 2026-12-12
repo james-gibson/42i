@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "0.25.0",
+  "date": "2026-12-12",
+  "title": "Verified zero-wobble counterexample — the universal exclusion is false",
+  "status": "verified",
+  "summary": "The proposed zero_wobble_exclusion cannot be a theorem for every GroundedCarrier. A carrier with charge = max(signedDeparture, 0) + 1 and dualCharge = max(-signedDeparture, 0) + 1 is calibrated, reflect-closed, non-negative, and has no carrier zeros, yet at s = 1/2 it is not CarrierZero while s.re = 1/2. Therefore CarrierZero c s ↔ s.re = 1/2 is false for that valid carrier and is not universal. The exclusion remains an assumption about a specific carrier, not an axiom or a theorem of the structure. No ζ/RH claim.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "b9c2e003b29edceede64c3f26b8adef54af4d5f5",
+    "path": "FortyTwoI/CheckZeroWobbleCounterexample.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Counterexample.counterexample_layer",
+    "statement": "theorem counterexample_layer :\n    FortyTwoI.Counterexample.CounterexampleLayer",
+    "statement_sha256": "d6185327aaac0ed7d0b7aa6e2cfa80dfe89b8f9ed2ce8a20ce317c5e8c22c7cd"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckZeroWobbleCounterexample.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/ZeroWobbleCounterexample.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48923855852",
+    "built_at": "2026-12-12T03:17:47.088Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-zero-wobble-counterexample.sh"
+  },
+  "hypotheses": []
+}
