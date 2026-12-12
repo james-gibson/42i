@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "0.26.0",
+  "date": "2026-12-12",
+  "title": "Verified 42i lift — positive nominal chart and negative dual chart",
+  "status": "verified",
+  "summary": "Defines lift a z = a + z. The positive lift sends 0 to 1/2, satisfies 2 * lift(1/2) 0 = 1, sends i to 1/2 + i with real part 1/2, and has preimage Re=1/2 equal to Re=0. The negative lift sends 0 to -1/2 and has preimage Re=1/2 equal to Re=1. Therefore a fact can invert under a negative lift unless the fact is translated with it. This is a coordinate statement, not a ζ/RH claim. No target is claimed; the repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "a169570fa7cf4b6a33616bb0c575c81489d90ffb",
+    "path": "FortyTwoI/CheckLift.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lift.lift_layer",
+    "statement": "theorem lift_layer :\n    FortyTwoI.Lift.LiftLayer",
+    "statement_sha256": "04657973ea7f432a9d7c1d833af061652b4389836ded5a00d7312a7a81639e48"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/CheckLift.lean",
+      "FortyTwoI/Lift.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48925965676",
+    "built_at": "2026-12-12T03:39:44.565Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-lift.sh",
+    "receipt": "receipts/0.26.0.json",
+    "receipt_sha256": "7c87ceaad7e9a9192f16e37a83d26ad554c88805281cd59819c7f76fb8fe600f"
+  },
+  "hypotheses": [],
+  "fingerprint": "0035f878fbb4b5a5ea423c732ef36ea61740925792b8827f586affe5dbab9d45"
+}
