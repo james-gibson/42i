@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "0.31.0",
+  "date": "2026-12-12",
+  "title": "Verified Thurston-geometries register — the 8 = 4 × 2 notation",
+  "status": "verified",
+  "summary": "A notation layer, not a proof of Geometrization. Defines the eight Thurston model geometries as an inductive Geometry, placed onto a register of Fin 4 (status) x Fin 2 (parity). Verified as pure finite combinatorics: status_slots = 4, parity_slots = 2, register_card = 8, geometry_card = 8, and geometry_card_eq_register; register_decomposes splits each geometry into its status and parity slot, and roundtrip shows the naming is consistent. The semantics (which slot is really S3/H3/etc., and Perelman's theorem that every closed 3-manifold decomposes into geometrizable pieces) are out of scope and not claimed. Claim-plane/status nomenclature; no ζ/RH claim, no target. The repo-wide h_pos_sign sorry remains.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "d389fad90f6529cca04995f4e773794de37afcb9",
+    "path": "FortyTwoI/CheckThurstonGeometries.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.ThurstonGeometries.thurston_geometries_layer",
+    "statement": "theorem thurston_geometries_layer :\n    FortyTwoI.ThurstonGeometries.ThurstonGeometriesLayer",
+    "statement_sha256": "f130b9ca4b1b75a3a195c4095df7d7547b2b155f8b3d4fd9d55eb2e8c9076626"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CheckThurstonGeometries.lean",
+      "FortyTwoI/DeltaMass.lean",
+      "FortyTwoI/Lift.lean",
+      "FortyTwoI/MassDensity.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/ThurstonGeometries.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/WhiteheadLink.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/48942271114",
+    "built_at": "2026-12-12T06:38:58.087Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-thurston-geometries.sh",
+    "receipt": "receipts/0.31.0.json",
+    "receipt_sha256": "ef0745b2686d1e088e0c3b9e26e8dc90f665e92c5ed5444cb2bd8975bb7de240"
+  },
+  "hypotheses": [],
+  "fingerprint": "b227e7c54bba1db0dd12492294cd4ed0b6f6539f2d2b13f5fbdf1867420fb968"
+}
