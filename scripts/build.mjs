@@ -526,14 +526,14 @@ const primitiveTag = (primitive) => `<code>${esc(primitive)}</code>`
 
 const notationBody = `<section class="hero">
   <p class="kicker">Notation index</p>
-  <h1>Three primitives, one ring.</h1>
-  <p class="lead">A curated map of the notation layers onto the three primitives they all reuse.
+  <h1>Five primitives, one ring.</h1>
+  <p class="lead">A curated map of the notation layers onto the primitives they reuse.
   This is <strong>notation</strong>, not status: none of these tags is a target, and none of them
   moves one. Statuses are derived by the ledger; the tags on this page are authored.</p>
 </section>
 
 <section id="primitives" class="band">
-  <div class="section-head"><h2>The three primitives</h2></div>
+  <div class="section-head"><h2>The primitives</h2></div>
   <article>
     <h3>± parity</h3>
     <p>The signed direction. <code>negZero ≠ posZero</code>, <code>AdmissiblePair q (−q)</code>,
@@ -548,6 +548,21 @@ const notationBody = `<section class="hero">
     <h3>line</h3>
     <p>The nominal line <code>Re = 1/2</code> — the set fixed by <code>reflect</code> (<code>s ↦
     1 − s</code>). Wobble <code>|Re − 1/2|</code> is zero exactly on it: flat, geodesic, balanced.</p>
+  </article>
+  <article>
+    <h3>zero/seed</h3>
+    <p>The canonical reference measured from — the operational zero <code>0_42 = 1/2</code>, the
+    shared tick. Precalculations are <em>not stored</em>: they are re-derived from the seed on
+    demand ("derived, never authored"). The deal is inverted — keep the seed at <code>O(1)</code>,
+    regenerate the rest.</p>
+  </article>
+  <article>
+    <h3>throttle <span class="label">authored</span></h3>
+    <p>Speed is a decreasing policy function of wobble, compared against the shared tick: a
+    balanced node (zero wobble, geodesic) runs at nominal rate, a wobbling node slows. This is
+    42i's rate limiter — the basis of its DDoS-protection claim. The grant is
+    <strong>authored</strong>: "balanced ⇒ unrestricted" is a policy, not a fact; "balanced ⇒
+    zero wobble" is the fact. One mitigation layer, not a proof of invulnerability.</p>
   </article>
 </section>
 
