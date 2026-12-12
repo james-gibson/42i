@@ -564,6 +564,11 @@ const notationBody = `<section class="hero">
     <strong>authored</strong>: "balanced ⇒ unrestricted" is a policy, not a fact; "balanced ⇒
     zero wobble" is the fact. One mitigation layer, not a proof of invulnerability.</p>
   </article>
+  <p class="note"><strong>Readings, not primitives.</strong> The <em>grace tick</em> — the tick's
+  reading of a geometric phase, quantized to <code>0</code> or <code>π</code> (the half) — is a
+  name for machinery already present (the tick, the ±, the zero), not a sixth primitive. The
+  physics is Bohr–Sommerfeld's, Berry's, and Landau's, not 42i's: 42i only notates the resulting
+  half. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
