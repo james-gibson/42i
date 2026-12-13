@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "0.37.0",
+  "date": "2026-12-13",
+  "title": "Verified unique null — the involution anchors at 1/2",
+  "status": "verified",
+  "summary": "Generalizes the null from 1/2 to an arbitrary real c via Departure_c c s = s.re - c and Wobble_c c s = |s.re - c|, then proves 1/2 is the unique phase where the functional-equation involution s ↦ 1 - s preserves wobble (isometry) and flips departure (oddness, the charge involution q_a + q_b = 0). departure_odd_unique and wobble_isometry_unique are iff: the involution behaves exactly when c = 1/2. The operational zero 0_42 = 1/2 is therefore forced, not chosen — the twin pairing decoheres at every other null. Pins the anchor, not RH. No target, no sorry.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "c6697e5921827c18df903cc300c6938514321eb3",
+    "path": "FortyTwoI/CheckUniqueNull.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.UniqueNull.unique_null_layer",
+    "statement": "theorem unique_null_layer :\n    FortyTwoI.UniqueNull.UniqueNullLayer",
+    "statement_sha256": "2b49196249bc4024a785f74accc899501bb1ea01a6e137a6309bfc8621264cd4"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckUniqueNull.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/UniqueNull.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/49046659264",
+    "built_at": "2026-12-13T00:41:32.626Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-unique-null.sh"
+  },
+  "hypotheses": []
+}
