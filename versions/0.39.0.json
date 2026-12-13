@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "0.39.0",
+  "date": "2026-12-13",
+  "title": "Verified trivial seeds — negative values are excluded by theorem",
+  "status": "verified",
+  "summary": "Composes 42i's real line and departure with Stoll–Loeffler–Tao's theorem that the zeros of ζ in the closed left half-plane Re s ≤ 0 are exactly the trivial ones. Proves: every trivial zero -2(n+1) lies on the real line (trivial_zero_on_real_line); every zero with Re ≤ 0 is trivial (zero_of_nonpos_re_is_trivial); no nontrivial zero has Re ≤ 0 (nontrivial_zero_has_pos_re) — so discovering a negative value would contradict the theorem, not merely disrupt it; a zero with departure ≤ -1/2 is a trivial seed (zero_of_departure_le_neg_half); and every trivial zero has negative departure (trivial_zero_departure_negative). For Dirichlet characters the parity is the character's sign at -1: even characters vanish at even negative integers, odd characters at odd negative integers (even_character_trivial_zero, odd_character_trivial_zero) — 42i's ± parity primitive. The integers-to-primes link (Bernoulli, von Staudt–Clausen, Kummer) is declared, not formalized: Mathlib does not carry von Staudt–Clausen. Attribution: Stoll, Loeffler, Tao. No target, no sorry.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "bd06ca2f27bc12dd50375d96ac98754dfe16d96a",
+    "path": "FortyTwoI/CheckTrivialSeeds.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.TrivialSeeds.trivial_seeds_layer",
+    "statement": "theorem trivial_seeds_layer :\n    FortyTwoI.TrivialSeeds.TrivialSeedsLayer",
+    "statement_sha256": "3601b9be5725be96a036051a9572214b7122b8b304bcc4655cb52c8197eac841"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckTrivialSeeds.lean",
+      "FortyTwoI/ModifiedGRH.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TrivialSeeds.lean",
+      "FortyTwoI/TruthStatus.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/49054821112",
+    "built_at": "2026-12-13T02:12:35.387Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-trivial-seeds.sh",
+    "receipt": "receipts/0.39.0.json",
+    "receipt_sha256": "8d0948c44cddd9e367e7a946e8e949ebec6163a0a36f8ecf0cac3adcc21d6579"
+  },
+  "hypotheses": [],
+  "fingerprint": "64e98810b9c34935c3e036340e90256ab1bc6b42a0a23fe3664698652a4689a6"
+}
