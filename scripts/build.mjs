@@ -525,6 +525,10 @@ const PRIMITIVES = {
   '0.33.0': ['± parity', 'fold'],
   '0.34.0': ['fold', '± parity'],
   '0.35.0': ['± parity', 'fold', 'line'],
+  '0.36.0': ['fold', 'line'],
+  '0.37.0': ['line', '± parity'],
+  '0.38.0': ['line', 'fold'],
+  '0.39.0': ['line', 'zero/seed', '± parity'],
 }
 
 const ringVersions = versions
@@ -573,16 +577,21 @@ const notationBody = `<section class="hero">
     <strong>authored</strong>: "balanced ⇒ unrestricted" is a policy, not a fact; "balanced ⇒
     zero wobble" is the fact. One mitigation layer, not a proof of invulnerability.</p>
   </article>
-  <p class="note"><strong>Readings, not primitives.</strong> The <em>grace tick</em> — the tick's
-  reading of a geometric phase, quantized to <code>0</code> or <code>π</code> (the half) — is a
-  name for machinery already present (the tick, the ±, the zero), not a sixth primitive. The
-  physics is Bohr–Sommerfeld's, Berry's, and Landau's, not 42i's: 42i only notates the resulting
-  half. Deburdened by attribution.</p>
+  <p class="note"><strong>Readings, not primitives.</strong> Three authored readings name
+  machinery already present; none is a sixth primitive. The <em>grace tick</em> — the tick's
+  reading of a geometric phase, quantized to <code>0</code> or <code>π</code> (the half) — is
+  Bohr–Sommerfeld's, Berry's, and Landau's: 42i only notates the half. The <em>wobble velocity</em>
+  — the phase at a prime, <code>θ_p = −t·log p</code>, so its rate in <code>t</code> is
+  <code>−log p</code> — is where Artin's density lives (the Frobenius at <code>p</code>, i.e., the
+  distribution of these phase rotations); 42i notates the velocity, the density is Artin's, and no
+  Frobenius is formalized. The <em>observation tick</em> — Kudla's seesaw pairs two Eisenstein/theta
+  lifts, the 42i tick is the quarter-turn <code>z ↦ i·z</code> — is the same shape of small-order
+  symmetry; the reading is notation, and no theta lifts are formalized. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
   <div class="section-head">
-    <h2>The ring (0.19.0 → 0.35.0)</h2>
+    <h2>The ring (0.19.0 → 0.39.0)</h2>
     <p>Notation layers added in this pass, and the primitives each one reuses.</p>
   </div>
   ${
