@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "0.38.0",
+  "date": "2026-12-13",
+  "title": "Verified notation — the modified grand Riemann hypothesis (Sarnak)",
+  "status": "verified",
+  "summary": "Notates Sarnak's modified grand Riemann hypothesis (mGRH) — nontrivial zeros of all automorphic L-functions lie on the critical line Re(s)=1/2 or the real line Im(s)=0 — in 42i's own primitives: CriticalLine s := Wobble s = 0, RealLine s := s.im = 0, and the disjunction (truth-value, 0.11.0). Proves three faithful identifications, not the conjecture: both lines are invariant under the functional-equation fold s ↦ 1 − s (critical_line_invariant via wobble_one_sub; real_line_invariant), and they meet exactly at the seed 0_42 = 1/2 (critical_and_real_is_seed). By 0.37.0 the critical line is the unique null phase where the fold is isometric — so the mGRH reads 'zeros on the unique null line or the fold's other invariant line'. ModifiedGrandRiemann is stated over an abstract zero-predicate (declared correspondence; automorphic L-functions are outside Mathlib). Attribution: P. Sarnak; 42i only notates, never asserts. Dirichlet L-functions L(s,χ) are the self-dual abelian case, where the real-line disjunct collapses. No target, no sorry.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "ceafa94edd9f8cff37ab2d2bb3c5df3157145fd7",
+    "path": "FortyTwoI/CheckModifiedGRH.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.ModifiedGRH.modified_grh_layer",
+    "statement": "theorem modified_grh_layer :\n    FortyTwoI.ModifiedGRH.ModifiedGRHLayer",
+    "statement_sha256": "3c8032a6962452bb092e661fd8641b52389dab03c02e7ca8ac808886e3f24f16"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckModifiedGRH.lean",
+      "FortyTwoI/ModifiedGRH.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TruthStatus.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/49048884745",
+    "built_at": "2026-12-13T01:06:14.210Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-modified-grh.sh",
+    "receipt": "receipts/0.38.0.json",
+    "receipt_sha256": "532b318ec24c863f2f5d22d1f94d07262d3063d7312d7fce79c0fc2ccfa5ca59"
+  },
+  "hypotheses": [],
+  "fingerprint": "8a4642525cc30f89cc1408cb759c79b4f5fa0cc310b9e2211b4c41fae5b85029"
+}
