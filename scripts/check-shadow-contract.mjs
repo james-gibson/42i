@@ -2,10 +2,12 @@
 // The shadow contract — the duality/stakes landings as ledger invariants.
 //
 // These are 42i tests, not physics claims. Each check encodes an invariant the
-// sightings exposed (skillz `docs/ocd/shadow/README.md`, 4–6): when a check fires,
+// sightings exposed (skillz `docs/ocd/shadow/README.md`, 4–7): when a check fires,
 // something in the LEDGER broke — not the world moving. When all pass, the ledger is
-// intact and says nothing about Higgs, strings, or ζ. A green run is silence, not
-// evidence; that boundary is the whole point of `exp/falsifier-vacuity`.
+// intact and says nothing about Higgs, strings, ζ, or which day it is. A green run is
+// silence, not evidence; that boundary is the whole point of `exp/falsifier-vacuity`.
+// The versions suite (`phase-monotone`) holds the ledger to the reader's second form:
+// every building block from here up follows the phase the observer/shadow determined.
 //
 // `--self-test` proves the contract can fail: it mutates one invariant at a time and
 // demands a catch. A checker without a self-test is a guard that never fires —
@@ -14,17 +16,66 @@
 // The figures read from the one canonical copy: skillz `docs/ocd/lattice.json`
 // (`--lattice=<path>` or $SKILLZ_LATTICE). No private copies, per the lattice header.
 
-import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const argPath = process.argv.find((a) => a.startsWith('--lattice='))?.slice(10)
 const LATTICE = resolve(argPath ?? process.env.SKILLZ_LATTICE ??
   `${process.env.HOME}/skillz/docs/ocd/lattice.json`)
+const VERSIONS = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'versions')
 
 function gcd(a, b) {
   a = Math.abs(a); b = Math.abs(b)
   while (b) { [a, b] = [b, a % b] }
   return a
+}
+
+/**
+ * The observer's phase, over the ledger's own published blocks.
+ *
+ * Sighting 7, the reader's second form: *"every building block from here up is required
+ * to follow the phase determined by the observer/shadow."* The face this has in the
+ * ledger: versions are appended, and each block's recorded tick (date) must not precede
+ * its predecessor in id order. A backfilled date is retroactive history — the block that
+ * stopped following the announced phase. The honest correction is already rule here:
+ * "a correction is a new version, not a edit; a withdrawal is a retracted record" —
+ * append-only is the phase obligation in force.
+ *
+ * Caveat earned building this check: a comparator of `key(a) - key(b)` over ARRAYS
+ * coerces to NaN and the sort silently no-ops — the first run reported three false
+ * drifts, all artifacts of `0.19.0 < 0.2.0` lexicographic order. A checker must be
+ * able to fail AND able to pass; both directions get a self-test.
+ */
+export function checkPhaseOrder(records) {
+  const fails = []
+  const key = (id) => String(id).split('.').map(Number)
+  const sorted = [...records].sort((a, b) => {
+    const A = key(a.id); const B = key(b.id)
+    return (A[0] ?? -1) - (B[0] ?? -1) || (A[1] ?? -1) - (B[1] ?? -1) || (A[2] ?? -1) - (B[2] ?? -1)
+  })
+  for (let i = 1; i < sorted.length; i++) {
+    const prev = sorted[i - 1]; const cur = sorted[i]
+    if (typeof cur.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(cur.date)) {
+      fails.push(`phase-monotone: ${cur.id} has no well-formed date — the tick is unreadable`)
+      continue
+    }
+    if (cur.date < prev.date) {
+      fails.push(`phase-monotone: ${cur.id} (${cur.date}) precedes ${prev.id} (${prev.date})` +
+        ' — a block out of the observer phase; retraction amends history, backfill does not')
+    }
+  }
+  return fails
+}
+
+export function loadVersions() {
+  if (!existsSync(VERSIONS)) {
+    console.error(`no versions, no verdict: ${VERSIONS} not found (fail-closed)`)
+    process.exit(2)
+  }
+  return readdirSync(VERSIONS)
+    .filter((f) => f.endsWith('.json') && f !== 'README.md')
+    .map((f) => JSON.parse(readFileSync(join(VERSIONS, f), 'utf8')))
 }
 
 export function checkShadowContract(L) {
@@ -170,14 +221,15 @@ function load() {
 
 function selfTest() {
   const L = load()
+  const V = loadVersions()
   let ok = true
-  const base = checkShadowContract(L)
+  const base = [...checkShadowContract(L), ...checkPhaseOrder(V)]
   if (base.length) {
-    console.error('self-test: the shipped lattice already fails the contract:')
+    console.error('self-test: the shipped ledger already fails the contract:')
     console.error(base.map((f) => `  ${f}`).join('\n'))
     ok = false
   } else {
-    console.log('self-test: baseline passes (the shipped lattice satisfies the contract)')
+    console.log('self-test: baseline passes (the shipped lattice and versions satisfy the contract)')
   }
   for (const [id, mutate] of breakages()) {
     const C = structuredClone(L)
@@ -190,17 +242,33 @@ function selfTest() {
       ok = false
     }
   }
+  const vCases = [
+    ['phase-monotone', (C) => { C.find((v) => v.id === '0.20.0').date = '2026-01-01' }],
+    ['phase-monotone', (C) => { C.find((v) => v.id === '0.39.0').date = 'not-a-tick' }],
+  ]
+  for (const [id, mutate] of vCases) {
+    const C = structuredClone(V)
+    mutate(C)
+    const fails = checkPhaseOrder(C)
+    if (fails.some((f) => f.startsWith(`${id}:`))) {
+      console.log(`self-test: ${id.padEnd(16)} → caught (${mutate === vCases[0][1] ? 'backfilled date' : 'unreadable tick'})`)
+    } else {
+      console.error(`self-test: ${id.padEnd(16)} → ESCAPED — the check is a dead guard`)
+      ok = false
+    }
+  }
   process.exit(ok ? 0 : 1)
 }
 
 if (process.argv.includes('--self-test')) selfTest()
 else {
-  const fails = checkShadowContract(load())
+  const fails = [...checkShadowContract(load()), ...checkPhaseOrder(loadVersions())]
   if (fails.length) {
-    console.error(`shadow contract: ${fails.length} violation(s) in ${LATTICE}`)
+    console.error(`shadow contract: ${fails.length} violation(s)`)
     console.error(fails.map((f) => `  ${f}`).join('\n'))
     process.exit(1)
   }
   console.log('shadow contract: floor, collision, anchor, bands, day-one-point, demote,' +
-    ' fallback, advisory — all intact. Silence is not evidence; the checks merely still can fail.')
+    ' fallback, advisory, phase-monotone — all intact. Silence is not evidence; the' +
+    ' checks merely still can fail.')
 }
