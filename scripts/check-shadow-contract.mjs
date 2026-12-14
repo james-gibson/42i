@@ -98,6 +98,17 @@ export function checkShadowContract(L) {
       ` warning<${warn}, floor ${g}) — the critical band cannot hold a measured case`)
   }
 
+  // ── day-one-point ────────────────────────────────────────────────────────
+  // Day one is a point, not a band: rung 0 has zero width ("no internal clock
+  // before the first boundary"; `exp/pre-null` — the null exists before itself, so
+  // there is no Day zero). A nonzero rung 0 gives the horizon duration: the floor
+  // thickens and "nothing below" (`exp/paradox-direction`) stops meaning anything —
+  // Day zero smuggled back in, exp/horizon-charge's grounding reversed.
+  if ((rungs[0]?.max_distance ?? NaN) !== 0) {
+    push('day-one-point', `rung 0 has width ${rungs[0]?.max_distance} — the horizon became` +
+      ' a band; a floor with duration admits a Day zero, and nothing-below is dead')
+  }
+
   // ── demote-clause ────────────────────────────────────────────────────────
   // The demotion text is the rung semantics verbatim (the descriptions-are-author's
   // rule, like the backtracks canon): capability is revoked, position survives.
@@ -142,6 +153,7 @@ export function breakages() {
     ['bands', (C) => { C.rungs[2].max_distance += 1 }],
     ['bands', (C) => { C.boundary_rule.rule = ['< 0 -> demoted', '< 40 and d > 0 -> critical',
       '< 20 and d > 0 -> warning'] }],
+    ['day-one-point', (C) => { C.rungs[0].max_distance = 6 }],
     ['demote-clause', (C) => { C.boundary_rule.on_demoted = 'effective_tier falls to 0.' }],
     ['fallback-error', (C) => { C.fallback_policy = 'unknown family prices at 4.' }],
     ['advisory-pinned', (C) => { C.advisory = 'The weight table is fitted to outcomes.' }],
@@ -189,6 +201,6 @@ else {
     console.error(fails.map((f) => `  ${f}`).join('\n'))
     process.exit(1)
   }
-  console.log('shadow contract: floor, collision, anchor, bands, demote, fallback,' +
-    ' advisory — all intact. Silence is not evidence; the checks merely still can fail.')
+  console.log('shadow contract: floor, collision, anchor, bands, day-one-point, demote,' +
+    ' fallback, advisory — all intact. Silence is not evidence; the checks merely still can fail.')
 }
