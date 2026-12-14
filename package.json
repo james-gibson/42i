@@ -10,6 +10,8 @@
     "verify": "node scripts/verify.mjs",
     "contract": "node scripts/check-rendered-contract.mjs dist",
     "contract:self-test": "node scripts/check-rendered-contract.mjs --self-test",
+    "shadow": "node scripts/check-shadow-contract.mjs",
+    "shadow:self-test": "node scripts/check-shadow-contract.mjs --self-test",
     "add-version": "node scripts/add-version.mjs"
   },
   "engines": {
