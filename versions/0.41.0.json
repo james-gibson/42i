@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "0.41.0",
+  "date": "2026-12-15",
+  "title": "Verified geometry, sealed occupancy — KleinTumble fixes exactly the critical line",
+  "status": "verified",
+  "summary": "Nine passes on exp/phasor-action reduce to the two involutions inside the Klein four, and one fixed-point theorem. Tumble (s ↦ 1 − s) is the functional-equation bridge: it reverses order, swaps χ with χ⁻¹, and fixes a single point, (1/2, 0) (tumble_fixes_only_the_null). KleinTumble := Tumble ∘ conj (s ↦ 1 − conj s) is the order-preserving seam reflection: it keeps χ on its own plane (χ → χ⁻¹ → χ), preserves the height s.im, flips Departure, and — unlike Tumble — fixes the ENTIRE critical line: kleinTumble_fixes_iff_on_seam proves KleinTumble s = s ↔ s.re = 1/2. RH and GRH are then literally the single statement that every non-trivial zero is a fixed point of KleinTumble; a violation is any zero KleinTumble moves. GRH is carried by Mathlib's DirichletCharacter.IsPrimitive.completedLFunction_one_sub: grh_tumble_transports_zero moves a zero of the dual completed L-function at s to a zero of χ at Tumble s, scaled by N ^ (s − 1/2) (a unit phasor exactly on the seam) and rootNumber χ, and grh_quadratic_tumble_self treats the self-dual case χ = χ⁻¹. The 90° quarter-turn I that kept shimming into impossibility is located, not assumed away: only_halfturn_survives forbids it in strip geometry (rotating s about 1/2 throws 1/2 + it out of the strip), while rootNumber χ carries it as the Archimedean factor I^a for odd χ — the turn lives in value/character space, where the strip cannot see it. chi7_is_odd_character identifies Pass 8's ZMod 7 week (7 divides 42) as the odd Legendre character mod 7: zero at Sabbath, +1 on the cube-root triad [1,2,4], −1 on its tumbled image [6,5,3], multiplicative, odd, and summing to zero — the exact cancellation hypothesis Mathlib's functional equation needs. The seed factors accordingly: 2 is the involution and quorum parity, 3 the clock and the triad, 7 the odd character. What is proved here is the whole geometry of the board — the centre, the pairing, the triads, the character planes, the doubling of any off-line violation at equal Wobble (violation_doubled), and the parallel triad shift under KleinTumble (klein_preserves_triad_order). What is sealed is occupancy: Occupancy d := ∃ s, NontrivialZero s ∧ Wobble s = d, bridge_via_occupancy proves (∀ d > 0, ¬Occupancy d) ↔ every non-trivial zero lies on the seam, and occupancy_multiplicity shows one address is occupied at least twice. Decomposing the bridge does not shrink it — parts_are_twins: the parts are twin copies of the whole — and symmetry slides facts ALONG a fixed seam but never INTO it. This record states that cut and does not cross it: no occupancy fact is asserted, and no slot is claimed inhabited. 59 axiom sets printed, every one a SUBSET of the standard trio — mirror_is_involutive needs only propext and collection_returns needs propext with Quot.sound, so two results are more constructive than required; no sorryAx, no native_decide, no UNPARSED. Attribution: the functional equation and Dirichlet machinery are Mathlib's; one_address_two_places is cited from exp/address-ring, not reproved here. No target: riemann-invariance-42i stays conditional on H_bridge, which exp/bridge-iff-rh shows is equivalent to RH.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "a899384d6b0eba1f684438bea47e755524202814",
+    "path": "FortyTwoI/CheckPhasorAction.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.PhasorAction.kleinTumble_fixes_iff_on_seam",
+    "statement": "theorem kleinTumble_fixes_iff_on_seam (s : ℂ) :\n    KleinTumble s = s ↔ s.re = 1 / 2",
+    "statement_sha256": "2d276838fbb984455f57784cf8d350cfc976697bb5c081d6d7c393a524a69a22"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckPhasorAction.lean",
+      "FortyTwoI/Lab/PhasorAction.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TruthStatus.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/49454627937",
+    "built_at": "2026-12-15T03:28:00.304Z",
+    "command": "lake update && lake exe cache get && lake build && bash scripts/check-phasor.sh",
+    "receipt": "receipts/0.41.0.json",
+    "receipt_sha256": "88575f6126c342541634f87d14516284a5cdf845219d4ee3aa0ad508758707fc"
+  },
+  "hypotheses": [],
+  "fingerprint": "c00d4156ffb712f78592b26be5a732f05bd36fa8e20dce4bb377db1d1c205160"
+}

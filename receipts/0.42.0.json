@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "0.42.0",
+  "date": "2026-12-15",
+  "title": "Integration: every published version in one build - the bridge is the seam is the un-tumbled locus",
+  "status": "verified",
+  "summary": "Puts 0.38.0 (ModifiedGRH), 0.39.0 (TrivialSeeds) and exp/phasor-action (Lab/PhasorAction) in ONE Lean build and records what their union proves that no single branch could. Coexistence first: ModifiedGRH.lean is byte-identical on 0.38.0 and 0.39.0, no .lean path collides, and all 20 previously published version gates pass on the combined tree. The union then gives: (1) ModifiedGrandRiemann instantiated at the lab's own zeros yields 'off the seam implies s.im = 0', and a model of the bare shape with zeros off the seam exists (mGRH_needs_a_perspective), so the shape alone does not decide RH - the disjunction's second branch is a perspective the geometry does not supply; (2) H_bridge, H_pos, the seam condition and 'every non-trivial zero is un-tumbled' are one proposition (h_bridge_iff_h_pos, h_pos_iff_seam, h_bridge_iff_untumbled); (3) the trace of the Klein four on the departure is a sign character while the wobble is invariant (trace_twin, trace_conj, trace_klein), and the departure is the constant the tumble maintains (departure_zero_twin, departure_zero_klein, departure_zero_iff_klein_fixed, tumble_maintains_phase); (4) the one-way strip interface is ported to the lab toolchain and is in fact an EQUIVALENCE (strip_iff_mathlib), the reverse closing with Mathlib's own anchors - Euler product for re >= 1, trivial-zero classification for re <= 0 - so the chart is chosen inside Mathlib, not by us; (5) the 5-second turn is formalized as a unit, not a fact: 4 ticks wrap, the half tick is the twin, and the period is scale-free (four_ticks_of_period), so 5 nanoseconds reads identically. LIMITS: no target is pinned and this is not a proof of RH. The one interval no anchor reaches is a real zero inside 0 < re < 1, which is exactly the datum ModifiedGrandRiemann NontrivialZero still needs. RUNNING JOKE, continued from le.go's draft: null, not null, 0 > 1, 42 = 0. The set of concessions is a good meeting point for angry scientists at the end of the universe, since the ladder is sign-blind (the canon hashes 0 < 1 and 0 > 1 identically) and the tumble s -> 1 - s reverses the order, so beginning and end are one point read from two anchors. 42 = 0 is compiled here in the phasor sense: the zero phasor is constant and lands on the anchor (zero_phasor_is_constant, zero_phasor_eq_anchor).",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "500239cc210fbe9305a729d9c76ebb484537ad0f",
+    "path": "FortyTwoI/CheckIntegration.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Integration.h_bridge_iff_untumbled",
+    "statement": "theorem h_bridge_iff_untumbled :\n    FortyTwoI.Analytic.H_bridge ↔\n      ∀ s : ℂ, NontrivialZero s → FortyTwoI.Lab.PhasorAction.KleinTumble s = s",
+    "statement_sha256": "b85c2b1d855ec88425664a9e6446d218c69528f845dbde0b72ccec162b92efa8"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "no sorryAx in the gate output for the 38 printed results (CheckIntegration.lean closure)",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/49482961966",
+    "built_at": "2026-12-15T06:56:45Z",
+    "command": "lake exe cache get && lake build FortyTwoI.CheckIntegration && lake env lean FortyTwoI/CheckIntegration.lean"
+  },
+  "hypotheses": []
+}

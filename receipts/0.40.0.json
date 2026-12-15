@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "0.40.0",
+  "date": "2026-12-15",
+  "title": "Verified interface: the chart-free RH and the 42i strip form are the same statement (both directions, witnessed inside upstream's environment)",
+  "status": "verified",
+  "summary": "Defines the strip-restricted form the ledger uses (StripRH: non-trivial zeros with 0 < Re s < 1 lie on Re s = 1/2) and proves the interface BOTH ways: strip_from_mathlib (Mathlib's RiemannHypothesis implies StripRH) and mathlib_from_strip (StripRH implies RiemannHypothesis), hence strip_iff_mathlib : RiemannHypothesis ↔ StripRH. The point is explanatory, not a discharge: the two are the same conjecture written from different charts, and the equivalence is what makes the strip a perspective rather than a restriction. The reverse uses only Mathlib's own anchors: riemannZeta_ne_zero_of_one_le_re for re ≥ 1 (Euler product) and riemannZeta_eq_zero_iff_of_re_nonpos for re ≤ 0 (trivial zeros, via the functional equation); the chart is chosen inside Mathlib, not by us. The one interval neither anchor reaches is a real zero inside 0 < re < 1 - exactly the datum ModifiedGrandRiemann NontrivialZero still needs; that is not part of this record. Both directions typecheck in upstream's environment: the forward lemma was originally proved against mathlib fc4f59e5 and re-proved unmodified against upstream's mathlib 31ce06ea inside leanprover-community/riemann-hypothesis at 7a1b34bf (Lean v4.37.0-rc1); the reverse was added and verified in the same environment. The same job compiles witness : StripRH, which cites upstream's riemannHypothesis; #print axioms reports [propext, Classical.choice, Quot.sound] for both witness and strip_iff_mathlib (both lines gated in the job). The absence of sorryAx is the sorry claim made; it is a claim about these closures, not a repo-wide count, so no repo-wide figure is recorded. The forward interface was earlier reproduced on two machines of different architecture with byte-identical receipts; the equivalence has this public run (witness_sha256 6df24e1c…). LIMITS: a receipted interface/citation, not a 42i proof of the Riemann hypothesis. It pins no target and discharges no open lemma of riemann-invariance-42i.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "2513df9abc4386959038b6139126c0baa2688669",
+    "path": "witness/Witness.lean",
+    "toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+  },
+  "theorem": {
+    "name": "Witness.strip_iff_mathlib",
+    "statement": "theorem strip_iff_mathlib : RiemannHypothesis ↔ StripRH",
+    "statement_sha256": "04d454294046cec43ee7e844f9d11f1d9e0e3ccfe63d729e1f4dbb518befa4cf"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "no sorryAx in #print axioms for witness or strip_iff_mathlib (axioms.log)",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/49485308384",
+    "built_at": "2026-12-15T07:16:09Z",
+    "command": "lake exe cache get && lake env lean Witness.lean"
+  },
+  "hypotheses": []
+}
