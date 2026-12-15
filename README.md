@@ -30,7 +30,9 @@ at commit `40e56bab026552e089d7afcfeff08d2defb9c005`, with
 [arXiv:2612.00887v1](https://arxiv.org/abs/2612.00887).
 
 That proof is a **reference**, not a ledger version: its statement is a different formal statement
-from this target's, and this ledger has not recorded its build. The 42i `H_pos` is an alternative,
+from this target's. `0.40.0` records a related interface fact — Mathlib's `RiemannHypothesis` and
+the 42i strip form are equivalent — checked inside upstream's environment at `7a1b34bf` and ported
+to `lean-42i` at `2513df9a`; it does not discharge this target. The 42i `H_pos` is an alternative,
 not the proof of record.
 
 ## Scope: 42i, not RH
