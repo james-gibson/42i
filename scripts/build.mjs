@@ -387,6 +387,23 @@ const contractBody = `<article class="prose">
   hypotheses, and pins the same statement hash; <strong>conditional</strong> when a conditional
   version targets it; <strong>unproved</strong> otherwise. No one edits the target's status.</p>
 
+  <h2>Reading the machine index</h2>
+  <p>Some names appear twice on purpose, and some fields are absent on older records:</p>
+  <ul>
+    <li><code>formal_sha256</code> on a target and <code>statement_sha256</code> on a version's
+    theorem are the same value seen from the two sides of the join: a target is proved only when a
+    version's pinned statement hashes to the target's formal statement. The guard joins on the
+    value, not the field name.</li>
+    <li><code>sorry_files</code> in a receipt is the scan scope - the files in the pinned import
+    closure - not a list of files containing <code>sorry</code>. <code>sorry_count</code> is the
+    count; a receipt with <code>sorry_count: 0</code> and eleven scanned files is correct.</li>
+    <li>Records written before 0.22.0 may omit <code>schema</code>, <code>sorry_scope</code>,
+    <code>repo_sorry_count</code> and <code>sorry_files</code>. Field presence varies by generation;
+    a consumer should treat them as optional.</li>
+    <li><code>generated</code> in <code>ledger.json</code> is the build's write time, not an as-of
+    date for the corpus it summarises.</li>
+  </ul>
+
   <h2>Fidelity, not difficulty</h2>
   <p>A verified version may be trivial. The standard measures fidelity to a pinned statement, not
   difficulty: a four-line <code>cases a &lt;;&gt; rfl</code> and a five-thousand-line analytic proof
