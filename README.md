@@ -35,6 +35,13 @@ the 42i strip form are equivalent — checked inside upstream's environment at `
 to `lean-42i` at `2513df9a`; it does not discharge this target. The 42i `H_pos` is an alternative,
 not the proof of record.
 
+A second reference, with no version: **"Beal's conjecture and primes of order three"**
+([`openai/math`](https://github.com/openai/math), OpenAI, 2026-12-14), claiming Beal's conjecture
+with Fermat's Last Theorem as the equal-exponent case, and a Lean development under
+`lean/OAI/NumberTheory/Beal/`. It is a **reference, not a ledger version**: it has not been built
+here, and no pinned receipt exists for it. The exponent it leaves out is `n = 2` — the circle
+case (Pythagoras), which is where `π` enters.
+
 ## Scope: 42i, not RH
 
 **42i is the point. Solving Riemann Hypothesis was a prototype.** Publish accurate
