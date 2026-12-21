@@ -6,6 +6,7 @@ import {
   loadLedger,
   targetStatus,
 } from './ledger.mjs'
+import { renderOgSvg } from './og.mjs'
 
 const root = process.cwd()
 const dist = join(root, 'dist')
@@ -65,6 +66,14 @@ function layout({ title, description, path, body }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(absolute(path))}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${esc(absolute(path))}">
+<meta property="og:image" content="${esc(absolute('assets/og.svg'))}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
 <link rel="stylesheet" href="${href('assets/styles.css')}">
 </head>
 <body>
@@ -789,6 +798,15 @@ const llms = [
 writeFileSync(join(dist, 'llms.txt'), llms, 'utf8')
 
 writeFileSync(join(dist, 'assets', 'styles.css'), readFileSync(join(root, 'src', 'styles.css')), 'utf8')
+writeFileSync(
+  join(dist, 'assets', 'og.svg'),
+  renderOgSvg({
+    counts,
+    targets: targets.map((target) => ({ ...target, status: targetStates.get(target.id) })),
+    versions,
+  }),
+  'utf8',
+)
 
 console.log(
   `build: ${counts.verified} verified, ${counts.conditional} conditional, ${counts.retracted} retracted, ${counts.targets} target(s) — ${versions.length} version(s)`,
