@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "0.42.42",
+  "date": "2026-12-20",
+  "title": "Tied to lean-42i's v0.42.0 tag - the centre is locked and the real zeros are classified",
+  "status": "verified",
+  "summary": "Names lean-42i's v0.42.0 tag (commit b12fec8) so the ledger has a record pointing at the released tree, and records one of its theorems: the eta nonvanishing on the real segment. For 0 < sigma < 1 the paired alternating eta series is a positive real whose continuation is (1 - 2^(1-sigma)) zeta(sigma), so zeta(sigma) < 0 there and no zero of zeta is real inside the strip - the real zeros are exactly the trivial ones. The target riemann-invariance-42i remains unproved in this ledger (H_bridge is still an open named lemma); RH itself is proved externally by the Alpoge-Claude Lean 4 release, which is a reference, not a ledger version.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "b12fec8345621786f619eb90c3aa748785156b18",
+    "path": "FortyTwoI/WobbleBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.WobbleBridge.riemannZeta_ne_zero_of_mem_Ioo",
+    "statement": "theorem riemannZeta_ne_zero_of_mem_Ioo {σ : ℝ} (h0 : 0 < σ) (h1 : σ < 1) :\n    riemannZeta (σ : ℂ) ≠ 0",
+    "statement_sha256": "050d0da005e000e74216294af0d16f1e79fb03439912b2522240fe5d11f1a6d8"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "no sorry tactics in the tree at the release commit; checked declarations carry only the standard axioms",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/50731207836",
+    "built_at": "2026-12-21T04:53:27Z",
+    "command": "lake exe cache get && lake build",
+    "receipt": "receipts/0.42.42.json",
+    "receipt_sha256": "cadcb85ae28bdb6814b1cac96e708660bb8c5534d0c00ec7162782d976c4ca5e"
+  },
+  "fingerprint": "e56b5c189b665b2d49078ae3514ef65eb57352a947afe793e4d8151eac76dc60"
+}
