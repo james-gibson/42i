@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import {
   SITE,
   canonicalJson,
@@ -10,7 +10,7 @@ import {
 } from './ledger.mjs'
 
 const root = process.cwd()
-const dist = join(root, 'dist')
+const dist = process.argv[2] ? resolve(process.argv[2]) : join(root, 'dist')
 const failures = []
 
 function fail(check, detail) {

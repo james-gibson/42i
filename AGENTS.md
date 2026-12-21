@@ -8,7 +8,7 @@ Live: <https://james-gibson.github.io/42i/> · Repo: `james-gibson/42i`
 ## Commands
 
 ```sh
-npm run build     # node scripts/build.mjs && node scripts/verify.mjs
+npm run build     # node scripts/build.mjs (stages, checks, then publishes dist/)
 npm run verify    # the guard against an existing dist/
 node scripts/add-version.mjs <candidate.json> [--dry-run]
 ```

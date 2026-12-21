@@ -1,4 +1,5 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { join, relative } from 'node:path'
 import {
   SITE,
@@ -9,7 +10,9 @@ import {
 import { renderOgSvg } from './og.mjs'
 
 const root = process.cwd()
-const dist = join(root, 'dist')
+// Render into a staging directory; `dist/` is replaced only after the
+// contract and the guard accept the result (issue #1).
+const dist = join(root, '.dist-staging')
 
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({
@@ -807,6 +810,20 @@ writeFileSync(
   }),
   'utf8',
 )
+
+// --- check the staged output, then publish it atomically ------------------
+try {
+  execFileSync(process.execPath, [join(root, 'scripts', 'check-rendered-contract.mjs'), dist], {
+    stdio: 'inherit',
+  })
+  execFileSync(process.execPath, [join(root, 'scripts', 'verify.mjs'), dist], { stdio: 'inherit' })
+} catch {
+  rmSync(dist, { recursive: true, force: true })
+  console.error('build: rejected by the contract or the guard - dist/ left untouched')
+  process.exit(1)
+}
+rmSync(join(root, 'dist'), { recursive: true, force: true })
+renameSync(dist, join(root, 'dist'))
 
 console.log(
   `build: ${counts.verified} verified, ${counts.conditional} conditional, ${counts.retracted} retracted, ${counts.targets} target(s) — ${versions.length} version(s)`,
