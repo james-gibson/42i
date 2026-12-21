@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "0.42.4242",
+  "date": "2026-12-21",
+  "title": "One web, two frames - the tensor web degenerates at each fixed locus",
+  "status": "verified",
+  "summary": "Ties the ledger to lean-42i's v0.42.424 tag (main at ad27288) and records a theorem of the tensor web there: the SAME Klein web covers the additive frame (s -> 1 - s, s -> conj s) and the multiplicative one (z -> z^-1, z -> conj z), and where the two generators of a frame agree - at the axis 1/2, and on the unit circle - the two mixed character components vanish. On the circle the multiplicative address also determines the additive one. The target riemann-invariance-42i remains unproved in this ledger (H_bridge is still an open named lemma); RH itself is proved externally by the Alpoge-Claude Lean 4 release, which is a reference, not a ledger version.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "ad272880237e366a607b18d7013b9aba3a9e8ce7",
+    "path": "FortyTwoI/TensorWeb.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.TensorWeb.comp_mulWeb_eq_zero_on_circle",
+    "statement": "theorem comp_mulWeb_eq_zero_on_circle {u : ℂ} (hu : ‖u‖ = 1) (f : ℂ → ℂ) :\n    comp mulWeb true false f u = 0 ∧ comp mulWeb false true f u = 0",
+    "statement_sha256": "27120dc01a22eafae0cfd42973465eca95e1babca12169227658598a2e46ea73"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "no sorry tactics in the tree at the release commit; checked declarations carry only the standard axioms",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/50885231390",
+    "built_at": "2026-12-21T19:58:03Z",
+    "command": "lake exe cache get && lake build",
+    "receipt": "receipts/0.42.4242.json",
+    "receipt_sha256": "f230717277a06ba2b327a3389762557a1032ffaa843829eb27b50d767357dad8"
+  },
+  "fingerprint": "424601204971089b7888327d826716b097ae04e1ae1bdf2bd204f79c11d3d1ee"
+}
