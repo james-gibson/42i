@@ -34,41 +34,66 @@ export const ID_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 /**
  * The deploy version scheme, in force from `0.42.4242` onward: the patch
  * continues the published number `4242` with `0`, the two-digit year, month and
- * day (`YYMMDD`), and a two-digit sequence `NN` within the day, e.g.
- * `0.42.4242026122300` for 2026-12-23, first version of the day. The sequence is
- * always present: a variable-width suffix would break the chronological order
- * that the numeric patch gives (`4242026122301` is larger than
- * `42420261224`), and `ID_RE` still holds. Existing versions are immutable and
- * are not re-checked against it; only `add-version` enforces it.
+ * day (`YYMMDD`), and a time of day `hhmm` on a 42-minute clock - `hh` counts
+ * 42-minute hours (00..34) and `mm` the minutes inside one (00..41). E.g.
+ * `0.42.424202612212822` is 2026-12-21, 28 hours and 22 minutes after midnight
+ * in 42-minute hours (19:58 UTC). The patch stays numeric and fixed-width, so
+ * semver order is chronological order, and `ID_RE` still holds. Existing
+ * versions are immutable and are not re-checked against it; only
+ * `add-version` enforces it.
  */
 export const VERSION_SCHEME_PREFIX = '0.42.4242'
-export const VERSION_SCHEME_RE = /^0\.42\.42420(\d{2})(\d{2})(\d{2})(\d{2})$/
+export const VERSION_SCHEME_RE = /^0\.42\.42420(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/
 
-/** The scheme id for a `YYYY-MM-DD` date and a sequence within the day. */
-export function versionIdForDate(date, seq = 0) {
+/** Minutes in a 42-minute hour. */
+export const HOUR_MINUTES = 42
+
+/** A time of day in 42-minute hours: `hhmm` from minutes after midnight. */
+export function fortyTwoClock(minutesOfDay) {
+  if (!Number.isInteger(minutesOfDay) || minutesOfDay < 0 || minutesOfDay > 1439) {
+    throw new Error(`fortyTwoClock: ${minutesOfDay} is not an integer in 0..1439`)
+  }
+  const hh = Math.floor(minutesOfDay / HOUR_MINUTES)
+  const mm = minutesOfDay % HOUR_MINUTES
+  return `${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}`
+}
+
+/** The scheme id for a `YYYY-MM-DD` date and a `hhmm` 42-minute clock time. */
+export function versionIdForDate(date, hhmm = '0000') {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date))
   if (!m) throw new Error(`versionIdForDate: ${date} is not YYYY-MM-DD`)
-  if (!Number.isInteger(seq) || seq < 0 || seq > 99) {
-    throw new Error(`versionIdForDate: sequence ${seq} is not an integer in 0..99`)
+  const hm = /^(\d{2})(\d{2})$/.exec(String(hhmm))
+  if (!hm || Number(hm[1]) > 34 || Number(hm[2]) > 41) {
+    throw new Error(`versionIdForDate: ${hhmm} is not a 42-minute clock hhmm (hh 00..34, mm 00..41)`)
   }
-  return `${VERSION_SCHEME_PREFIX}0${m[1].slice(2)}${m[2]}${m[3]}${String(seq).padStart(2, '0')}`
+  return `${VERSION_SCHEME_PREFIX}0${m[1].slice(2)}${m[2]}${m[3]}${hhmm}`
+}
+
+/** The scheme id for an instant (a `Date` or an ISO-8601 string), in UTC. */
+export function versionIdForInstant(instant) {
+  const d = instant instanceof Date ? instant : new Date(instant)
+  if (Number.isNaN(d.getTime())) throw new Error(`versionIdForInstant: ${instant} is not an instant`)
+  return versionIdForDate(d.toISOString().slice(0, 10),
+    fortyTwoClock(d.getUTCHours() * 60 + d.getUTCMinutes()))
 }
 
 /**
  * Checks an id against the deploy scheme. When `date` is given (the record's
- * own `date`), the id must encode exactly that date. Returns the errors.
+ * own `date`) the id must encode it; when `instant` is given (the record's
+ * `checks.built_at`) the id must encode the same UTC date and 42-minute time.
+ * Returns the errors.
  */
-export function validateVersionScheme(id, date) {
+export function validateVersionScheme(id, date, instant) {
   const errors = []
   const m = typeof id === 'string' ? VERSION_SCHEME_RE.exec(id) : null
   if (!m) {
     errors.push(
-      `id: must follow the deploy scheme ${VERSION_SCHEME_PREFIX}0<YYMMDD><NN> ` +
-        `(e.g. ${VERSION_SCHEME_PREFIX}026122300), got ${id}`,
+      `id: must follow the deploy scheme ${VERSION_SCHEME_PREFIX}0<YYMMDD><hhmm> ` +
+        `(42-minute hours, e.g. ${VERSION_SCHEME_PREFIX}026122100), got ${id}`,
     )
     return errors
   }
-  const [, yy, mm, dd] = m
+  const [, yy, mm, dd, hh, mi] = m
   const year = 2000 + Number(yy)
   const month = Number(mm)
   const day = Number(dd)
@@ -76,14 +101,28 @@ export function validateVersionScheme(id, date) {
   if (month < 1 || month > 12 || day < 1 || day > daysInMonth) {
     errors.push(`id: ${id} does not carry a real date (${yy}-${mm}-${dd})`)
   }
+  if (Number(hh) > 34 || Number(mi) > 41) {
+    errors.push(`id: ${id} is not a 42-minute clock time (hh 00..34, mm 00..41)`)
+  }
   if (date !== undefined) {
     if (typeof date !== 'string' || !DATE_RE.test(date)) {
       errors.push('date: must be YYYY-MM-DD')
-    } else if (id.slice(0, -2) !== versionIdForDate(date).slice(0, -2)) {
+    } else if (id.slice(0, -4) !== versionIdForDate(date, '0000').slice(0, -4)) {
       errors.push(
         `id: ${id} does not match the record date ${date} ` +
-          `(expected ${versionIdForDate(date).slice(0, -2)}<NN>)`,
+          `(expected ${versionIdForDate(date, '0000').slice(0, -4)}<hhmm>)`,
       )
+    }
+  }
+  if (instant !== undefined) {
+    const d = instant instanceof Date ? instant : new Date(instant)
+    if (Number.isNaN(d.getTime())) {
+      errors.push('checks.built_at: must be an ISO-8601 timestamp')
+    } else {
+      const expected = versionIdForInstant(d)
+      if (id !== expected) {
+        errors.push(`id: ${id} does not match checks.built_at ${d.toISOString()} (expected ${expected})`)
+      }
     }
   }
   return errors

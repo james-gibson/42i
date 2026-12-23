@@ -362,12 +362,15 @@ const contractBody = `<article class="prose">
   <h2>The numbering</h2>
   <p>From <code>0.42.4242</code> onward an id continues the published patch
   number with <code>0</code>, the two-digit year, month and day
-  (<code>YYMMDD</code>), and a two-digit sequence within the day:
-  <code>0.42.4242026122300</code> is 2026-12-23, first version of the day. The
-  sequence is always present, because a variable-width suffix would break the
-  chronological order of the numeric patch. The id must encode the record's own
-  <code>date</code>; <code>add-version</code> refuses anything else. Earlier ids
-  are immutable history and are not re-checked.</p>
+  (<code>YYMMDD</code>), and a time of day <code>hhmm</code> on a
+  <strong>42-minute clock</strong>: <code>hh</code> counts 42-minute hours
+  (00&ndash;34) and <code>mm</code> the minutes inside one (00&ndash;41). So
+  <code>0.42.424202612212822</code> is 2026-12-21, 28 hours and 22 minutes after
+  midnight in 42-minute hours (19:58 UTC). The id must encode the record's own
+  <code>date</code> and <code>checks.built_at</code>; <code>add-version</code>
+  refuses anything else. The patch stays numeric and fixed-width, so versions
+  still sort chronologically. Earlier ids are immutable history and are not
+  re-checked.</p>
 
   <h2>The checks</h2>
   <div class="table-wrap"><table>

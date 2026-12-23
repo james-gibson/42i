@@ -12,16 +12,21 @@ The schema is enforced by `scripts/ledger.mjs`; the site explains it at `/contra
 ## Numbering
 
 From `0.42.4242` onward the id continues the published patch with `0`, the
-two-digit year, month and day (`YYMMDD`), and a two-digit sequence `NN` within
-the day:
+two-digit year, month and day (`YYMMDD`), and a time of day `hhmm` on a
+**42-minute clock**: `hh` counts 42-minute hours (00..34) and `mm` the minutes
+inside one (00..41).
 
-    <prefix>0<YYMMDD><NN>      0.42.4242026122300   for 2026-12-23, first of the day
+    <prefix>0<YYMMDD><hhmm>   0.42.424202612212822
+                              = 2026-12-21, 28h22m after midnight in 42-minute
+                                hours (19:58 UTC)
 
 `scripts/add-version.mjs` enforces it (`validateVersionScheme` in
-`scripts/ledger.mjs`) and requires the id to encode the record's own `date`. The
-sequence is always present: a variable-width suffix would break the
-chronological order of the numeric patch. Earlier ids are immutable history and
-are not re-checked. `compareSemver` still orders versions chronologically.
+`scripts/ledger.mjs`) and requires the id to encode the record's own `date` and
+`checks.built_at`. Minutes are `hours * 60 + minutes` folded into 42-minute
+hours: `hh = m div 42`, `mm = m mod 42` (`fortyTwoClock`). The suffix is always
+present and fixed-width: a variable-width suffix would break the chronological
+order of the numeric patch. Earlier ids are immutable history and are not
+re-checked. `compareSemver` still orders versions chronologically.
 
 ## Roll-ups
 

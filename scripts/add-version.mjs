@@ -66,7 +66,7 @@ if (candidate.checks) {
 delete candidate.fingerprint
 delete candidate.example
 
-const schemeErrors = validateVersionScheme(candidate.id, candidate.date)
+const schemeErrors = validateVersionScheme(candidate.id, candidate.date, candidate.checks?.built_at)
 if (schemeErrors.length) {
   console.error('add-version: the candidate id does not follow the deploy version scheme')
   for (const error of schemeErrors) console.error(`  ! ${error}`)
