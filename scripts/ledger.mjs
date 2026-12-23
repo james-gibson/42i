@@ -33,20 +33,25 @@ export const ID_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 
 /**
  * The deploy version scheme, in force from `0.42.4242` onward: the patch
- * continues the published number `4242` with `0` and the two-digit year, month
- * and day (`YYMMDD`), e.g. `0.42.42420261223` for 2026-12-23. The patch stays
- * numeric, so semver order is chronological order and `ID_RE` still holds.
- * Existing versions are immutable and are not re-checked against it; only
- * `add-version` enforces it.
+ * continues the published number `4242` with `0`, the two-digit year, month and
+ * day (`YYMMDD`), and a two-digit sequence `NN` within the day, e.g.
+ * `0.42.4242026122300` for 2026-12-23, first version of the day. The sequence is
+ * always present: a variable-width suffix would break the chronological order
+ * that the numeric patch gives (`4242026122301` is larger than
+ * `42420261224`), and `ID_RE` still holds. Existing versions are immutable and
+ * are not re-checked against it; only `add-version` enforces it.
  */
 export const VERSION_SCHEME_PREFIX = '0.42.4242'
-export const VERSION_SCHEME_RE = /^0\.42\.42420(\d{2})(\d{2})(\d{2})$/
+export const VERSION_SCHEME_RE = /^0\.42\.42420(\d{2})(\d{2})(\d{2})(\d{2})$/
 
-/** The scheme id for a `YYYY-MM-DD` date. */
-export function versionIdForDate(date) {
+/** The scheme id for a `YYYY-MM-DD` date and a sequence within the day. */
+export function versionIdForDate(date, seq = 0) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date))
   if (!m) throw new Error(`versionIdForDate: ${date} is not YYYY-MM-DD`)
-  return `${VERSION_SCHEME_PREFIX}0${m[1].slice(2)}${m[2]}${m[3]}`
+  if (!Number.isInteger(seq) || seq < 0 || seq > 99) {
+    throw new Error(`versionIdForDate: sequence ${seq} is not an integer in 0..99`)
+  }
+  return `${VERSION_SCHEME_PREFIX}0${m[1].slice(2)}${m[2]}${m[3]}${String(seq).padStart(2, '0')}`
 }
 
 /**
@@ -58,8 +63,8 @@ export function validateVersionScheme(id, date) {
   const m = typeof id === 'string' ? VERSION_SCHEME_RE.exec(id) : null
   if (!m) {
     errors.push(
-      `id: must follow the deploy scheme ${VERSION_SCHEME_PREFIX}0<YYMMDD> ` +
-        `(e.g. ${VERSION_SCHEME_PREFIX}0261223), got ${id}`,
+      `id: must follow the deploy scheme ${VERSION_SCHEME_PREFIX}0<YYMMDD><NN> ` +
+        `(e.g. ${VERSION_SCHEME_PREFIX}026122300), got ${id}`,
     )
     return errors
   }
@@ -74,12 +79,16 @@ export function validateVersionScheme(id, date) {
   if (date !== undefined) {
     if (typeof date !== 'string' || !DATE_RE.test(date)) {
       errors.push('date: must be YYYY-MM-DD')
-    } else if (versionIdForDate(date) !== id) {
-      errors.push(`id: ${id} does not match the record date ${date} (expected ${versionIdForDate(date)})`)
+    } else if (id.slice(0, -2) !== versionIdForDate(date).slice(0, -2)) {
+      errors.push(
+        `id: ${id} does not match the record date ${date} ` +
+          `(expected ${versionIdForDate(date).slice(0, -2)}<NN>)`,
+      )
     }
   }
   return errors
 }
+
 export const COMMIT_RE = /^[0-9a-f]{40}$/
 export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 export const DATETIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/
@@ -270,6 +279,31 @@ function checkTheorem(theorem, errors) {
     if (theorem.statement_sha256 !== actual) {
       errors.push(`theorem.statement_sha256: ${theorem.statement_sha256 ?? 'missing'} does not match the statement (${actual})`)
     }
+  }
+  if (theorem.covers !== undefined) {
+    if (!Array.isArray(theorem.covers)) {
+      errors.push('theorem.covers: must be an array of {name, statement} entries')
+      return
+    }
+    const seen = new Set()
+    theorem.covers.forEach((entry, i) => {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+        errors.push(`theorem.covers[${i}]: must be an object with name and statement`)
+        return
+      }
+      if (typeof entry.name !== 'string' || !entry.name.trim() || /\s/.test(entry.name)) {
+        errors.push(`theorem.covers[${i}].name: must be a non-empty identifier without whitespace`)
+      } else if (entry.name === theorem.name) {
+        errors.push(`theorem.covers[${i}]: the receipt must not cover itself`)
+      } else if (seen.has(entry.name)) {
+        errors.push(`theorem.covers[${i}].name: duplicate ${entry.name}`)
+      } else {
+        seen.add(entry.name)
+      }
+      if (typeof entry.statement !== 'string' || !entry.statement.trim()) {
+        errors.push(`theorem.covers[${i}].statement: must be non-empty`)
+      }
+    })
   }
 }
 

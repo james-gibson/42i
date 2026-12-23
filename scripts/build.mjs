@@ -352,7 +352,7 @@ const contractBody = `<article class="prose">
       <tr><td><code>status</code></td><td><code>verified</code>, <code>conditional</code>, or <code>retracted</code></td></tr>
       <tr><td><code>spec</code></td><td>the brief snapshot and its SHA-256</td></tr>
       <tr><td><code>proof</code></td><td>repository, commit, file, Lean toolchain, mathlib commit</td></tr>
-      <tr><td><code>theorem</code></td><td>the Lean name, the exact statement text, and its hash</td></tr>
+      <tr><td><code>theorem</code></td><td>the Lean name, the exact statement text, and its hash; optionally <code>covers</code>, the statements a receipt theorem rolls up</td></tr>
       <tr><td><code>checks</code></td><td>build result, <code>sorry</code> count, axioms, allowed axioms, run URL, command, timestamp, receipt hash</td></tr>
       <tr><td><code>hypotheses</code></td><td>the named hypotheses the theorem takes</td></tr>
       <tr><td><code>fingerprint</code></td><td>SHA-256 over the canonical record, receipt hash included</td></tr>
@@ -361,11 +361,13 @@ const contractBody = `<article class="prose">
 
   <h2>The numbering</h2>
   <p>From <code>0.42.4242</code> onward an id continues the published patch
-  number with <code>0</code> and the two-digit year, month and day
-  (<code>YYMMDD</code>): <code>0.42.42420261223</code> is 2026-12-23. The id must
-  encode the record's own <code>date</code>; <code>add-version</code> refuses
-  anything else. The patch stays numeric, so versions still sort
-  chronologically. Earlier ids are immutable history and are not re-checked.</p>
+  number with <code>0</code>, the two-digit year, month and day
+  (<code>YYMMDD</code>), and a two-digit sequence within the day:
+  <code>0.42.4242026122300</code> is 2026-12-23, first version of the day. The
+  sequence is always present, because a variable-width suffix would break the
+  chronological order of the numeric patch. The id must encode the record's own
+  <code>date</code>; <code>add-version</code> refuses anything else. Earlier ids
+  are immutable history and are not re-checked.</p>
 
   <h2>The checks</h2>
   <div class="table-wrap"><table>
@@ -459,6 +461,25 @@ npm run build</code></pre>
   <p class="back"><a href="${href()}">← All versions</a></p>
 </article>`
 
+function coversBlock(version) {
+  const covers = Array.isArray(version.theorem.covers) ? version.theorem.covers : []
+  if (!covers.length) return ''
+  const rows = covers.map(
+    (entry) => `<tr><td><code>${esc(entry.name)}</code></td>
+<td><pre><code>${esc(entry.statement)}</code></pre></td></tr>`,
+  )
+  return `  <h2>Rolled up</h2>
+  <p>This version pins a receipt: a theorem that references the ${covers.length} statement${
+    covers.length === 1 ? '' : 's'
+  } below, so its axiom line is evidence for all of them at once. Each row is the exact statement as the proof repository prints it.</p>
+  <div class="table-wrap"><table>
+    <caption class="sr-only">Statements rolled up by the receipt</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Statement</th></tr></thead>
+    <tbody>${rows.join('\n')}</tbody>
+  </table></div>
+`
+}
+
 function versionPage(version) {
   const target = version.target ? targets.find((candidate) => candidate.id === version.target) : null
   const mathlib = version.proof.mathlib
@@ -487,6 +508,7 @@ function versionPage(version) {
   <pre><code>${esc(version.theorem.statement)}</code></pre>
   <p class="meta">Name: <code>${esc(version.theorem.name)}</code> · Statement hash:
   <span class="hash">${esc(version.theorem.statement_sha256)}</span></p>
+${coversBlock(version)}
 
   <h2>Pins</h2>
   ${table('Proof pins', ['What', 'Value'], [
