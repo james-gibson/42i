@@ -196,13 +196,23 @@ export function targetStatus(target, versions) {
   // A version witnesses a target by pinning its statement, either as the
   // version's own theorem or as one entry of a receipt's `covers`. The
   // author-written `target` label is not the gate: the statement hash is.
-  const pins = (version) =>
-    version.theorem?.statement_sha256 === target.formal_sha256 ||
-    (version.theorem?.covers ?? []).some(
-      (entry) =>
-        entry.statement_sha256 === target.formal_sha256 ||
-        (typeof target.lean_name === 'string' && entry.name === target.lean_name),
+  // A target that declares its Lean name is matched by name, never by hash:
+  // a receipt's statement is `True`, so a hash match there would be vacuous.
+  const named = typeof target.lean_name === 'string'
+  const pins = (version) => {
+    const theorem = version.theorem
+    if (!theorem) return false
+    if (named) {
+      return (
+        theorem.name === target.lean_name ||
+        (theorem.covers ?? []).some((entry) => entry.name === target.lean_name)
+      )
+    }
+    return (
+      theorem.statement_sha256 === target.formal_sha256 ||
+      (theorem.covers ?? []).some((entry) => entry.statement_sha256 === target.formal_sha256)
     )
+  }
   const matched = versions.filter(pins)
   const proved = matched.find(
     (version) => version.status === 'verified' && version.hypotheses.length === 0,

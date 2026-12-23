@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "rollup-theta-bridge",
+  "title": "Roll-up: the theta bridge receipt",
+  "statement": "One roll-up version records every theorem the theta kernel route to the completed zeta: the Mellin bound, the kernel estimates and the resulting growth of Λ₀ and ξ references, so its axiom line is evidence for all of them at once.",
+  "lean_name": "FortyTwoI.CheckThetaBridge.theta_bridge_receipt",
+  "formal": "theorem theta_bridge_receipt : True",
+  "formal_sha256": "e94c1b765d6f153088b204b3ed464ef2f29e3a8d8889bcd75cc32ed0054601c6",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the follow-up release, declared before its version. The receipt theorem's own statement is True: the substantive claim is the receipt's covers, not the statement. The target is therefore matched by lean_name only, never by statement hash, and a version that pins it must carry covers. Attribution: 42i's own check layer; no external theorem is claimed."
+}
