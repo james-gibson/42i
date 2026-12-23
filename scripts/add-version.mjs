@@ -7,6 +7,7 @@ import {
   statementHash,
   validateCore,
   validateRecord,
+  validateVersionScheme,
 } from './ledger.mjs'
 
 const root = process.cwd()
@@ -64,6 +65,13 @@ if (candidate.checks) {
 }
 delete candidate.fingerprint
 delete candidate.example
+
+const schemeErrors = validateVersionScheme(candidate.id, candidate.date)
+if (schemeErrors.length) {
+  console.error('add-version: the candidate id does not follow the deploy version scheme')
+  for (const error of schemeErrors) console.error(`  ! ${error}`)
+  process.exit(1)
+}
 
 const errors = validateCore(candidate, root)
 if (errors.length) {

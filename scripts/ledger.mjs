@@ -30,6 +30,56 @@ export const STANDARD_AXIOMS = ['Classical.choice', 'Quot.sound', 'propext']
 
 export const STATUSES = ['verified', 'conditional', 'retracted']
 export const ID_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
+
+/**
+ * The deploy version scheme, in force from `0.42.4242` onward: the patch
+ * continues the published number `4242` with `0` and the two-digit year, month
+ * and day (`YYMMDD`), e.g. `0.42.42420261223` for 2026-12-23. The patch stays
+ * numeric, so semver order is chronological order and `ID_RE` still holds.
+ * Existing versions are immutable and are not re-checked against it; only
+ * `add-version` enforces it.
+ */
+export const VERSION_SCHEME_PREFIX = '0.42.4242'
+export const VERSION_SCHEME_RE = /^0\.42\.42420(\d{2})(\d{2})(\d{2})$/
+
+/** The scheme id for a `YYYY-MM-DD` date. */
+export function versionIdForDate(date) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date))
+  if (!m) throw new Error(`versionIdForDate: ${date} is not YYYY-MM-DD`)
+  return `${VERSION_SCHEME_PREFIX}0${m[1].slice(2)}${m[2]}${m[3]}`
+}
+
+/**
+ * Checks an id against the deploy scheme. When `date` is given (the record's
+ * own `date`), the id must encode exactly that date. Returns the errors.
+ */
+export function validateVersionScheme(id, date) {
+  const errors = []
+  const m = typeof id === 'string' ? VERSION_SCHEME_RE.exec(id) : null
+  if (!m) {
+    errors.push(
+      `id: must follow the deploy scheme ${VERSION_SCHEME_PREFIX}0<YYMMDD> ` +
+        `(e.g. ${VERSION_SCHEME_PREFIX}0261223), got ${id}`,
+    )
+    return errors
+  }
+  const [, yy, mm, dd] = m
+  const year = 2000 + Number(yy)
+  const month = Number(mm)
+  const day = Number(dd)
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  if (month < 1 || month > 12 || day < 1 || day > daysInMonth) {
+    errors.push(`id: ${id} does not carry a real date (${yy}-${mm}-${dd})`)
+  }
+  if (date !== undefined) {
+    if (typeof date !== 'string' || !DATE_RE.test(date)) {
+      errors.push('date: must be YYYY-MM-DD')
+    } else if (versionIdForDate(date) !== id) {
+      errors.push(`id: ${id} does not match the record date ${date} (expected ${versionIdForDate(date)})`)
+    }
+  }
+  return errors
+}
 export const COMMIT_RE = /^[0-9a-f]{40}$/
 export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 export const DATETIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/

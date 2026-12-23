@@ -359,6 +359,14 @@ const contractBody = `<article class="prose">
     </tbody>
   </table></div>
 
+  <h2>The numbering</h2>
+  <p>From <code>0.42.4242</code> onward an id continues the published patch
+  number with <code>0</code> and the two-digit year, month and day
+  (<code>YYMMDD</code>): <code>0.42.42420261223</code> is 2026-12-23. The id must
+  encode the record's own <code>date</code>; <code>add-version</code> refuses
+  anything else. The patch stays numeric, so versions still sort
+  chronologically. Earlier ids are immutable history and are not re-checked.</p>
+
   <h2>The checks</h2>
   <div class="table-wrap"><table>
     <caption class="sr-only">What the guard checks</caption>
