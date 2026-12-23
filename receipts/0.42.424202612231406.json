@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "id": "0.42.424202612231406",
+  "date": "2026-12-23",
+  "title": "One release receipt over the whole checked core",
+  "summary": "Records the release receipt, which references every component receipt (all thirty Check modules). Its axiom line covers everything they cover transitively, so this one version witnesses the complete roll-up structure: the standard axioms only, no sorry in the import closure or the tree. Supersedes the earlier seven-receipt roll-up 0.42.424202612231316, which stays immutable.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "4a1bd4afbddc281990536787e130e2868b2e445a",
+    "path": "FortyTwoI/CheckRelease.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.release_receipt",
+    "statement": "theorem release_receipt : True",
+    "statement_sha256": "07776651ec4be22b24cda9e82f468c7ff06ac2848cf03a3f67880499a1b4ea69",
+    "covers": [
+      {
+        "name": "FortyTwoI.Check.check_receipt",
+        "statement": "theorem check_receipt : True",
+        "statement_sha256": "d21467caada3d5f9c15f2ac7079e2b7fcb619f0a4aaadf9bef3bdbfbc015a549"
+      },
+      {
+        "name": "FortyTwoI.Check42i.check42i_receipt",
+        "statement": "theorem check42i_receipt : True",
+        "statement_sha256": "66c9b52c02b5e2c6b770233475caf6c0623d15a5cb9d6207ddc18984dc097bd6"
+      },
+      {
+        "name": "FortyTwoI.CheckBridgeProbe.bridge_probe_receipt",
+        "statement": "theorem bridge_probe_receipt : True",
+        "statement_sha256": "d19f5daf7a90811be10e594a2ab203125e3ed8a7d6b806fa5bad1f65b4fe5fa4"
+      },
+      {
+        "name": "FortyTwoI.CheckCarrier.carrier_receipt",
+        "statement": "theorem carrier_receipt : True",
+        "statement_sha256": "612daf23794b0e50304afd94fea0e400838786635eace3edb6c6a9ef0c813d8e"
+      },
+      {
+        "name": "FortyTwoI.CheckComplementarity.complementarity_receipt",
+        "statement": "theorem complementarity_receipt : True",
+        "statement_sha256": "1581d22fe0c7122de11175b86419adfc7d3ef5f6648830868ec212ff934e47f3"
+      },
+      {
+        "name": "FortyTwoI.CheckCoordinateWindow.coordinate_window_receipt",
+        "statement": "theorem coordinate_window_receipt : True",
+        "statement_sha256": "681b84d364387f304bc27471352424f27f21b900c92294a3f280c738a28da60b"
+      },
+      {
+        "name": "FortyTwoI.CheckInversionPosture.inversion_posture_receipt",
+        "statement": "theorem inversion_posture_receipt : True",
+        "statement_sha256": "2717584ed54a5b8420598fa6158e6811d7ac26ebea945084be52815035587058"
+      },
+      {
+        "name": "FortyTwoI.CheckLedgerBridge.ledger_bridge_receipt",
+        "statement": "theorem ledger_bridge_receipt : True",
+        "statement_sha256": "34891858448c536c62af60a3b0366e10693bb75228216028d33d3a4ff1ca1fce"
+      },
+      {
+        "name": "FortyTwoI.CheckLimitSelection.limit_selection_receipt",
+        "statement": "theorem limit_selection_receipt : True",
+        "statement_sha256": "03c913fd1efab9399be65de168d0c0e4ec8eefc8d4ec530afa8b12c95375f510"
+      },
+      {
+        "name": "FortyTwoI.CheckNegativeZero.negative_zero_receipt",
+        "statement": "theorem negative_zero_receipt : True",
+        "statement_sha256": "4b8be95f0232a05c285f9c2051b46fbf8ecf0e1552102c2be65b771747f227a3"
+      },
+      {
+        "name": "FortyTwoI.CheckNominalLine.nominal_line_receipt",
+        "statement": "theorem nominal_line_receipt : True",
+        "statement_sha256": "55c218dd1e9057db537ff2ad0828c422a353a6bf91891ee8627bbe81348d4826"
+      },
+      {
+        "name": "FortyTwoI.CheckNullOrder.null_order_receipt",
+        "statement": "theorem null_order_receipt : True",
+        "statement_sha256": "b890a5f8c931cdb6d44d30900d39d524f4102e58b5eb4a6b5ddce4e6a11d11cd"
+      },
+      {
+        "name": "FortyTwoI.CheckPadic.padic_receipt",
+        "statement": "theorem padic_receipt : True",
+        "statement_sha256": "2ce326dd55375bbdec4aa134602af368b71cc42d0c2cdac31735760f9a062441"
+      },
+      {
+        "name": "FortyTwoI.CheckParabolicVertex.parabolic_vertex_receipt",
+        "statement": "theorem parabolic_vertex_receipt : True",
+        "statement_sha256": "75f16db879d448985c932247fc2590b5373fec2699740561b095a368b299849b"
+      },
+      {
+        "name": "FortyTwoI.CheckPartition.partition_receipt",
+        "statement": "theorem partition_receipt : True",
+        "statement_sha256": "dd2faa3a9c7d2e1b33cdb6e32f4609158da5c3b4036ad5d00664ecb6e675d664"
+      },
+      {
+        "name": "FortyTwoI.CheckPrepayment.prepayment_receipt",
+        "statement": "theorem prepayment_receipt : True",
+        "statement_sha256": "72ea2dfdec31c26e8a845354f17ac3177661461f33ec82db7167b0855c1cd228"
+      },
+      {
+        "name": "FortyTwoI.CheckQuadrature.quadrature_receipt",
+        "statement": "theorem quadrature_receipt : True",
+        "statement_sha256": "380df7c7799c03811b658e14bc9c526bf63c4c0bab13fc9811fac34cd80d9c17"
+      },
+      {
+        "name": "FortyTwoI.CheckQuarterTurn.quarter_turn_receipt",
+        "statement": "theorem quarter_turn_receipt : True",
+        "statement_sha256": "eaad6da47464946c8b7fb87060770d59dd98db961070b03decc91fa9fbd22645"
+      },
+      {
+        "name": "FortyTwoI.CheckRotation.rotation_receipt",
+        "statement": "theorem rotation_receipt : True",
+        "statement_sha256": "925d50a1514831aac2fe469e254a2a4ba1ffb9fb2e04b9b19b7a4baeaf002e32"
+      },
+      {
+        "name": "FortyTwoI.CheckStatusGroup.status_group_receipt",
+        "statement": "theorem status_group_receipt : True",
+        "statement_sha256": "f400525d4f3bcb3e59fea9b98843645c28f989172292883e81a1297956b05f3c"
+      },
+      {
+        "name": "FortyTwoI.CheckTensorWeb.tensor_web_receipt",
+        "statement": "theorem tensor_web_receipt : True",
+        "statement_sha256": "747bf5734153a06de92d77cf731b26bd3d06d46059e28b3015c2c9bf43aca3a8"
+      },
+      {
+        "name": "FortyTwoI.CheckThetaBridge.theta_bridge_receipt",
+        "statement": "theorem theta_bridge_receipt : True",
+        "statement_sha256": "e94c1b765d6f153088b204b3ed464ef2f29e3a8d8889bcd75cc32ed0054601c6"
+      },
+      {
+        "name": "FortyTwoI.CheckTickRotation.tick_rotation_receipt",
+        "statement": "theorem tick_rotation_receipt : True",
+        "statement_sha256": "4fc7085679b22976fbac5b21129e1bd767dc73f83e2945a122b015bfc4c213fc"
+      },
+      {
+        "name": "FortyTwoI.CheckTrustZone.trust_zone_receipt",
+        "statement": "theorem trust_zone_receipt : True",
+        "statement_sha256": "fe0b201bce65d69b51ad2e65df9ad4168967eebe83b2da1b4bfc64a7605de898"
+      },
+      {
+        "name": "FortyTwoI.CheckTruthStatus.truth_status_receipt",
+        "statement": "theorem truth_status_receipt : True",
+        "statement_sha256": "ba08a0f1c2e3560c328e9cb04f57c1d94830888d0a03459fd69dc18e6a898e50"
+      },
+      {
+        "name": "FortyTwoI.CheckTruthValue.truth_value_receipt",
+        "statement": "theorem truth_value_receipt : True",
+        "statement_sha256": "f0cc542765cfdba7614fffb98ae9c3e96cc3d762307465a7bb906a1024e812e3"
+      },
+      {
+        "name": "FortyTwoI.CheckWobbleBridge.bridge_receipt",
+        "statement": "theorem bridge_receipt : True",
+        "statement_sha256": "63a504c1b9df16a27a33d64b4401144b69717053e0351e652e32fa810b275dc2"
+      },
+      {
+        "name": "FortyTwoI.CheckWobbleChain.wobble_chain_receipt",
+        "statement": "theorem wobble_chain_receipt : True",
+        "statement_sha256": "b2449f94ef534bc7a716b87ba6c5bfd26a93d8a6c42f49647bd38b1ca5114a1e"
+      },
+      {
+        "name": "FortyTwoI.CheckWobbleWavePipeline.wave_pipeline_receipt",
+        "statement": "theorem wave_pipeline_receipt : True",
+        "statement_sha256": "5da2963bedfffdc0e72b7fcb304f42f60309d889095b5c9f89f86e23e87a71c9"
+      },
+      {
+        "name": "FortyTwoI.CheckZeroSplitPosture.zero_split_posture_receipt",
+        "statement": "theorem zero_split_posture_receipt : True",
+        "statement_sha256": "6498b845d39a27dfbd62f248544e5968a2a02c5ad6fd8c759c84df2163bf3a40"
+      }
+    ]
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/BridgeProbe.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/Check.lean",
+      "FortyTwoI/Check42i.lean",
+      "FortyTwoI/CheckBridgeProbe.lean",
+      "FortyTwoI/CheckCarrier.lean",
+      "FortyTwoI/CheckComplementarity.lean",
+      "FortyTwoI/CheckCoordinateWindow.lean",
+      "FortyTwoI/CheckInversionPosture.lean",
+      "FortyTwoI/CheckLedgerBridge.lean",
+      "FortyTwoI/CheckLimitSelection.lean",
+      "FortyTwoI/CheckNegativeZero.lean",
+      "FortyTwoI/CheckNominalLine.lean",
+      "FortyTwoI/CheckNullOrder.lean",
+      "FortyTwoI/CheckPadic.lean",
+      "FortyTwoI/CheckParabolicVertex.lean",
+      "FortyTwoI/CheckPartition.lean",
+      "FortyTwoI/CheckPrepayment.lean",
+      "FortyTwoI/CheckQuadrature.lean",
+      "FortyTwoI/CheckQuarterTurn.lean",
+      "FortyTwoI/CheckRelease.lean",
+      "FortyTwoI/CheckRotation.lean",
+      "FortyTwoI/CheckStatusGroup.lean",
+      "FortyTwoI/CheckTensorWeb.lean",
+      "FortyTwoI/CheckThetaBridge.lean",
+      "FortyTwoI/CheckTickRotation.lean",
+      "FortyTwoI/CheckTrustZone.lean",
+      "FortyTwoI/CheckTruthStatus.lean",
+      "FortyTwoI/CheckTruthValue.lean",
+      "FortyTwoI/CheckWobbleBridge.lean",
+      "FortyTwoI/CheckWobbleChain.lean",
+      "FortyTwoI/CheckWobbleWavePipeline.lean",
+      "FortyTwoI/CheckZeroSplitPosture.lean",
+      "FortyTwoI/Complementarity.lean",
+      "FortyTwoI/CoordinateWindow.lean",
+      "FortyTwoI/InversionPosture.lean",
+      "FortyTwoI/LedgerBridge.lean",
+      "FortyTwoI/LimitSelection.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/NominalLine.lean",
+      "FortyTwoI/NullOrder.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Padic.lean",
+      "FortyTwoI/ParabolicVertex.lean",
+      "FortyTwoI/Partition.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Prepayment.lean",
+      "FortyTwoI/Quadrature.lean",
+      "FortyTwoI/QuarterTurn.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/StatusGroup.lean",
+      "FortyTwoI/TensorWeb.lean",
+      "FortyTwoI/ThetaBridge.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TrustZone.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/TruthValue.lean",
+      "FortyTwoI/WobbleBridge.lean",
+      "FortyTwoI/WobbleChain.lean",
+      "FortyTwoI/WobbleWavePipeline.lean",
+      "FortyTwoI/ZeroSplitPosture.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/51300516604",
+    "built_at": "2026-12-23T09:54:33.418Z",
+    "command": "lake update && lake exe cache get && lake build && lake build FortyTwoI.CheckRelease && lake env lean FortyTwoI/CheckRelease.lean"
+  },
+  "hypotheses": []
+}

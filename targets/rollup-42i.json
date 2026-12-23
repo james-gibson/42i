@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "rollup-42i",
+  "title": "Roll-up: the 42i receipt",
+  "statement": "One roll-up version records every theorem the 42i Check receipt references, so its axiom line is evidence for all of them at once.",
+  "lean_name": "FortyTwoI.Check42i.check42i_receipt",
+  "formal": "theorem check42i_receipt : True",
+  "formal_sha256": "66c9b52c02b5e2c6b770233475caf6c0623d15a5cb9d6207ddc18984dc097bd6",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the follow-up release, declared before its version. The receipt theorem's own statement is True: the substantive claim is the receipt's covers, not the statement. The target is therefore matched by lean_name only, never by statement hash, and a version that pins it must carry covers. Attribution: 42i's own check layer; no external theorem is claimed."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "rollup-truth-value",
+  "title": "Roll-up: the TruthValue receipt",
+  "statement": "One roll-up version records every theorem the TruthValue Check receipt references, so its axiom line is evidence for all of them at once.",
+  "lean_name": "FortyTwoI.CheckTruthValue.truth_value_receipt",
+  "formal": "theorem truth_value_receipt : True",
+  "formal_sha256": "f0cc542765cfdba7614fffb98ae9c3e96cc3d762307465a7bb906a1024e812e3",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the follow-up release, declared before its version. The receipt theorem's own statement is True: the substantive claim is the receipt's covers, not the statement. The target is therefore matched by lean_name only, never by statement hash, and a version that pins it must carry covers. Attribution: 42i's own check layer; no external theorem is claimed."
+}
