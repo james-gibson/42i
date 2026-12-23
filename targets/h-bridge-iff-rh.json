@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "h-bridge-iff-rh",
+  "title": "H_bridge is exactly the Riemann hypothesis",
+  "statement": "The 42i bridge proposition H_bridge is equivalent to the Riemann hypothesis in its Mathlib form RiemannZetaZerosOnLine: every non-trivial zero of the Riemann zeta function has real part 1/2.",
+  "formal": "theorem h_bridge_iff_zeros_on_line :\n    FortyTwoI.Analytic.H_bridge ↔ RiemannZetaZerosOnLine",
+  "formal_sha256": "d3b48feecccc35c1683970b8787a79fd45d6743ef36cd550aaa2ae3654a12246",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "The equivalence is 42i's own interface result. Orientation: it says H_bridge is neither weaker nor stronger than RH, so it is the exact place where the difficulty sits. It does not claim that RH is unproved: RH was proved externally by Alpoge-Claude (arXiv:2612.00887; leanprover-community/riemann-hypothesis at 40e56bab), and that proof is a reference, not a ledger version. The separate target riemann-invariance-42i carries H_bridge as its one open lemma; pinning this equivalence does not discharge that target."
+}

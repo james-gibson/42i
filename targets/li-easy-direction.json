@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "li-easy-direction",
+  "title": "Li's criterion, the easy direction: on-line zeros give Re λ_n ≥ 0",
+  "statement": "For a finite set of zeros each with zero wobble, the real part of the Li sum Σ (1 - (1 - 1/ρ)^n) is nonnegative. This is the direction RH ⇒ λ_n ≥ 0 of Li's criterion, not its converse.",
+  "formal": "theorem liSum_re_nonneg (zeros : Finset ℂ) (h0 : ∀ ρ ∈ zeros, ρ ≠ 0)\n    (h : ∀ ρ ∈ zeros, Wobble ρ = 0) (n : ℕ) :\n    0 ≤ (∑ ρ ∈ zeros, liTerm ρ n).re",
+  "formal_sha256": "3afa94bd126d3c713177869a4b65f4991760a7090470925c270f0a603d0abaf8",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: Li's criterion (J. Li, 1997) is (∀ n, λ_n ≥ 0) ↔ RH. What is formalized here is the forward half for a finite zero set: a zero on the line (Wobble ρ = 0) contributes Re (1 - z^n) ≥ 0. Orientation: the converse (all λ_n ≥ 0 force RH) is not in this tree. The paired coefficient over the infinite zero set is liCoeffPair, and its absolute convergence for every n is summable_liTerm_add_one_sub; liCoeff is the unpaired tsum."
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "42i-exactness",
+  "title": "42i balance is exactly the reference line",
+  "statement": "For every mirror-closed set P, 42i balance (the signed charges cancel) is equivalent to P ⊆ {s | re s = 1/2}: the 42i reformulation does not weaken the line statement.",
+  "formal": "theorem is42iBalanced_iff_subset_half {P : ℂ → Prop}\n    (hP : ∀ s, P s → P (FortyTwoI.Plane.reflect s)) :\n    FortyTwoI.Plane.Is42iBalanced P ↔ ∀ s, P s → s.re = 1/2",
+  "formal_sha256": "174f497520b5625f7d56c74563fc51e3a27e87e2dd09a1daad110418012d71dd",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "42i's own algebra; no external attribution. Orientation: an equivalence for mirror-closed P, so it is neither a proof of RH nor a decision procedure - it identifies the two statements. The companion no-go is no_invariant_separates_half: no mirror-invariant predicate agrees with one-signedness on the strip. Together they say the reformulation is exact and that no symmetry of it can decide the side."
+}

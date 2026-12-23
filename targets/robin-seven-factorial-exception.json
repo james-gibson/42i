@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "robin-seven-factorial-exception",
+  "title": "Robin's boundary 7! = 5040 is itself an exception",
+  "statement": "σ(5040)/(5040 log log 5040) > e^γ, so Robin's inequality fails at 5040; the strict n > 5040 guard in Robin's criterion is necessary, the boundary cannot be included.",
+  "formal": "theorem robin_seven_factorial_exception :\n    Real.exp Real.eulerMascheroniConstant <\n      (sigma 5040 : ℝ) / (5040 * Real.log (Real.log 5040))",
+  "formal_sha256": "19427b7e6b13eac08b1804f9b35ce9c824fdcb8d314b6a8bd561c7f78f3919f8",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: Robin's criterion (G. Robin, 1984) is σ(n) < e^γ n log log n for every n > 5040, and it is equivalent to RH. What is formalized is only the sharpness of the boundary: e^γ < 1.79, log log 5040 < 2.144, σ(5040) = 19344. Orientation: neither direction of Robin ↔ RH is in this tree, so this target does not claim the criterion."
+}
