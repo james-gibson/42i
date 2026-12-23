@@ -15,6 +15,7 @@
  * CI.
  */
 import { spawnSync } from 'node:child_process'
+import { statementHash } from './ledger.mjs'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -88,7 +89,7 @@ const covers = starts.map((entry, i) => {
   const block = text.slice(entry.index, stop)
   // The signature tail: binders (if any) and the type, without the name.
   const tail = block.slice(entry.name.length).replace(/^\s*:\s*/, '').trim()
-  return { name: entry.name, statement: tail }
+  return { name: entry.name, statement: tail, statement_sha256: statementHash(tail) }
 })
 const missing = names.filter((name) => !covers.some((entry) => entry.name === name))
 if (missing.length) console.error(`rollup: ${missing.length} name(s) did not resolve: ${missing.join(', ')}`)

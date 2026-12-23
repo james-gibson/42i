@@ -408,9 +408,13 @@ const contractBody = `<article class="prose">
 
   <h2>The target rule</h2>
   <p>A target is a claim with an intended Lean statement. Its status is computed from the versions:
-  <strong>proved</strong> only when a <code>verified</code> version targets it, carries no
-  hypotheses, and pins the same statement hash; <strong>conditional</strong> when a conditional
-  version targets it; <strong>unproved</strong> otherwise. No one edits the target's status.</p>
+  <strong>proved</strong> only when a <code>verified</code> version pins the same statement hash
+  and carries no hypotheses; <strong>conditional</strong> when a conditional version pins it;
+  <strong>unproved</strong> otherwise. A version pins a statement either as its own theorem or as
+  one entry of a receipt's <code>covers</code>, so one roll-up can witness several targets. The
+  author-written <code>target</code> label is not the gate - the statement hash is, with the
+  optional <code>lean_name</code> matching a <code>covers</code> entry by its fully qualified Lean
+  name. No one edits the target's status.</p>
 
   <h2>Reading the machine index</h2>
   <p>Some names appear twice on purpose, and some fields are absent on older records:</p>

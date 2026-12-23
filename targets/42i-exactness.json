@@ -3,6 +3,7 @@
   "id": "42i-exactness",
   "title": "42i balance is exactly the reference line",
   "statement": "For every mirror-closed set P, 42i balance (the signed charges cancel) is equivalent to P ⊆ {s | re s = 1/2}: the 42i reformulation does not weaken the line statement.",
+  "lean_name": "FortyTwoI.WobbleBridge.is42iBalanced_iff_subset_half",
   "formal": "theorem is42iBalanced_iff_subset_half {P : ℂ → Prop}\n    (hP : ∀ s, P s → P (FortyTwoI.Plane.reflect s)) :\n    FortyTwoI.Plane.Is42iBalanced P ↔ ∀ s, P s → s.re = 1/2",
   "formal_sha256": "174f497520b5625f7d56c74563fc51e3a27e87e2dd09a1daad110418012d71dd",
   "open_lemmas": [],

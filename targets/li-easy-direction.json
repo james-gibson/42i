@@ -3,6 +3,7 @@
   "id": "li-easy-direction",
   "title": "Li's criterion, the easy direction: on-line zeros give Re λ_n ≥ 0",
   "statement": "For a finite set of zeros each with zero wobble, the real part of the Li sum Σ (1 - (1 - 1/ρ)^n) is nonnegative. This is the direction RH ⇒ λ_n ≥ 0 of Li's criterion, not its converse.",
+  "lean_name": "FortyTwoI.WobbleBridge.liSum_re_nonneg",
   "formal": "theorem liSum_re_nonneg (zeros : Finset ℂ) (h0 : ∀ ρ ∈ zeros, ρ ≠ 0)\n    (h : ∀ ρ ∈ zeros, Wobble ρ = 0) (n : ℕ) :\n    0 ≤ (∑ ρ ∈ zeros, liTerm ρ n).re",
   "formal_sha256": "3afa94bd126d3c713177869a4b65f4991760a7090470925c270f0a603d0abaf8",
   "open_lemmas": [],

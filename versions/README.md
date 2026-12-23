@@ -38,16 +38,22 @@ others - and list what it covers:
       "statement": "True",
       "statement_sha256": "…",
       "covers": [
-        { "name": "FortyTwoI.WobbleBridge.exists_good_height", "statement": "…" },
+        { "name": "FortyTwoI.WobbleBridge.exists_good_height",
+          "statement": "…", "statement_sha256": "…" },
         …
       ]
     }
 
-`covers` is optional and each entry is `{name, statement}`. The guard checks the
-shape (non-empty unique names, no self-reference, non-empty statements); the
-axiom line of the receipt is the evidence for the whole set, since Lean records
-every constant the receipt uses. The fingerprint covers `covers` like any other
-field.
+`covers` is optional and each entry is `{name, statement, statement_sha256}`.
+The guard checks the shape (non-empty unique names, no self-reference,
+non-empty statements, each hash matching its statement); the axiom line of the
+receipt is the evidence for the whole set, since Lean records every constant the
+receipt uses. The fingerprint covers `covers` like any other field. Target
+status matches a version by statement hash - its own theorem or a `covers`
+entry - or by `lean_name` against a `covers` entry's name, so one roll-up can
+witness several targets. (`lean_name` is the target's fully qualified Lean
+declaration; the statement text conventions of a source header and of Lean's
+`#check` output differ, so the name is the reliable address.)
 
 Generate the array from a Check file with the proof repository on disk:
 

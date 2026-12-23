@@ -3,6 +3,7 @@
   "id": "h-bridge-iff-rh",
   "title": "H_bridge is exactly the Riemann hypothesis",
   "statement": "The 42i bridge proposition H_bridge is equivalent to the Riemann hypothesis in its Mathlib form RiemannZetaZerosOnLine: every non-trivial zero of the Riemann zeta function has real part 1/2.",
+  "lean_name": "FortyTwoI.Partition.h_bridge_iff_zeros_on_line",
   "formal": "theorem h_bridge_iff_zeros_on_line :\n    FortyTwoI.Analytic.H_bridge ↔ RiemannZetaZerosOnLine",
   "formal_sha256": "d3b48feecccc35c1683970b8787a79fd45d6743ef36cd550aaa2ae3654a12246",
   "open_lemmas": [],

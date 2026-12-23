@@ -193,11 +193,17 @@ export function compareSemver(a, b) {
 }
 
 export function targetStatus(target, versions) {
-  const matched = versions.filter(
-    (version) =>
-      version.target === target.id &&
-      version.theorem?.statement_sha256 === target.formal_sha256,
-  )
+  // A version witnesses a target by pinning its statement, either as the
+  // version's own theorem or as one entry of a receipt's `covers`. The
+  // author-written `target` label is not the gate: the statement hash is.
+  const pins = (version) =>
+    version.theorem?.statement_sha256 === target.formal_sha256 ||
+    (version.theorem?.covers ?? []).some(
+      (entry) =>
+        entry.statement_sha256 === target.formal_sha256 ||
+        (typeof target.lean_name === 'string' && entry.name === target.lean_name),
+    )
+  const matched = versions.filter(pins)
   const proved = matched.find(
     (version) => version.status === 'verified' && version.hypotheses.length === 0,
   )
@@ -341,6 +347,13 @@ function checkTheorem(theorem, errors) {
       }
       if (typeof entry.statement !== 'string' || !entry.statement.trim()) {
         errors.push(`theorem.covers[${i}].statement: must be non-empty`)
+      } else {
+        const actual = statementHash(entry.statement)
+        if (entry.statement_sha256 !== actual) {
+          errors.push(
+            `theorem.covers[${i}].statement_sha256: ${entry.statement_sha256 ?? 'missing'} does not match the statement (${actual})`,
+          )
+        }
       }
     })
   }
@@ -507,6 +520,10 @@ export function validateTarget(target, root) {
   if (typeof target.title !== 'string' || !target.title.trim()) errors.push('target.title: must be non-empty')
   if (typeof target.statement !== 'string' || !target.statement.trim()) {
     errors.push('target.statement: must be non-empty')
+  }
+  if (target.lean_name !== undefined &&
+      (typeof target.lean_name !== 'string' || !/^[A-Za-z][\w.'₀-₉₊₋ᵢ]*(\.[A-Za-z][\w.'₀-₉₊₋ᵢ]*)*$/.test(target.lean_name))) {
+    errors.push('target.lean_name: must be a dotted Lean identifier such as FortyTwoI.WobbleBridge.exists_good_height')
   }
   if (typeof target.formal !== 'string' || !target.formal.trim()) {
     errors.push('target.formal: must be non-empty')

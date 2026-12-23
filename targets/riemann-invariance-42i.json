@@ -3,6 +3,7 @@
   "id": "riemann-invariance-42i",
   "title": "Riemann invariance under 42i",
   "statement": "Every non-trivial zero of the Riemann zeta function has real part 1/2; equivalently, every zero of the completed xi function corresponds to a real t.",
+  "lean_name": "FortyTwoI.Analytic.riemann_invariance_42i",
   "formal": "theorem riemann_invariance_42i (h_bridge : H_bridge) (s : ℂ)\n    (hζ : riemannZeta s = 0) (hne : s ≠ 1)\n    (hpos : 0 < s.re) (hlt : s.re < 1) : s.re = 1 / 2",
   "formal_sha256": "fa41d01e881bafba9f0482ea1a6efad65673278ce6ff5ce97a039587ef541537",
   "open_lemmas": [

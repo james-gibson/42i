@@ -3,6 +3,7 @@
   "id": "robin-seven-factorial-exception",
   "title": "Robin's boundary 7! = 5040 is itself an exception",
   "statement": "σ(5040)/(5040 log log 5040) > e^γ, so Robin's inequality fails at 5040; the strict n > 5040 guard in Robin's criterion is necessary, the boundary cannot be included.",
+  "lean_name": "FortyTwoI.WobbleWavePipeline.robin_seven_factorial_exception",
   "formal": "theorem robin_seven_factorial_exception :\n    Real.exp Real.eulerMascheroniConstant <\n      (sigma 5040 : ℝ) / (5040 * Real.log (Real.log 5040))",
   "formal_sha256": "19427b7e6b13eac08b1804f9b35ce9c824fdcb8d314b6a8bd561c7f78f3919f8",
   "open_lemmas": [],
