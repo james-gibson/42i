@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "0.42.424202612231316",
+  "date": "2026-12-23",
+  "title": "One release receipt over the checked core",
+  "summary": "Records the release receipt, which references the seven component receipts (ledger bridge, p-adic, tensor web, theta bridge, WobbleBridge, WobbleChain, WobbleWavePipeline). Its axiom line covers everything they cover transitively, so this one version witnesses the whole roll-up structure: the standard axioms only, no sorry in the import closure or the tree.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "822b2bb8841458b7998e642ee51363f83a7ff169",
+    "path": "FortyTwoI/CheckRelease.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.release_receipt",
+    "statement": "theorem release_receipt : True",
+    "statement_sha256": "07776651ec4be22b24cda9e82f468c7ff06ac2848cf03a3f67880499a1b4ea69",
+    "covers": [
+      {
+        "name": "FortyTwoI.CheckLedgerBridge.ledger_bridge_receipt",
+        "statement": "theorem ledger_bridge_receipt : True",
+        "statement_sha256": "34891858448c536c62af60a3b0366e10693bb75228216028d33d3a4ff1ca1fce"
+      },
+      {
+        "name": "FortyTwoI.CheckPadic.padic_receipt",
+        "statement": "theorem padic_receipt : True",
+        "statement_sha256": "2ce326dd55375bbdec4aa134602af368b71cc42d0c2cdac31735760f9a062441"
+      },
+      {
+        "name": "FortyTwoI.CheckTensorWeb.tensor_web_receipt",
+        "statement": "theorem tensor_web_receipt : True",
+        "statement_sha256": "747bf5734153a06de92d77cf731b26bd3d06d46059e28b3015c2c9bf43aca3a8"
+      },
+      {
+        "name": "FortyTwoI.CheckThetaBridge.theta_bridge_receipt",
+        "statement": "theorem theta_bridge_receipt : True",
+        "statement_sha256": "e94c1b765d6f153088b204b3ed464ef2f29e3a8d8889bcd75cc32ed0054601c6"
+      },
+      {
+        "name": "FortyTwoI.CheckWobbleBridge.bridge_receipt",
+        "statement": "theorem bridge_receipt : True",
+        "statement_sha256": "63a504c1b9df16a27a33d64b4401144b69717053e0351e652e32fa810b275dc2"
+      },
+      {
+        "name": "FortyTwoI.CheckWobbleChain.wobble_chain_receipt",
+        "statement": "theorem wobble_chain_receipt : True",
+        "statement_sha256": "b2449f94ef534bc7a716b87ba6c5bfd26a93d8a6c42f49647bd38b1ca5114a1e"
+      },
+      {
+        "name": "FortyTwoI.CheckWobbleWavePipeline.wave_pipeline_receipt",
+        "statement": "theorem wave_pipeline_receipt : True",
+        "statement_sha256": "5da2963bedfffdc0e72b7fcb304f42f60309d889095b5c9f89f86e23e87a71c9"
+      }
+    ]
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckLedgerBridge.lean",
+      "FortyTwoI/CheckPadic.lean",
+      "FortyTwoI/CheckRelease.lean",
+      "FortyTwoI/CheckTensorWeb.lean",
+      "FortyTwoI/CheckThetaBridge.lean",
+      "FortyTwoI/CheckWobbleBridge.lean",
+      "FortyTwoI/CheckWobbleChain.lean",
+      "FortyTwoI/CheckWobbleWavePipeline.lean",
+      "FortyTwoI/LedgerBridge.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Padic.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TensorWeb.lean",
+      "FortyTwoI/ThetaBridge.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/WobbleBridge.lean",
+      "FortyTwoI/WobbleChain.lean",
+      "FortyTwoI/WobbleWavePipeline.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions/runs/51295150380",
+    "built_at": "2026-12-23T09:22:24.720Z",
+    "command": "lake update && lake exe cache get && lake build && lake build FortyTwoI.CheckRelease && lake env lean FortyTwoI/CheckRelease.lean"
+  },
+  "hypotheses": []
+}
