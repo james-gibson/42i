@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "li-pair-square-class-representatives",
+  "title": "Li pair at the square-class representatives 2^63 and 2^65",
+  "statement": "When arg z is an integer multiple of π and ‖z‖ ≠ 1, the even indices 2^63 and 2^65 (the [2] square class) give a negative paired Li contribution; 2^64 = (2^32)² is the trivial square class and is ignored.",
+  "lean_name": "FortyTwoI.Analytic.LiConverse.liPair_re_neg_at_two_pow_63_65_of_arg_mod_pi_zero",
+  "formal": "{z : ℂ} (hz0 : z ≠ 0) (hz1 : ‖z‖ ≠ 1)\n  (harg : ∃ k, z.arg = ↑k * Real.pi) :\n  (FortyTwoI.Analytic.LiConverse.liPair z (2 ^ 63)).re < 0 ∧ (FortyTwoI.Analytic.LiConverse.liPair z (2 ^ 65)).re < 0",
+  "formal_sha256": "68cce33a15805fa3bbed7ebec58cba646aa611a9b98c8848e5102d8a2a6b3148",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own single-pair analytic layer. In ℚ*/(ℚ*)² a prime is never a rational square (prime_not_rat_sq), so p^(2k) is the trivial class and p^(2k+1) is [p]: 2^64 = (2^32)² is ignored, while 2^63 = 2·(2^31)² and 2^65 = 2·(2^32)² are the two [2] representatives. This is a square-class reduction of single-pair checks, not Li's converse or RH."
+}

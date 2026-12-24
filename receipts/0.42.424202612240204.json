@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "0.42.424202612240204",
+  "date": "2026-12-24",
+  "title": "Li converse: square-class reduction over ℚ*/(ℚ*)²",
+  "summary": "Records the square-class reduction at lean-42i commit e34c2e5: a prime is never a rational square, 2^64 = (2^32)² is the trivial class, and 2^63, 2^65 are the two [2] representatives for the arg ≡ 0 (mod π) Li-pair negativity check. Standard axioms only, zero sorry in the import closure and the tree. Does not prove Li's converse or RH.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "e34c2e5ffae65c6c1bb5342b326a50623d9c266a",
+    "path": "FortyTwoI/CheckRelease.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.release_receipt",
+    "statement": "theorem release_receipt : True",
+    "statement_sha256": "07776651ec4be22b24cda9e82f468c7ff06ac2848cf03a3f67880499a1b4ea69",
+    "covers": [
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.liPair_re_neg_at_two_pow_63_65_of_arg_mod_pi_zero",
+        "statement": "{z : ℂ} (hz0 : z ≠ 0) (hz1 : ‖z‖ ≠ 1)\n  (harg : ∃ k, z.arg = ↑k * Real.pi) :\n  (FortyTwoI.Analytic.LiConverse.liPair z (2 ^ 63)).re < 0 ∧ (FortyTwoI.Analytic.LiConverse.liPair z (2 ^ 65)).re < 0",
+        "statement_sha256": "68cce33a15805fa3bbed7ebec58cba646aa611a9b98c8848e5102d8a2a6b3148"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.two_pow_64_is_rat_sq",
+        "statement": "IsSquare (2 ^ 64)",
+        "statement_sha256": "d3eee76819a5ed4b6c193746cf16f6959974cf5d5856aaeeb2412b314b14e187"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.two_pow_odd_class",
+        "statement": "(k : ℕ) : 2 ^ (2 * k + 1) = 2 * (2 ^ k) ^ 2",
+        "statement_sha256": "5b529ffa621bbcf65ac9ce7f7d6a9bdb43561696bd9a199fa6097e21a8045f41"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.prime_not_rat_sq",
+        "statement": "{p : ℕ} (hp : Nat.Prime p) : ¬IsSquare ↑p",
+        "statement_sha256": "d4095be2f3a6c09435b85162a1600077a8d13fe57b4025f0724ee0f37ac73d24"
+      }
+    ]
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Analytic/LiConverse.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/BridgeProbe.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/Check.lean",
+      "FortyTwoI/Check42i.lean",
+      "FortyTwoI/CheckBridgeProbe.lean",
+      "FortyTwoI/CheckCarrier.lean",
+      "FortyTwoI/CheckComplementarity.lean",
+      "FortyTwoI/CheckCoordinateWindow.lean",
+      "FortyTwoI/CheckInversionPosture.lean",
+      "FortyTwoI/CheckLedgerBridge.lean",
+      "FortyTwoI/CheckLiConverse.lean",
+      "FortyTwoI/CheckLimitSelection.lean",
+      "FortyTwoI/CheckNegativeZero.lean",
+      "FortyTwoI/CheckNominalLine.lean",
+      "FortyTwoI/CheckNullOrder.lean",
+      "FortyTwoI/CheckPadic.lean",
+      "FortyTwoI/CheckParabolicVertex.lean",
+      "FortyTwoI/CheckPartition.lean",
+      "FortyTwoI/CheckPrepayment.lean",
+      "FortyTwoI/CheckQuadrature.lean",
+      "FortyTwoI/CheckQuarterTurn.lean",
+      "FortyTwoI/CheckRelease.lean",
+      "FortyTwoI/CheckRotation.lean",
+      "FortyTwoI/CheckStatusGroup.lean",
+      "FortyTwoI/CheckTensorWeb.lean",
+      "FortyTwoI/CheckThetaBridge.lean",
+      "FortyTwoI/CheckTickRotation.lean",
+      "FortyTwoI/CheckTrustZone.lean",
+      "FortyTwoI/CheckTruthStatus.lean",
+      "FortyTwoI/CheckTruthValue.lean",
+      "FortyTwoI/CheckWobbleBridge.lean",
+      "FortyTwoI/CheckWobbleChain.lean",
+      "FortyTwoI/CheckWobbleWavePipeline.lean",
+      "FortyTwoI/CheckZeroSplitPosture.lean",
+      "FortyTwoI/Complementarity.lean",
+      "FortyTwoI/CoordinateWindow.lean",
+      "FortyTwoI/InversionPosture.lean",
+      "FortyTwoI/LedgerBridge.lean",
+      "FortyTwoI/LimitSelection.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/NominalLine.lean",
+      "FortyTwoI/NullOrder.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Padic.lean",
+      "FortyTwoI/ParabolicVertex.lean",
+      "FortyTwoI/Partition.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Prepayment.lean",
+      "FortyTwoI/Quadrature.lean",
+      "FortyTwoI/QuarterTurn.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/StatusGroup.lean",
+      "FortyTwoI/TensorWeb.lean",
+      "FortyTwoI/ThetaBridge.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TrustZone.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/TruthValue.lean",
+      "FortyTwoI/WobbleBridge.lean",
+      "FortyTwoI/WobbleChain.lean",
+      "FortyTwoI/WobbleWavePipeline.lean",
+      "FortyTwoI/ZeroSplitPosture.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2026-12-24T01:28:14.738Z",
+    "command": "lake build FortyTwoI.CheckRelease && lake env lean FortyTwoI/CheckRelease.lean"
+  },
+  "hypotheses": []
+}

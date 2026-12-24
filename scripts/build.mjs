@@ -604,6 +604,7 @@ const PRIMITIVES = {
   '0.42.424202612231406': ['fold'],
   '0.42.424202612240011': ['line', 'fold'],
   '0.42.424202612240111': ['± parity', 'line'],
+  '0.42.424202612240204': ['± parity', 'line'],
 }
 
 const ringVersions = versions
@@ -669,10 +670,12 @@ const notationBody = `<section class="hero">
   when <code>zⁿ = x &gt; 0</code>, and <code>2 − (‖z‖ⁿ + ‖z‖⁻ⁿ)·cos(n·arg z)</code> in general.
   Off the unit circle the failure is written <code>∃ᶠ n in atTop</code> — <em>frequently</em>, not
   eventually, because the sign oscillates; when <code>arg z ≡ 0 (mod π)</code> the half-turn
-  parity gives <code>cos(n·arg z) = 1</code> at every even <code>n</code>, including
-  <code>2^63</code>, <code>2^64</code>, <code>2^65</code>. Dirichlet's approximation theorem
-  supplies the irrational-angle density. This is notation for single-pair checks, not Li's
-  converse: dominance over the infinite zero set stays open. Deburdened by attribution.</p>
+  parity gives <code>cos(n·arg z) = 1</code> at every even <code>n</code>. In
+  <code>ℚ*/(ℚ*)²</code> a prime is never a rational square, so <code>2^64 = (2^32)²</code>
+  is the trivial class and is ignored; <code>2^63</code> and <code>2^65</code> are the two
+  <code>[2]</code> representatives. Dirichlet's approximation theorem supplies the
+  irrational-angle density. This is notation for single-pair checks, not Li's converse:
+  dominance over the infinite zero set stays open. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
