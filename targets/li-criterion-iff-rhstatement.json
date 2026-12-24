@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "li-criterion-iff-rhstatement",
+  "title": "Li's criterion linked to the ledger's RH statement",
+  "statement": "(∀ n, 0 ≤ (liCoeffPair n).re) ↔ RhStatement, where RhStatement is ∀ s, NontrivialZero s → s.re = 1/2. Every nontrivial zeta zero is indexed in divisorZeroIndex₀ riemannXi Set.univ, so Li positivity is equivalent to the ledger's RH statement without asserting either side.",
+  "lean_name": "FortyTwoI.Analytic.LiTail.li_criterion_iff_RhStatement",
+  "formal": "(∀ (n : ℕ), 0 ≤ (FortyTwoI.WobbleBridge.liCoeffPair n).re) ↔ FortyTwoI.Partition.RhStatement",
+  "formal_sha256": "3b62c646e9fe600342f8b439e27011f37d4e05b8268e101d69de1637e6178f68",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: Li's criterion (J. Li, 1997) connected to FortyTwoI.Partition.RhStatement by 42i's own analytic layer. This links the final ledger target to Li positivity; it does not prove either side, and H_bridge is not added as an axiom."
+}

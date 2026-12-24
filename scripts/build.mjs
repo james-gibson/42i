@@ -614,6 +614,7 @@ const PRIMITIVES = {
   '0.42.424202612240505': ['fold', 'line'],
   '0.42.424202612240604': ['fold', 'line'],
   '0.42.424202612240615': ['fold', 'line'],
+  '0.42.424202612240637': ['line', 'zero/seed'],
 }
 
 const ringVersions = versions
@@ -706,7 +707,9 @@ const notationBody = `<section class="hero">
   <code>∀ n, 0 ≤ λₙ.re</code> forces zero Wobble at every <code>ξ</code> zero;
   the easy direction gives the equivalence <code>∀ n, 0 ≤ λₙ.re ↔ ∀ p, Wobble ρ_p = 0</code>.
   Neither side is established — <code>H_bridge</code> and
-  <code>riemann-invariance-42i</code> stay open. Deburdened by attribution.</p>
+  <code>riemann-invariance-42i</code> stay open. Every nontrivial zero is
+  indexed by <code>divisorZeroIndex₀ riemannXi</code>, so the criterion links
+  directly to <code>RhStatement</code> without asserting it. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
