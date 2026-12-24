@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "six-fold-and-higher-folds",
+  "title": "Six-fold rotation averages to 1/2; no fold above 2 preserves the strip",
+  "statement": "cos(π/3) = 1/2 and (exp(πi/3) + exp(−πi/3))/2 = 1/2, so the six-fold root pair averages onto the nominal axis (not cos = 0). For any root of unity aⁿ = 1 with n > 0 and a² ≠ 1 (folds 6, 7, 7/6, …), a has nonzero imaginary part and s ↦ a·s + b sends the critical strip outside itself; only ±1 survives.",
+  "lean_name": "FortyTwoI.Analytic.EulerTwo.no_fold_gt_two_preserves_strip",
+  "formal": "{a b : ℂ} {n : ℕ} (hnpos : 0 < n) (hn : a ^ n = 1)\n  (h2 : a ^ 2 ≠ 1) :\n  ¬∀ (s : ℂ), FortyTwoI.QuarterTurn.inStrip s → FortyTwoI.QuarterTurn.inStrip (FortyTwoI.QuarterTurn.affine a b s)",
+  "formal_sha256": "c71042eb0ae3f6f780cb3c9001a2d3cfb12d0560faecaccd61f80e5969321732",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer, generalizing QuarterTurn.no_quarterTurn_preserves_strip and recording the shadow half_via_e_and_pi identity. No finite fold above 2 gives a strip symmetry or zero wobble; RhStatement and H_bridge remain open."
+}

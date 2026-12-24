@@ -617,6 +617,7 @@ const PRIMITIVES = {
   '0.42.424202612240637': ['line', 'zero/seed'],
   '0.42.424202612240734': ['line', '± parity'],
   '0.42.424202612240740': ['± parity', 'line'],
+  '0.42.424202612240811': ['± parity', 'line'],
 }
 
 const ringVersions = versions
@@ -719,6 +720,8 @@ const notationBody = `<section class="hero">
   Half of that rotation is the quarter turn <code>exp(π·i/2) = i</code> where
   <code>cos(π/2) = 0</code>: at <code>‖z‖ = 1</code> that makes
   <code>(liPair z n).re = 2</code>, the maximal positive value — not zero wobble.
+  The six-fold root pair averages to <code>1/2</code> (<code>cos(π/3) = 1/2</code>),
+  and no finite fold above 2 preserves the strip; only <code>±1</code> survives.
   Deburdened by attribution.</p>
 </section>
 
