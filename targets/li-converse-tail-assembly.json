@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "li-converse-tail-assembly",
+  "title": "Li converse assembled conditional on the complement tail bound",
+  "statement": "Splitting liCoeffPair n by Summable.sum_add_tsum_subtype_compl into the finite maximal-modulus subset S and its complement, if the complement tail is eventually at most (1/4)·Rⁿ in real-part absolute value then an off-line zero forces some (liCoeffPair n).re < 0. The quantitative tail estimate from Σ ‖ρ‖⁻² < ∞ and zero counting remains open.",
+  "lean_name": "FortyTwoI.Analytic.LiConverseAssembly.li_converse_of_tail_small",
+  "formal": "{S : Finset FortyTwoI.Analytic.LiModulusSubset.zeroIdx}\n  {R r : ℝ}\n  (hspec :\n    S.Nonempty ∧\n      1 < R ∧\n        r < R ∧\n          (∀ p ∈ S, ‖FortyTwoI.Analytic.LiModulusSubset.zval p‖ = R) ∧\n            ∀ p ∉ S, ‖FortyTwoI.Analytic.LiModulusSubset.zval p‖ ≤ r)\n  (htail :\n    ∀ᶠ (n : ℕ) in Filter.atTop,\n      |(∑' (p : { p // p ∉ S }), FortyTwoI.Analytic.LiConverseAssembly.pairOf (↑p) n).re| ≤ 1 / 4 * R ^ n) :\n  ∃ n, (FortyTwoI.WobbleBridge.liCoeffPair n).re < 0",
+  "formal_sha256": "bd2d82bc8a73619361c5c51a7b9e8a246dd1b73161f36b0631ad56d8319dda0d",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer using mathlib's tsum splitting and the already-checked summable_liTerm_add_one_sub. This is a conditional assembly theorem, not Li's converse: the tail hypothesis isolates the single remaining analytic estimate (subexponential decay of the r < R remainder)."
+}

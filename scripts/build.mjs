@@ -611,6 +611,7 @@ const PRIMITIVES = {
   '0.42.424202612240412': ['fold', 'line'],
   '0.42.424202612240424': ['fold', 'line'],
   '0.42.424202612240433': ['fold', 'zero/seed'],
+  '0.42.424202612240505': ['fold', 'line'],
 }
 
 const ringVersions = versions
@@ -697,7 +698,9 @@ const notationBody = `<section class="hero">
   frequently under simultaneous positive-angle approximation — now unconditional
   for any number of dominant angles by multidimensional Dirichlet; and if any
   zero has <code>‖1 − 1/ρ‖ &gt; 1</code>, the maximal-modulus zero subset is
-  finite and strictly separated from the rest. Deburdened by attribution.</p>
+  finite and strictly separated from the rest; splitting <code>liCoeffPair n</code>
+  into that finite subset and its complement completes the converse conditional
+  on the complement tail being <code>O(Rⁿ)</code>. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">

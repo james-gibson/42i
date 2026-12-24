@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "0.42.424202612240505",
+  "date": "2026-12-24",
+  "title": "Li converse: infinite-sum assembly conditional on complement tail",
+  "summary": "At lean-42i commit 83219e7: pair identity for liCoeffPair, explicit finite-dominant bound, and assembly of liCoeffPair n into finite S plus complement tsum. Given an eventual (1/4)·Rⁿ tail bound, an off-line zero forces a negative Li coefficient. Standard axioms only, zero sorry in the import closure and the tree. Does not prove Li's converse or RH.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "83219e712a7e06f075b40776a2ee063a0b38b853",
+    "path": "FortyTwoI/CheckRelease.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.release_receipt",
+    "statement": "theorem release_receipt : True",
+    "statement_sha256": "07776651ec4be22b24cda9e82f468c7ff06ac2848cf03a3f67880499a1b4ea69",
+    "covers": [
+      {
+        "name": "FortyTwoI.Analytic.LiConverseAssembly.pairOf_eq_liPair",
+        "statement": "(p : FortyTwoI.Analytic.LiModulusSubset.zeroIdx) (n : ℕ) :\n  FortyTwoI.Analytic.LiConverseAssembly.pairOf p n =\n    FortyTwoI.Analytic.LiConverse.liPair (FortyTwoI.Analytic.LiModulusSubset.zval p) n",
+        "statement_sha256": "a55d3391fe186a2964ade98e06a2be5e55652ff4f7d4476945a28f47f0887728"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverseAssembly.pairOf_sum_frequently_le_of_dominant",
+        "statement": "(S : Finset FortyTwoI.Analytic.LiModulusSubset.zeroIdx) (R : ℝ) (hR : 1 < R) (hSne : S.Nonempty)\n  (hS : ∀ p ∈ S, ‖FortyTwoI.Analytic.LiModulusSubset.zval p‖ = R) :\n  ∃ᶠ (n : ℕ) in Filter.atTop,\n    (∑ p ∈ S, FortyTwoI.Analytic.LiConverseAssembly.pairOf p n).re ≤ 2 * ↑S.card - ↑S.card / 2 * R ^ n",
+        "statement_sha256": "3c4c61b2d46365294a88739a9b1f070e92e568f9aca5b7cbe6744873273cd6cf"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverseAssembly.li_converse_of_tail_small",
+        "statement": "{S : Finset FortyTwoI.Analytic.LiModulusSubset.zeroIdx}\n  {R r : ℝ}\n  (hspec :\n    S.Nonempty ∧\n      1 < R ∧\n        r < R ∧\n          (∀ p ∈ S, ‖FortyTwoI.Analytic.LiModulusSubset.zval p‖ = R) ∧\n            ∀ p ∉ S, ‖FortyTwoI.Analytic.LiModulusSubset.zval p‖ ≤ r)\n  (htail :\n    ∀ᶠ (n : ℕ) in Filter.atTop,\n      |(∑' (p : { p // p ∉ S }), FortyTwoI.Analytic.LiConverseAssembly.pairOf (↑p) n).re| ≤ 1 / 4 * R ^ n) :\n  ∃ n, (FortyTwoI.WobbleBridge.liCoeffPair n).re < 0",
+        "statement_sha256": "bd2d82bc8a73619361c5c51a7b9e8a246dd1b73161f36b0631ad56d8319dda0d"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverseAssembly.li_converse_xi",
+        "statement": "{S : Finset FortyTwoI.Analytic.LiModulusSubset.zeroIdx} {R r : ℝ}\n  (hspec :\n    S.Nonempty ∧\n      1 < R ∧\n        r < R ∧\n          (∀ p ∈ S, ‖FortyTwoI.Analytic.LiModulusSubset.zval p‖ = R) ∧\n            ∀ p ∉ S, ‖FortyTwoI.Analytic.LiModulusSubset.zval p‖ ≤ r)\n  (htail :\n    ∀ᶠ (n : ℕ) in Filter.atTop,\n      |(∑' (p : { p // p ∉ S }), FortyTwoI.Analytic.LiConverseAssembly.pairOf (↑p) n).re| ≤ 1 / 4 * R ^ n)\n  (hpos : ∀ (n : ℕ), 0 ≤ (FortyTwoI.WobbleBridge.liCoeffPair n).re) : False",
+        "statement_sha256": "c6ca45572e55fdfecd8b8c43951155198c1b674b4fc7e0db10819b69dd78acc4"
+      }
+    ]
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Analytic/LiConverse.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/BridgeProbe.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/Check.lean",
+      "FortyTwoI/Check42i.lean",
+      "FortyTwoI/CheckBridgeProbe.lean",
+      "FortyTwoI/CheckCarrier.lean",
+      "FortyTwoI/CheckComplementarity.lean",
+      "FortyTwoI/CheckCoordinateWindow.lean",
+      "FortyTwoI/CheckInversionPosture.lean",
+      "FortyTwoI/CheckLedgerBridge.lean",
+      "FortyTwoI/CheckLiConverse.lean",
+      "FortyTwoI/CheckLimitSelection.lean",
+      "FortyTwoI/CheckNegativeZero.lean",
+      "FortyTwoI/CheckNominalLine.lean",
+      "FortyTwoI/CheckNullOrder.lean",
+      "FortyTwoI/CheckPadic.lean",
+      "FortyTwoI/CheckParabolicVertex.lean",
+      "FortyTwoI/CheckPartition.lean",
+      "FortyTwoI/CheckPrepayment.lean",
+      "FortyTwoI/CheckQuadrature.lean",
+      "FortyTwoI/CheckQuarterTurn.lean",
+      "FortyTwoI/CheckRelease.lean",
+      "FortyTwoI/CheckRotation.lean",
+      "FortyTwoI/CheckStatusGroup.lean",
+      "FortyTwoI/CheckTensorWeb.lean",
+      "FortyTwoI/CheckThetaBridge.lean",
+      "FortyTwoI/CheckTickRotation.lean",
+      "FortyTwoI/CheckTrustZone.lean",
+      "FortyTwoI/CheckTruthStatus.lean",
+      "FortyTwoI/CheckTruthValue.lean",
+      "FortyTwoI/CheckWobbleBridge.lean",
+      "FortyTwoI/CheckWobbleChain.lean",
+      "FortyTwoI/CheckWobbleWavePipeline.lean",
+      "FortyTwoI/CheckZeroSplitPosture.lean",
+      "FortyTwoI/Complementarity.lean",
+      "FortyTwoI/CoordinateWindow.lean",
+      "FortyTwoI/InversionPosture.lean",
+      "FortyTwoI/LedgerBridge.lean",
+      "FortyTwoI/LimitSelection.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/NominalLine.lean",
+      "FortyTwoI/NullOrder.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Padic.lean",
+      "FortyTwoI/ParabolicVertex.lean",
+      "FortyTwoI/Partition.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Prepayment.lean",
+      "FortyTwoI/Quadrature.lean",
+      "FortyTwoI/QuarterTurn.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/StatusGroup.lean",
+      "FortyTwoI/TensorWeb.lean",
+      "FortyTwoI/ThetaBridge.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TrustZone.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/TruthValue.lean",
+      "FortyTwoI/WobbleBridge.lean",
+      "FortyTwoI/WobbleChain.lean",
+      "FortyTwoI/WobbleWavePipeline.lean",
+      "FortyTwoI/ZeroSplitPosture.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2026-12-24T03:35:20.950Z",
+    "command": "lake build FortyTwoI.CheckRelease && lake env lean FortyTwoI/CheckRelease.lean"
+  },
+  "hypotheses": []
+}
