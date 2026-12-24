@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "quarter-turn-cos-zero",
+  "title": "Quarter turn cos = 0 gives the maximal positive Li pair",
+  "statement": "Half of Euler's rotation gives exp(π·i/2) = i and cos(π/2) = 0; on the unit circle, cos(n·arg z) = 0 makes (liPair z n).re = 2, the maximal positive value, whereas negative dominance needs cos(n·arg z) ≥ 1/2. This matches no_quarterTurn_preserves_strip: ±i is not a symmetry of the critical strip.",
+  "lean_name": "FortyTwoI.Analytic.EulerTwo.liPair_re_eq_two_of_cos_zero",
+  "formal": "{z : ℂ} (hz : ‖z‖ = 1) {n : ℕ}\n  (hcos : Real.cos (↑n * z.arg) = 0) : (FortyTwoI.Analytic.LiConverse.liPair z n).re = 2",
+  "formal_sha256": "2a62be2476169d4db80a40fc86c5805f9734604eda9ad67ab0f73358897d7571",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: Euler rotation and 42i's Li-pair layer. The cos = 0 quarter turn is the positive extreme, not zero wobble or the negative witness; it does not prove or refute RhStatement."
+}

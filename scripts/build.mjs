@@ -616,6 +616,7 @@ const PRIMITIVES = {
   '0.42.424202612240615': ['fold', 'line'],
   '0.42.424202612240637': ['line', 'zero/seed'],
   '0.42.424202612240734': ['line', '± parity'],
+  '0.42.424202612240740': ['± parity', 'line'],
 }
 
 const ringVersions = versions
@@ -715,6 +716,9 @@ const notationBody = `<section class="hero">
   <code>2 ^ exp(π·i) = 1/2</code>: the nominal axis has zero Wobble and zero
   Departure, fixed by <code>reflect</code> and <code>kleinTumble</code> — the
   coordinate where <code>RhStatement</code> asks zeros to sit, not a proof they do.
+  Half of that rotation is the quarter turn <code>exp(π·i/2) = i</code> where
+  <code>cos(π/2) = 0</code>: at <code>‖z‖ = 1</code> that makes
+  <code>(liPair z n).re = 2</code>, the maximal positive value — not zero wobble.
   Deburdened by attribution.</p>
 </section>
 
