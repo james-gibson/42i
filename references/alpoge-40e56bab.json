@@ -1,0 +1,24 @@
+{
+  "kind": "external-reference-receipt",
+  "status": "reference-not-ledger-version",
+  "repo": "https://github.com/leanprover-community/riemann-hypothesis",
+  "commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+  "branch": "alpoge",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "theorem": "riemannZeta_eq_zero_re : RiemannZetaZerosOnLine",
+  "statement_path": "src/Statements.lean",
+  "statement_match": "verbatim identical to FortyTwoI.Partition.RiemannZetaZerosOnLine",
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "axioms_evidence": "upstream claim; no comparator run published at this commit and no local build receipt",
+  "comparator_run_url": null,
+  "independent_checks_claimed": ["leanchecker", "nanoda"],
+  "paper": "https://arxiv.org/abs/2612.00887",
+  "checked_here": {
+    "statement_verbatim": true,
+    "mathlib_RiemannHypothesis_def_identical_fc4f59e5_vs_3b556f81": true,
+    "local_kernel_build": false
+  },
+  "related_pipeline": "https://github.com/james-gibson/rh-witness-action",
+  "note": "This receipt records the provenance of the external reference already cited by riemann-invariance-42i. It is not a ledger version, carries no build receipt and does not change any target status. The live witness pipeline targets upstream main (Lean v4.38.0-rc2, mathlib 3b556f81) with library caches only and source compilation per chunk."
+}

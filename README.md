@@ -25,15 +25,25 @@ section records where the ledger started.
 
 RH and GRH are also proved by the **Alpöge–Claude Lean 4 release**:
 [`leanprover-community/riemann-hypothesis`](https://github.com/leanprover-community/riemann-hypothesis)
-at commit `40e56bab026552e089d7afcfeff08d2defb9c005`, with
+at commit `40e56bab026552e089d7afcfeff08d2defb9c005` (Lean `v4.33.1`, Mathlib `0df444a3`), with
 `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine`. The historical analysis is
-[arXiv:2612.00887v1](https://arxiv.org/abs/2612.00887).
+[arXiv:2612.00887v1](https://arxiv.org/abs/2612.00887). Its provenance is recorded as an
+[external reference receipt](references/alpoge-40e56bab.json): standard axioms are claimed
+upstream, but no comparator run or local build receipt exists at that commit, so nothing here
+re-checks its kernel.
 
-That proof is a **reference**, not a ledger version: its statement is a different formal statement
-from this target's. `0.40.0` records a related interface fact — Mathlib's `RiemannHypothesis` and
-the 42i strip form are equivalent — checked inside upstream's environment at `7a1b34bf` and ported
-to `lean-42i` at `2513df9a`; it does not discharge this target. The 42i `H_pos` is an alternative,
-not the proof of record.
+That proof is a **reference**, not a ledger version: its formal statement
+`RiemannZetaZerosOnLine` is verbatim our `FortyTwoI.Partition.RiemannZetaZerosOnLine`, whereas
+this target's formal is `H_bridge → riemann_invariance_42i` — a different statement, connected
+by the proved equivalence `h-bridge-iff-rh`. `0.40.0` records a related interface fact — Mathlib's
+`RiemannHypothesis` and the 42i strip form are equivalent — checked inside upstream's environment
+at `7a1b34bf` and ported to `lean-42i` at `2513df9a`; it does not discharge this target. The 42i
+`H_pos` is an alternative, not the proof of record.
+
+A separate [resumable witness pipeline](https://github.com/james-gibson/rh-witness-action) targets
+upstream `main` (`v4.38.0-rc2`, Mathlib `3b556f81`) in ≤20-minute source-built chunks, with
+library caches only and x-lean claim witnessing. It is external to this ledger; any claim it
+produces would need an external-witness receipt class here before changing a target status.
 
 A second reference, with no version: **"Beal's conjecture and primes of order three"**
 ([`openai/math`](https://github.com/openai/math), OpenAI, 2026-12-14), claiming Beal's conjecture
