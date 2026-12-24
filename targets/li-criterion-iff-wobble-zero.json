@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "li-criterion-iff-wobble-zero",
+  "title": "Li's criterion for the xi zero set, both directions",
+  "statement": "(∀ n, 0 ≤ (liCoeffPair n).re) ↔ (∀ p, Wobble (ρ_p) = 0): all Li coefficients are nonnegative iff every zero of riemannXi has zero Wobble, i.e. lies on the critical line Re(s) = 1/2.",
+  "lean_name": "FortyTwoI.Analytic.LiTail.li_criterion_iff_wobble_zero",
+  "formal": "(∀ (n : ℕ), 0 ≤ (FortyTwoI.WobbleBridge.liCoeffPair n).re) ↔\n    ∀ (p : FortyTwoI.Analytic.LiModulusSubset.zeroIdx),\n      FortyTwoI.Analytic.Wobble (Complex.Hadamard.divisorZeroIndex₀_val p) = 0",
+  "formal_sha256": "16632c7b454493f31b044761bc01f174e1f581ad10d0cb92b9907e541f83b6bb",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: Li's criterion (J. Li, 1997) proved in 42i's own analytic layer from the Hadamard order-one product, Dirichlet approximation and the geometric tail bound. This is an equivalence with zero Wobble at every xi zero; it does not establish which side holds, so H_bridge and riemann-invariance-42i remain open."
+}
