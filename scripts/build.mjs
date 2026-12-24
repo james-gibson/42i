@@ -595,11 +595,22 @@ const PRIMITIVES = {
   '0.37.0': ['line', '± parity'],
   '0.38.0': ['line', 'fold'],
   '0.39.0': ['line', 'zero/seed', '± parity'],
+  '0.40.0': ['line'],
+  '0.41.0': ['line', '± parity'],
+  '0.42.0': ['line', 'fold'],
+  '0.42.42': ['line'],
+  '0.42.4242': ['fold', 'line'],
+  '0.42.424202612231316': ['fold'],
+  '0.42.424202612231406': ['fold'],
+  '0.42.424202612240011': ['line', 'fold'],
+  '0.42.424202612240111': ['± parity', 'line'],
 }
 
 const ringVersions = versions
   .filter((version) => minorOf(version.id) >= 19)
   .sort((a, b) => minorOf(a.id) - minorOf(b.id) || a.id.localeCompare(b.id))
+const ringFrom = ringVersions[0]?.id ?? '0.19.0'
+const ringTo = ringVersions.at(-1)?.id ?? '0.39.0'
 
 const primitiveTag = (primitive) => `<code>${esc(primitive)}</code>`
 
@@ -653,11 +664,20 @@ const notationBody = `<section class="hero">
   Frobenius is formalized. The <em>observation tick</em> — Kudla's seesaw pairs two Eisenstein/theta
   lifts, the 42i tick is the quarter-turn <code>z ↦ i·z</code> — is the same shape of small-order
   symmetry; the reading is notation, and no theta lifts are formalized. Deburdened by attribution.</p>
+  <p class="note"><strong>Li-pair notation.</strong> For <code>z = 1 − 1/ρ</code> the paired
+  coefficient is written <code>liPair z n = 2 − zⁿ − z⁻ⁿ</code>: real part <code>2 − (x + x⁻¹)</code>
+  when <code>zⁿ = x &gt; 0</code>, and <code>2 − (‖z‖ⁿ + ‖z‖⁻ⁿ)·cos(n·arg z)</code> in general.
+  Off the unit circle the failure is written <code>∃ᶠ n in atTop</code> — <em>frequently</em>, not
+  eventually, because the sign oscillates; when <code>arg z ≡ 0 (mod π)</code> the half-turn
+  parity gives <code>cos(n·arg z) = 1</code> at every even <code>n</code>, including
+  <code>2^63</code>, <code>2^64</code>, <code>2^65</code>. Dirichlet's approximation theorem
+  supplies the irrational-angle density. This is notation for single-pair checks, not Li's
+  converse: dominance over the infinite zero set stays open. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
   <div class="section-head">
-    <h2>The ring (0.19.0 → 0.39.0)</h2>
+    <h2>The ring (${esc(ringFrom)} → ${esc(ringTo)})</h2>
     <p>Notation layers added in this pass, and the primitives each one reuses.</p>
   </div>
   ${
