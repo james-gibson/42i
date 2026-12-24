@@ -619,6 +619,7 @@ const PRIMITIVES = {
   '0.42.424202612240740': ['± parity', 'line'],
   '0.42.424202612240811': ['± parity', 'line'],
   '0.42.424202612240817': ['line', 'zero/seed'],
+  '0.42.424202612240839': ['± parity', 'fold'],
 }
 
 const ringVersions = versions
@@ -725,7 +726,10 @@ const notationBody = `<section class="hero">
   and no finite fold above 2 preserves the strip; only <code>±1</code> survives.
   A reflection seam with <code>(f s).re = 2a − s.re</code> preserves the strip
   iff <code>a = 1/2</code>, so seam <code>7/13</code> (pair sum <code>14/13</code>)
-  gains nothing: <code>1/100 ↦ 1387/1300 &gt; 1</code>. Deburdened by attribution.</p>
+  gains nothing: <code>1/100 ↦ 1387/1300 &gt; 1</code>. Opposing tans cancel
+  (<code>tan x + tan(−x) = 0</code>) and rotating by <code>e</code> misses
+  <code>tan = 1</code> (<code>tan(π/e) ≠ 1</code>), so no tan-phase split of
+  trivial/nontrivial zeros follows. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "opposing-tans-rotate-by-e",
+  "title": "Opposing tans cancel; rotating by e does not give tan = 1",
+  "statement": "tan x + tan(−x) = 0 identically, so two opposing tan groups cancel algebraically and distinguish no zeros. Replacing 4 by e in tan(π/4) = 1 does not give tan = 1: tan(π/e) ≠ 1, since arctan injectivity on (−π/2, π/2) would force e = 4, contradicting 2 < e < 3. Trivial zeros remain −2(n+1) and nontrivial zeros the strip 0 < re < 1.",
+  "lean_name": "FortyTwoI.Analytic.EulerTwo.tan_pi_div_e_ne_one",
+  "formal": "Real.tan (Real.pi / Real.exp 1) ≠ 1",
+  "formal_sha256": "9e5778e5e32e29749e09e3e7c8da483a66d1f32ce8438822213986f0ef3cbc91",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer using arctan injectivity and 2 < e < 3. This opposes a tan-phase route to trivial/nontrivial zero classification; the shadow PhaseRHLink (tan phase ↔ RH) stays unproved, as do H_bridge and riemann-invariance-42i."
+}
