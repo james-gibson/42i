@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "strip-pins-seam-half",
+  "title": "The critical strip pins the seam at 1/2; 7/13 (sum 14/13) fails",
+  "statement": "A map with (f s).re = 2a − s.re preserves the strip (0,1) iff a = 1/2. Hence seam 7/13, the midpoint of a duality pair with L + R = 14/13, is free as plane geometry but not a strip symmetry: s = 1/100 maps to 1387/1300 > 1. Nothing is gained at 14/13 toward RhStatement.",
+  "lean_name": "FortyTwoI.Analytic.EulerTwo.strip_symm_of_re_formula",
+  "formal": "{a : ℝ} {f : ℂ → ℂ} (hf : ∀ (s : ℂ), (f s).re = 2 * a - s.re) :\n  (∀ (s : ℂ), FortyTwoI.QuarterTurn.inStrip s → FortyTwoI.QuarterTurn.inStrip (f s)) ↔ a = 1 / 2",
+  "formal_sha256": "815c070722440d06b7e71cf179edd269915158f0c9bde85afc7432a950ff89c9",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer, formalizing the shadow seam-7/13 note. Seam position is free in plane geometry, but the strip duality pair (L, R) = (0, 1) pins the seam to 1/2; 14/13 gives no gain toward RhStatement, which remains open."
+}

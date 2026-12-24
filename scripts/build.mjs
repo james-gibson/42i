@@ -618,6 +618,7 @@ const PRIMITIVES = {
   '0.42.424202612240734': ['line', '± parity'],
   '0.42.424202612240740': ['± parity', 'line'],
   '0.42.424202612240811': ['± parity', 'line'],
+  '0.42.424202612240817': ['line', 'zero/seed'],
 }
 
 const ringVersions = versions
@@ -722,7 +723,9 @@ const notationBody = `<section class="hero">
   <code>(liPair z n).re = 2</code>, the maximal positive value — not zero wobble.
   The six-fold root pair averages to <code>1/2</code> (<code>cos(π/3) = 1/2</code>),
   and no finite fold above 2 preserves the strip; only <code>±1</code> survives.
-  Deburdened by attribution.</p>
+  A reflection seam with <code>(f s).re = 2a − s.re</code> preserves the strip
+  iff <code>a = 1/2</code>, so seam <code>7/13</code> (pair sum <code>14/13</code>)
+  gains nothing: <code>1/100 ↦ 1387/1300 &gt; 1</code>. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
