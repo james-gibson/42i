@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "multidimensional-dirichlet-li",
+  "title": "Multidimensional Dirichlet closes the Li-converse angle gap",
+  "statement": "For every finite family of real angles θ_i, cos (n θ_i) ≥ 1/2 for all i simultaneously at arbitrarily large n. Consequently the finite Li dominance lemma holds unconditionally for any number of dominant zeros of maximal modulus R > 1.",
+  "lean_name": "FortyTwoI.Analytic.LiConverse.cos_nat_mul_frequently_ge_half_fin",
+  "formal": ".{u_1} {ι : Type u_1} [Fintype ι] (θ : ι → ℝ) :\n  ∃ᶠ (n : ℕ) in Filter.atTop, ∀ (i : ι), 1 / 2 ≤ Real.cos (↑n * θ i)",
+  "formal_sha256": "b3ad8653454a774d8148fdb514e4d0a5fe279335c5b0b8d10d79e21337792fab",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: mathlib's finite-dimensional Dirichlet (exists_pi_nat_abs_mul_sub_lt) plus a finite-minimum/recurrence split in 42i's own analytic layer. Only approximation of the origin of the torus is required, so no independence hypothesis on the angles is needed. Still open for Li's converse: dominance over the infinite zero set and assembling the tsum limit for liCoeffPair n."
+}

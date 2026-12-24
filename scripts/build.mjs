@@ -609,6 +609,7 @@ const PRIMITIVES = {
   '0.42.424202612240236': ['± parity', 'zero/seed'],
   '0.42.424202612240400': ['fold', '± parity'],
   '0.42.424202612240412': ['fold', 'line'],
+  '0.42.424202612240424': ['fold', 'line'],
 }
 
 const ringVersions = versions
@@ -692,8 +693,8 @@ const notationBody = `<section class="hero">
   <code>c + nπ</code> one coset in <code>ℝ/πℤ</code>, each with at most one prime.
   The finite dominance step of Li's converse is also checked: when one modulus
   <code>R &gt; 1</code> dominates a finite family, the paired sum goes negative
-  frequently under simultaneous positive-angle approximation (unconditional for
-  a unique dominant pair). Deburdened by attribution.</p>
+  frequently under simultaneous positive-angle approximation — now unconditional
+  for any number of dominant angles by multidimensional Dirichlet. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
