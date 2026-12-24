@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "0.42.424202612243329",
+  "date": "2026-12-24",
+  "title": "Li wobble bridge, critical-line TFAE, and unconditional paired Li summability",
+  "status": "conditional",
+  "summary": "At lean-42i commit eb65aec: zero-sorry bridge between Wobble_0 s = 0, Wobble_Li s = 1, s.re = 1/2 and Li pair positivity; li_pair_tsum_summable proved unconditionally; hvk -> DyadicPsiOscillation -> ForcingProfile -> hLiBound -> Wobble_0 s = 0 reduction chain isolated with open hypotheses hDef, hvk, hBridge. Standard axioms only, zero sorry in import closure and tree; riemann_invariance_42i remains unproved.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "eb65aec9ef0b6f0d2254678e7cd72e0bd0f993cb",
+    "path": "FortyTwoI/CheckLiWobbleBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.riemann_invariance_42i_tfae4_of_tsum_no_sum",
+    "statement": "theorem riemann_invariance_42i_tfae4_of_tsum_no_sum (liCoeffPair : ℕ → ℂ) (hDef : ∀ n : ℕ, liCoeffPair n = ∑' s : {s : ℂ // NontrivialZero s}, ((1 - (1 - 1 / s.val) ^ n) + (1 - (1 - 1 / (1 - s.val)) ^ n))) (hLiConverse : (∀ n : ℕ, 0 ≤ (liCoeffPair n).re) → ∀ s : ℂ, NontrivialZero s → max (Wobble_Li s) (Wobble_Li (1 - s)) ≤ 1) : List.TFAE [∀ s : ℂ, NontrivialZero s → Wobble_0 s = 0, ∀ s : ℂ, NontrivialZero s → s.re = 1 / 2, ∀ s : ℂ, NontrivialZero s → Wobble_Li s = 1, ∀ n : ℕ, 0 ≤ (liCoeffPair n).re]",
+    "statement_sha256": "2d1f0aa451a364802fe98ea32634557051589ad0adf4de79ed32ec79f8a97fc3"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Analytic/LiConverse.lean",
+      "FortyTwoI/Analytic/LiConverseAssembly.lean",
+      "FortyTwoI/Analytic/LiModulusSubset.lean",
+      "FortyTwoI/Analytic/LiTail.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckLiWobbleBridge.lean",
+      "FortyTwoI/LiWobbleBridge.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Partition.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/WobbleBridge.lean",
+      "FortyTwoI/WobbleChain.lean",
+      "FortyTwoI/WobbleWavePipeline.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2026-12-24T23:35:03.860Z",
+    "command": "lake update && lake exe cache get && lake build && lake env lean FortyTwoI/CheckLiWobbleBridge.lean"
+  },
+  "hypotheses": [
+    "hDef",
+    "hvk",
+    "hBridge",
+    "H_pos_sign",
+    "H_cal",
+    "phase closure"
+  ]
+}
