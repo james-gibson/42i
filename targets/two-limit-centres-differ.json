@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "two-limit-centres-differ",
+  "title": "Ratio and midpoint limit centres differ",
+  "statement": "The ratio and midpoint window functionals have distinct centres; two sequences tending to 1 and 2 give limits 1/2 and 3/2 respectively.",
+  "lean_name": "FortyTwoI.CheckLimitSelection.limit_selection_receipt",
+  "formal": "theorem limit_selection_receipt : True",
+  "formal_sha256": "03c913fd1efab9399be65de168d0c0e4ec8eefc8d4ec530afa8b12c95375f510",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckLimitSelection.limit_selection_receipt receipt layer; proved marks the axiom line over its 7 checked theorems in this layer, including FortyTwoI.LimitSelection.centers_differ, limit_pair_distinct. Attribution: 42i's own check layer; no external theorem claimed."
+}

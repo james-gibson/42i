@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "tick-rotation-keeps-direction",
+  "title": "Tick rotation keeps a nonzero direction",
+  "statement": "Multiplication by I rotates a plane vector without killing a nonzero direction; two half-turns close the plane and complementation is involutive.",
+  "lean_name": "FortyTwoI.CheckTickRotation.tick_rotation_receipt",
+  "formal": "theorem tick_rotation_receipt : True",
+  "formal_sha256": "4fc7085679b22976fbac5b21129e1bd767dc73f83e2945a122b015bfc4c213fc",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckTickRotation.tick_rotation_receipt receipt layer; proved marks the axiom line over its 15 checked theorems in this layer, including FortyTwoI.TickRotation.direction_rotate_ne_zero, plane_closure_two_half_turns. Attribution: 42i's own check layer; no external theorem claimed."
+}

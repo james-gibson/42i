@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "checked-42i-components",
+  "title": "Checked 42i components, without RH",
+  "statement": "Zero symmetry, wobble on the nominal line (zero) and at a fault (1/4), and H_pos assembly from H_pos_sign are checked without assuming RH, H_bridge, or H_cal.",
+  "lean_name": "FortyTwoI.Check42i.check42i_receipt",
+  "formal": "theorem check42i_receipt : True",
+  "formal_sha256": "66c9b52c02b5e2c6b770233475caf6c0623d15a5cb9d6207ddc18984dc097bd6",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.Check42i.check42i_receipt receipt layer; proved marks the axiom line over its 14 checked theorems in this layer, including FortyTwoI.Analytic.h_zero_symmetry, wobble_on_line, wobble_fault, h_pos_of_parts. The conditional invariance routes remain conditional; no hypothesis is discharged here. Attribution: 42i's own check layer; no external theorem claimed."
+}

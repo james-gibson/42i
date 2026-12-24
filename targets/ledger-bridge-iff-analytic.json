@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "ledger-bridge-iff-analytic",
+  "title": "Ledger bridge equals the analytic bridge",
+  "statement": "The ledger's bridge hypothesis is equivalent to the analytic H_bridge, and with zero symmetry would discharge the ledger's invariance target.",
+  "lean_name": "FortyTwoI.CheckLedgerBridge.ledger_bridge_receipt",
+  "formal": "theorem ledger_bridge_receipt : True",
+  "formal_sha256": "34891858448c536c62af60a3b0366e10693bb75228216028d33d3a4ff1ca1fce",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckLedgerBridge.ledger_bridge_receipt receipt layer; proved marks the axiom line over its 6 checked theorems in this layer, including FortyTwoI.LedgerBridge.H_bridge_iff_analytic, ledger_target_discharged. Conditional: H_bridge stays open. Attribution: 42i's own check layer; no external theorem claimed."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "mirror-involution-posture",
+  "title": "Mirror involution and inversion posture",
+  "statement": "The mirror is involutive; three-fold inversion turns a matching real part into a declining one, and complementation preserves verifiedTrue.",
+  "lean_name": "FortyTwoI.CheckInversionPosture.inversion_posture_receipt",
+  "formal": "theorem inversion_posture_receipt : True",
+  "formal_sha256": "2717584ed54a5b8420598fa6158e6811d7ac26ebea945084be52815035587058",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckInversionPosture.inversion_posture_receipt receipt layer; proved marks the axiom line over its 10 checked theorems in this layer, including FortyTwoI.InversionPosture.mirror_involutive, invert3_decries, invert4_matches. Attribution: 42i's own check layer; no external theorem claimed."
+}

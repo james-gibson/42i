@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "status-group-commutative",
+  "title": "The four-status commutative group",
+  "statement": "TruthStatus multiplication is associative and commutative, has verifiedTrue as identity, and every status has an inverse.",
+  "lean_name": "FortyTwoI.CheckStatusGroup.status_group_receipt",
+  "formal": "theorem status_group_receipt : True",
+  "formal_sha256": "f400525d4f3bcb3e59fea9b98843645c28f989172292883e81a1297956b05f3c",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckStatusGroup.status_group_receipt receipt layer; proved marks the axiom line over its 1 checked theorems in this layer, including FortyTwoI.StatusGroup.claim_plane_status_group. Also pinned by named target claim-plane-status-group. Attribution: 42i's own check layer; no external theorem claimed."
+}

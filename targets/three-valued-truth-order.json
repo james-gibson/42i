@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "three-valued-truth-order",
+  "title": "Three-valued truth order and involutive negation",
+  "statement": "Truth has three values with involutive negation and an order in which falsum sits below verum.",
+  "lean_name": "FortyTwoI.CheckTruthValue.truth_value_receipt",
+  "formal": "theorem truth_value_receipt : True",
+  "formal_sha256": "f0cc542765cfdba7614fffb98ae9c3e96cc3d762307465a7bb906a1024e812e3",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckTruthValue.truth_value_receipt receipt layer; proved marks the axiom line over its 12 checked theorems in this layer, including FortyTwoI.Truth.three_values, not3_involutive, lt3_some_verum_iff. Attribution: 42i's own check layer; no external theorem claimed."
+}

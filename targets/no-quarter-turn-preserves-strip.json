@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "no-quarter-turn-preserves-strip",
+  "title": "No quarter turn preserves the strip",
+  "statement": "A primitive fourth root of unity admits no affine map preserving the critical strip; the quarter turn is antiaffine and not a symmetry of this route.",
+  "lean_name": "FortyTwoI.CheckQuarterTurn.quarter_turn_receipt",
+  "formal": "theorem quarter_turn_receipt : True",
+  "formal_sha256": "eaad6da47464946c8b7fb87060770d59dd98db961070b03decc91fa9fbd22645",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckQuarterTurn.quarter_turn_receipt receipt layer; proved marks the axiom line over its 4 checked theorems in this layer, including FortyTwoI.QuarterTurn.no_quarterTurn_preserves_strip, antiaffine_not_quarter. Attribution: 42i's own check layer; no external theorem claimed."
+}

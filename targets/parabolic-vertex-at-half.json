@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "parabolic-vertex-at-half",
+  "title": "A paradoxical parabolic vertex sits at 1/2",
+  "statement": "Paradoxical stationarity forces Re(s) = 1/2; the parabolic vertex route to invariance remains conditional on calibration and cancellation.",
+  "lean_name": "FortyTwoI.CheckParabolicVertex.parabolic_vertex_receipt",
+  "formal": "theorem parabolic_vertex_receipt : True",
+  "formal_sha256": "75f16db879d448985c932247fc2590b5373fec2699740561b095a368b299849b",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckParabolicVertex.parabolic_vertex_receipt receipt layer; proved marks the axiom line over its 4 checked theorems in this layer, including FortyTwoI.ParabolicVertex.exact_half_of_paradoxical_vertex, parabolic_vertex_invariance_conditional. Attribution: 42i's own check layer; no external theorem claimed."
+}

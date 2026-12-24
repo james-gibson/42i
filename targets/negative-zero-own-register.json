@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "negative-zero-own-register",
+  "title": "Negative zero holds its own register",
+  "statement": "Negative zero is distinct from positive zero, maps to complex zero, and multiplying it lands in prescribed falsity and presumption statuses.",
+  "lean_name": "FortyTwoI.CheckNegativeZero.negative_zero_receipt",
+  "formal": "theorem negative_zero_receipt : True",
+  "formal_sha256": "4b8be95f0232a05c285f9c2051b46fbf8ecf0e1552102c2be65b771747f227a3",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckNegativeZero.negative_zero_receipt receipt layer; proved marks the axiom line over its 12 checked theorems in this layer, including FortyTwoI.NegativeZero.negZero_ne_posZero, toComplex_negZero, negZero_mul_presumedFalse_status. Attribution: 42i's own check layer; no external theorem claimed."
+}

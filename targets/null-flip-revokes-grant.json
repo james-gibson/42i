@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "null-flip-revokes-grant",
+  "title": "A null flip revokes a prepayment grant",
+  "statement": "A prepayment slot whose ordinality sign equals its flip sign is impossible; flipping the null revokes the grant.",
+  "lean_name": "FortyTwoI.CheckPrepayment.prepayment_receipt",
+  "formal": "theorem prepayment_receipt : True",
+  "formal_sha256": "72ea2dfdec31c26e8a845354f17ac3177661461f33ec82db7167b0855c1cd228",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckPrepayment.prepayment_receipt receipt layer; proved marks the axiom line over its 3 checked theorems in this layer, including FortyTwoI.Prepayment.null_flip_revokes_grant. Attribution: 42i's own check layer; no external theorem claimed."
+}

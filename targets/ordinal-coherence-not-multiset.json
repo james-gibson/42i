@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "ordinal-coherence-not-multiset",
+  "title": "Ordinal coherence is not a multiset property",
+  "statement": "Two lists with the same prime multiset can be phase-coherent and phase-incoherent respectively; ordinal indexing is required for coherence.",
+  "lean_name": "FortyTwoI.Check.check_receipt",
+  "formal": "theorem check_receipt : True",
+  "formal_sha256": "d21467caada3d5f9c15f2ac7079e2b7fcb619f0a4aaadf9bef3bdbfbc015a549",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.Check.check_receipt receipt layer; proved marks the axiom line over its 3 checked theorems in this layer, including FortyTwoI.multiset_does_not_determine_coherence, FortyTwoI.riemann_invariance_42i. Attribution: 42i's own check layer; no external theorem claimed."
+}

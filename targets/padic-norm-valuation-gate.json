@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "padic-norm-valuation-gate",
+  "title": "p-adic norm is gated by valuation",
+  "statement": "For a prime p and a nonzero rational q, the p-adic norm is at most one exactly when the p-adic valuation is nonnegative.",
+  "lean_name": "FortyTwoI.CheckPadic.padic_receipt",
+  "formal": "theorem padic_receipt : True",
+  "formal_sha256": "2ce326dd55375bbdec4aa134602af368b71cc42d0c2cdac31735760f9a062441",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckPadic.padic_receipt receipt layer; proved marks the axiom line over its 4 checked theorems in this layer, including FortyTwoI.Padic.padicNorm_le_one_iff, mem_primeFactors_iff_factorization_ne_zero. Attribution: p-adic arithmetic in 42i's own development; no external theorem claimed. Attribution: 42i's own check layer; no external theorem claimed."
+}

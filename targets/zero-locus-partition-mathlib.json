@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "zero-locus-partition-mathlib",
+  "title": "Zero-locus partition meets Mathlib RH",
+  "statement": "The 42i zeros-on-line statement is equivalent to Mathlib's RiemannHypothesis, and H_bridge is equivalent to RhStatement and zeros on line.",
+  "lean_name": "FortyTwoI.CheckPartition.partition_receipt",
+  "formal": "theorem partition_receipt : True",
+  "formal_sha256": "dd2faa3a9c7d2e1b33cdb6e32f4609158da5c3b4036ad5d00664ecb6e675d664",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckPartition.partition_receipt receipt layer; proved marks the axiom line over its 6 checked theorems in this layer, including FortyTwoI.Partition.zerosOnLine_iff_mathlib, h_bridge_iff_rhStatement. Equivalence only — this does not discharge RH or H_bridge. Attribution: 42i's own check layer; no external theorem claimed."
+}

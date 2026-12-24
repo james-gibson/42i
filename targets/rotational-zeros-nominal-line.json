@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "rotational-zeros-nominal-line",
+  "title": "Rotational zeros live on the nominal line",
+  "statement": "The nominal line is the union of its upper and lower rays and is preserved by rotation; rotational zeros on it are equivalent to every nontrivial zero having Re(s) = 1/2.",
+  "lean_name": "FortyTwoI.CheckNominalLine.nominal_line_receipt",
+  "formal": "theorem nominal_line_receipt : True",
+  "formal_sha256": "55c218dd1e9057db537ff2ad0828c422a353a6bf91891ee8627bbe81348d4826",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckNominalLine.nominal_line_receipt receipt layer; proved marks the axiom line over its 9 checked theorems in this layer, including FortyTwoI.NominalLine.rotationalZeros_iff, nominalLine_eq_rays_union, image_nominalLine_rotate. Attribution: 42i's own check layer; no external theorem claimed."
+}

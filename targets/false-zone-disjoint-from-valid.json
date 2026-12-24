@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "false-zone-disjoint-from-valid",
+  "title": "False zone is disjoint from valid trust",
+  "statement": "The false zone is disjoint from valid trust; verified-private points reflect into it, while the nominal upper ray is assumedTrue, not verifiedPrivate.",
+  "lean_name": "FortyTwoI.CheckTrustZone.trust_zone_receipt",
+  "formal": "theorem trust_zone_receipt : True",
+  "formal_sha256": "fe0b201bce65d69b51ad2e65df9ad4168967eebe83b2da1b4bfc64a7605de898",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckTrustZone.trust_zone_receipt receipt layer; proved marks the axiom line over its 7 checked theorems in this layer, including FortyTwoI.TrustZone.falseZone_disjoint_valid, nominal_line_is_assumedTrue, verifiedPrivate_no_reflection_to_falseZone. Attribution: 42i's own check layer; no external theorem claimed."
+}

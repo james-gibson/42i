@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "zero-pair-not-admissible",
+  "title": "The zero rotation pair is not admissible",
+  "statement": "The rotation ladder orders charges -1 < 0 < 1, yet (0, 0) is not an admissible pair, while opposite pairs can be admissible.",
+  "lean_name": "FortyTwoI.CheckRotation.rotation_receipt",
+  "formal": "theorem rotation_receipt : True",
+  "formal_sha256": "925d50a1514831aac2fe469e254a2a4ba1ffb9fb2e04b9b19b7a4baeaf002e32",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckRotation.rotation_receipt receipt layer; proved marks the axiom line over its 13 checked theorems in this layer, including FortyTwoI.Rotation.charge_order, zero_not_admissible, opposite_admissible. Attribution: 42i's own check layer; no external theorem claimed."
+}

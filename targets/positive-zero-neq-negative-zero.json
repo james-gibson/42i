@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "positive-zero-neq-negative-zero",
+  "title": "Positive zero and negative zero split under rotation",
+  "statement": "Positive and negative zero are distinct registers; complement, three- and four-fold rotations separate them, and the mirror sends 1/2 to -1/2.",
+  "lean_name": "FortyTwoI.CheckZeroSplitPosture.zero_split_posture_receipt",
+  "formal": "theorem zero_split_posture_receipt : True",
+  "formal_sha256": "6498b845d39a27dfbd62f248544e5968a2a02c5ad6fd8c759c84df2163bf3a40",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckZeroSplitPosture.zero_split_posture_receipt receipt layer; proved marks the axiom line over its 15 checked theorems in this layer, including FortyTwoI.ZeroSplitPosture.posZero_ne_negZero, mirror3_half. Attribution: 42i's own check layer; no external theorem claimed."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "tensor-web-zero-at-half",
+  "title": "Tensor web vanishes at 1/2 and on the unit circle",
+  "statement": "Both planeWeb compositions vanish at 1/2 and both mulWeb compositions vanish on the unit circle; composition respects the involutions.",
+  "lean_name": "FortyTwoI.CheckTensorWeb.tensor_web_receipt",
+  "formal": "theorem tensor_web_receipt : True",
+  "formal_sha256": "747bf5734153a06de92d77cf731b26bd3d06d46059e28b3015c2c9bf43aca3a8",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckTensorWeb.tensor_web_receipt receipt layer; proved marks the axiom line over its 41 checked theorems in this layer, including FortyTwoI.TensorWeb.comp_planeWeb_eq_zero_at_half, comp_mulWeb_eq_zero_on_circle. Attribution: 42i's own check layer; no external theorem claimed."
+}

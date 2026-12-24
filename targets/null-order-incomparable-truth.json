@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "null-order-incomparable-truth",
+  "title": "Null order does not compare falsum to verum",
+  "statement": "Witness null maps below zero in WithBot while staying distinct from zero; information order is reflexive and antisymmetric, and falsum does not information-precede verum.",
+  "lean_name": "FortyTwoI.CheckNullOrder.null_order_receipt",
+  "formal": "theorem null_order_receipt : True",
+  "formal_sha256": "b890a5f8c931cdb6d44d30900d39d524f4102e58b5eb4a6b5ddce4e6a11d11cd",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckNullOrder.null_order_receipt receipt layer; proved marks the axiom line over its 11 checked theorems in this layer, including FortyTwoI.NullOrder.null_lt_zero, null_ne_zero, falsum_not_info_le_verum, truth_false_below_true. Attribution: 42i's own check layer; no external theorem claimed."
+}

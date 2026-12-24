@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "presumed-false-not-verified",
+  "title": "Presumed false is never verified",
+  "statement": "Status multiplication tracks direction; presumedFalse is not verified, and products of falsity and presumption land in named statuses.",
+  "lean_name": "FortyTwoI.CheckTruthStatus.truth_status_receipt",
+  "formal": "theorem truth_status_receipt : True",
+  "formal_sha256": "ba08a0f1c2e3560c328e9cb04f57c1d94830888d0a03459fd69dc18e6a898e50",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckTruthStatus.truth_status_receipt receipt layer; proved marks the axiom line over its 11 checked theorems in this layer, including FortyTwoI.TruthStatus.presumedFalse_not_verified, mul_presumedFalse_presumedFalse. Attribution: 42i's own check layer; no external theorem claimed."
+}

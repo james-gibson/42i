@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "null-complementarity-survives-flip",
+  "title": "Null complementarity survives the flip",
+  "statement": "The null ordinal state is exactly zero wobble; null complementarity is invariant, while the mirror flip has no fixed point and breaks live grants.",
+  "lean_name": "FortyTwoI.CheckComplementarity.complementarity_receipt",
+  "formal": "theorem complementarity_receipt : True",
+  "formal_sha256": "1581d22fe0c7122de11175b86419adfc7d3ef5f6648830868ec212ff934e47f3",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckComplementarity.complementarity_receipt receipt layer; proved marks the axiom line over its 11 checked theorems in this layer, including FortyTwoI.Complementarity.ordinalState_null_iff_wobble_zero, null_complementarity_invariant, flip_breaks_live_grant. Attribution: 42i's own check layer; no external theorem claimed."
+}

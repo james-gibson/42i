@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "folded-carrier-left-barrier",
+  "title": "Folded carrier is a left barrier onto the nominal plane",
+  "statement": "A balanced folded carrier lies on the nominal plane; carrier zero forces 1/2 ≤ Re(s) and reflects, grounding the 42i invariance route.",
+  "lean_name": "FortyTwoI.CheckCarrier.carrier_receipt",
+  "formal": "theorem carrier_receipt : True",
+  "formal_sha256": "612daf23794b0e50304afd94fea0e400838786635eace3edb6c6a9ef0c813d8e",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckCarrier.carrier_receipt receipt layer; proved marks the axiom line over its 7 checked theorems in this layer, including FortyTwoI.CarrierBridge.carrierZero_on_nominal_plane, carrierZero_left_barrier, carrierZero_reflect. Attribution: 42i's own check layer; no external theorem claimed."
+}

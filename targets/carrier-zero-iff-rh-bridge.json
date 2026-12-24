@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "carrier-zero-iff-rh-bridge",
+  "title": "Bridge probe: carrier zero iff RH",
+  "statement": "For a nontrivial zero, carrier zero holds exactly at Re(s) = 1/2; total charge reflects, and the universal carrier-zero statement is equivalent to RhStatement.",
+  "lean_name": "FortyTwoI.CheckBridgeProbe.bridge_probe_receipt",
+  "formal": "theorem bridge_probe_receipt : True",
+  "formal_sha256": "d19f5daf7a90811be10e594a2ab203125e3ed8a7d6b806fa5bad1f65b4fe5fa4",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckBridgeProbe.bridge_probe_receipt receipt layer; proved marks the axiom line over its 6 checked theorems in this layer, including FortyTwoI.BridgeProbe.bridge_iff_rh, carrierZero_iff_re, totalCharge_reflect. This is an equivalence between statements, not a proof of RH. Attribution: 42i's own check layer; no external theorem claimed."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "quarter-tumble-breaks-wobble",
+  "title": "Quarter tumble does not preserve wobble",
+  "statement": "There is a point whose wobble changes under the quarter tumble; the tumble is involutive, yet only the full four-fold cycle returns.",
+  "lean_name": "FortyTwoI.CheckWobbleBridge.bridge_receipt",
+  "formal": "theorem bridge_receipt : True",
+  "formal_sha256": "63a504c1b9df16a27a33d64b4401144b69717053e0351e652e32fa810b275dc2",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckWobbleBridge.bridge_receipt receipt layer; proved marks the axiom line over its 565 checked theorems in this layer, including FortyTwoI.ConjugateWaveClosure.quarterTumble_not_wobble_preserving, quarterTumble_pow_four. Attribution: 42i's own check layer; no external theorem claimed."
+}

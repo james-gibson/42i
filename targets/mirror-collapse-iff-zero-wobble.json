@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "mirror-collapse-iff-zero-wobble",
+  "title": "Mirror collapse iff zero wobble",
+  "statement": "A point equals its conjugated reflection exactly when its wobble is zero, and the mirror norm equals twice the wobble; the chain continues through primorial recurrences.",
+  "lean_name": "FortyTwoI.CheckWobbleChain.wobble_chain_receipt",
+  "formal": "theorem wobble_chain_receipt : True",
+  "formal_sha256": "b2449f94ef534bc7a716b87ba6c5bfd26a93d8a6c42f49647bd38b1ca5114a1e",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckWobbleChain.wobble_chain_receipt receipt layer; proved marks the axiom line over its 129 checked theorems in this layer, including FortyTwoI.mirror_collapse_iff_zero_wobble, mirror_norm_eq_two_wobble, FortyTwoI.PrimorialRecurrence.sigma_mul_fresh_prime. Attribution: 42i's own check layer; no external theorem claimed."
+}

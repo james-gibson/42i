@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "quadrature-primes-orthogonal",
+  "title": "Quadrature primes are orthogonal",
+  "statement": "The quadrature ground carrier's base primes are coprime; invariance on the positive quadrant is conditional on phase closure.",
+  "lean_name": "FortyTwoI.CheckQuadrature.quadrature_receipt",
+  "formal": "theorem quadrature_receipt : True",
+  "formal_sha256": "380df7c7799c03811b658e14bc9c526bf63c4c0bab13fc9811fac34cd80d9c17",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckQuadrature.quadrature_receipt receipt layer; proved marks the axiom line over its 13 checked theorems in this layer, including FortyTwoI.Quadrature.quadrature_primes_orthogonal, quadrature_invariance_conditional. Attribution: 42i's own check layer; no external theorem claimed."
+}

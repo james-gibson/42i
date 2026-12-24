@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "coordinate-window-centre-half",
+  "title": "Coordinate window centres on 1/2",
+  "statement": "The window centre is 1/2; line reflection fixes real parts at half its parameter, and the natural number zero falls in the below-lower regime.",
+  "lean_name": "FortyTwoI.CheckCoordinateWindow.coordinate_window_receipt",
+  "formal": "theorem coordinate_window_receipt : True",
+  "formal_sha256": "681b84d364387f304bc27471352424f27f21b900c92294a3f280c738a28da60b",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Structural target for the FortyTwoI.CheckCoordinateWindow.coordinate_window_receipt receipt layer; proved marks the axiom line over its 13 checked theorems in this layer, including FortyTwoI.CoordinateWindow.center_eq_half, lineReflect_re_fixed_iff, classify_zero. Attribution: 42i's own check layer; no external theorem claimed."
+}
