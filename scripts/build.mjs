@@ -615,6 +615,7 @@ const PRIMITIVES = {
   '0.42.424202612240604': ['fold', 'line'],
   '0.42.424202612240615': ['fold', 'line'],
   '0.42.424202612240637': ['line', 'zero/seed'],
+  '0.42.424202612240734': ['line', '± parity'],
 }
 
 const ringVersions = versions
@@ -709,7 +710,12 @@ const notationBody = `<section class="hero">
   Neither side is established — <code>H_bridge</code> and
   <code>riemann-invariance-42i</code> stay open. Every nontrivial zero is
   indexed by <code>divisorZeroIndex₀ riemannXi</code>, so the criterion links
-  directly to <code>RhStatement</code> without asserting it. Deburdened by attribution.</p>
+  directly to <code>RhStatement</code> without asserting it. Euler's rotation
+  <code>exp(π·i) = −1</code> as the exponent of <code>2</code> gives
+  <code>2 ^ exp(π·i) = 1/2</code>: the nominal axis has zero Wobble and zero
+  Departure, fixed by <code>reflect</code> and <code>kleinTumble</code> — the
+  coordinate where <code>RhStatement</code> asks zeros to sit, not a proof they do.
+  Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">

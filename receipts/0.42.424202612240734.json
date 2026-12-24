@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "id": "0.42.424202612240734",
+  "date": "2026-12-24",
+  "title": "Euler-two coordinate identity: 2 ^ exp(π i) = 1/2",
+  "summary": "At lean-42i commit 32ae10c: Euler rotation exp(π i) = −1 gives 2 ^ exp(π i) = 1/2, the nominal axis with zero Wobble and zero Departure, fixed by reflect and kleinTumble. Standard axioms only, zero sorry in the import closure and the tree. Coordinate identity only; RH and H_bridge remain open.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "32ae10c0b491ecbf2ff1b4a1645dd8fc9864ca58",
+    "path": "FortyTwoI/CheckRelease.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.release_receipt",
+    "statement": "theorem release_receipt : True",
+    "statement_sha256": "07776651ec4be22b24cda9e82f468c7ff06ac2848cf03a3f67880499a1b4ea69",
+    "covers": [
+      {
+        "name": "FortyTwoI.Analytic.EulerTwo.two_pow_euler_id_eq_half",
+        "statement": "2 ^ Complex.exp (↑Real.pi * Complex.I) = 1 / 2",
+        "statement_sha256": "91d24ff5ff3bebeb5328690bf157ba15150bc87025dff36ffcc9a61206f15988"
+      },
+      {
+        "name": "FortyTwoI.Analytic.EulerTwo.wobble_two_pow_euler_id_zero",
+        "statement": "FortyTwoI.Analytic.Wobble (2 ^ Complex.exp (↑Real.pi * Complex.I)) = 0",
+        "statement_sha256": "13f71a2619be513ce8b5ed90c05a83963a975f75055547b9fa8f587e1bfabcd8"
+      },
+      {
+        "name": "FortyTwoI.Analytic.EulerTwo.departure_two_pow_euler_id_zero",
+        "statement": "FortyTwoI.Analytic.Departure (2 ^ Complex.exp (↑Real.pi * Complex.I)) = 0",
+        "statement_sha256": "7cfe5eb5d15d0671d9e2d2d0e834cc4b4f8b91d7035c4ddf7bd52f821b50323e"
+      }
+    ]
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Analytic/LiConverse.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/BridgeProbe.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/Check.lean",
+      "FortyTwoI/Check42i.lean",
+      "FortyTwoI/CheckBridgeProbe.lean",
+      "FortyTwoI/CheckCarrier.lean",
+      "FortyTwoI/CheckComplementarity.lean",
+      "FortyTwoI/CheckCoordinateWindow.lean",
+      "FortyTwoI/CheckInversionPosture.lean",
+      "FortyTwoI/CheckLedgerBridge.lean",
+      "FortyTwoI/CheckLiConverse.lean",
+      "FortyTwoI/CheckLimitSelection.lean",
+      "FortyTwoI/CheckNegativeZero.lean",
+      "FortyTwoI/CheckNominalLine.lean",
+      "FortyTwoI/CheckNullOrder.lean",
+      "FortyTwoI/CheckPadic.lean",
+      "FortyTwoI/CheckParabolicVertex.lean",
+      "FortyTwoI/CheckPartition.lean",
+      "FortyTwoI/CheckPrepayment.lean",
+      "FortyTwoI/CheckQuadrature.lean",
+      "FortyTwoI/CheckQuarterTurn.lean",
+      "FortyTwoI/CheckRelease.lean",
+      "FortyTwoI/CheckRotation.lean",
+      "FortyTwoI/CheckStatusGroup.lean",
+      "FortyTwoI/CheckTensorWeb.lean",
+      "FortyTwoI/CheckThetaBridge.lean",
+      "FortyTwoI/CheckTickRotation.lean",
+      "FortyTwoI/CheckTrustZone.lean",
+      "FortyTwoI/CheckTruthStatus.lean",
+      "FortyTwoI/CheckTruthValue.lean",
+      "FortyTwoI/CheckWobbleBridge.lean",
+      "FortyTwoI/CheckWobbleChain.lean",
+      "FortyTwoI/CheckWobbleWavePipeline.lean",
+      "FortyTwoI/CheckZeroSplitPosture.lean",
+      "FortyTwoI/Complementarity.lean",
+      "FortyTwoI/CoordinateWindow.lean",
+      "FortyTwoI/InversionPosture.lean",
+      "FortyTwoI/LedgerBridge.lean",
+      "FortyTwoI/LimitSelection.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/NominalLine.lean",
+      "FortyTwoI/NullOrder.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Padic.lean",
+      "FortyTwoI/ParabolicVertex.lean",
+      "FortyTwoI/Partition.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Prepayment.lean",
+      "FortyTwoI/Quadrature.lean",
+      "FortyTwoI/QuarterTurn.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/StatusGroup.lean",
+      "FortyTwoI/TensorWeb.lean",
+      "FortyTwoI/ThetaBridge.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TrustZone.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/TruthValue.lean",
+      "FortyTwoI/WobbleBridge.lean",
+      "FortyTwoI/WobbleChain.lean",
+      "FortyTwoI/WobbleWavePipeline.lean",
+      "FortyTwoI/ZeroSplitPosture.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2026-12-24T05:28:32.939Z",
+    "command": "lake build FortyTwoI.CheckRelease && lake env lean FortyTwoI/CheckRelease.lean"
+  },
+  "hypotheses": []
+}

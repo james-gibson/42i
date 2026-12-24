@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "euler-two-nominal-axis",
+  "title": "A power of two rotated by Euler's identity lands on the nominal axis",
+  "statement": "Since exp(π·i) = −1, we have 2 ^ exp(π·i) = 2⁻¹ = 1/2, at which Wobble = 0, Departure = 0, and both reflect and kleinTumble are fixed. This locates the coordinate where RhStatement asks every nontrivial zero to sit; it does not prove zeros sit there.",
+  "lean_name": "FortyTwoI.Analytic.EulerTwo.two_pow_euler_id_eq_half",
+  "formal": "2 ^ Complex.exp (↑Real.pi * Complex.I) = 1 / 2",
+  "formal_sha256": "91d24ff5ff3bebeb5328690bf157ba15150bc87025dff36ffcc9a61206f15988",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: Euler's identity and the complex power in 42i's own coordinate layer. This is an algebraic identity identifying Re = 1/2 with 2 ^ exp(π·i), not a proof of RhStatement; H_bridge and riemann-invariance-42i remain open."
+}
