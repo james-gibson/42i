@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "li-pair-arg-mod-pi-indices",
+  "title": "Li pair at 2^63, 2^64, 2^65 when arg z ≡ 0 (mod π)",
+  "statement": "When arg z is an integer multiple of π and ‖z‖ ≠ 1, all three even indices 2^63, 2^64, 2^65 give a negative paired Li contribution.",
+  "lean_name": "FortyTwoI.Analytic.LiConverse.liPair_re_neg_at_two_pow_63_64_65_of_arg_mod_pi_zero",
+  "formal": "{z : ℂ} (hz0 : z ≠ 0) (hz1 : ‖z‖ ≠ 1)\n  (harg : ∃ k, z.arg = ↑k * Real.pi) :\n  (FortyTwoI.Analytic.LiConverse.liPair z (2 ^ 63)).re < 0 ∧\n    (FortyTwoI.Analytic.LiConverse.liPair z (2 ^ 64)).re < 0 ∧ (FortyTwoI.Analytic.LiConverse.liPair z (2 ^ 65)).re < 0",
+  "formal_sha256": "547ae7f12e5e3d7cba9126c55d008cef04d8e9e013995570896624c7e4d2b8bb",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own single-pair analytic layer. For even n, cos (n arg z) = 1, so zⁿ = ‖z‖ⁿ and x + x⁻¹ > 2 for x = ‖z‖ⁿ ≠ 1: no density argument or high-precision angle is needed. Does not prove Li's converse or RH."
+}

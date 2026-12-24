@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "li-pair-frequently-negative",
+  "title": "Li pair turns negative frequently off the unit circle",
+  "statement": "For every nonzero z with ‖z‖ ≠ 1, (2 - z^n - z⁻ⁿ).re < 0 for arbitrarily large n; the failure is frequent, not eventual, because the sign oscillates.",
+  "lean_name": "FortyTwoI.Analytic.LiConverse.liPair_re_frequently_neg",
+  "formal": "{z : ℂ} (hz0 : z ≠ 0) (hz1 : ‖z‖ ≠ 1) :\n  ∃ᶠ (n : ℕ) in Filter.atTop, (FortyTwoI.Analytic.LiConverse.liPair z n).re < 0",
+  "formal_sha256": "77c91f1ff95fec70d9ab45fc8c0498051261fdf63c5cf7ce8bf98391b3596b73",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: single-pair step toward Li's criterion (J. Li, 1997), proved by Dirichlet's approximation theorem; not the converse itself. The full converse (∀ n, 0 ≤ λₙ.re) → RH remains open: it needs dominance over the infinite zero set and simultaneous approximation for finitely many dominant angles."
+}
