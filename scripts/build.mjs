@@ -610,6 +610,7 @@ const PRIMITIVES = {
   '0.42.424202612240400': ['fold', '± parity'],
   '0.42.424202612240412': ['fold', 'line'],
   '0.42.424202612240424': ['fold', 'line'],
+  '0.42.424202612240433': ['fold', 'zero/seed'],
 }
 
 const ringVersions = versions
@@ -694,7 +695,9 @@ const notationBody = `<section class="hero">
   The finite dominance step of Li's converse is also checked: when one modulus
   <code>R &gt; 1</code> dominates a finite family, the paired sum goes negative
   frequently under simultaneous positive-angle approximation — now unconditional
-  for any number of dominant angles by multidimensional Dirichlet. Deburdened by attribution.</p>
+  for any number of dominant angles by multidimensional Dirichlet; and if any
+  zero has <code>‖1 − 1/ρ‖ &gt; 1</code>, the maximal-modulus zero subset is
+  finite and strictly separated from the rest. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">

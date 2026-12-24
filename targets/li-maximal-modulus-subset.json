@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "li-maximal-modulus-subset",
+  "title": "The maximal-modulus Li zero subset is finite and separated",
+  "statement": "If one zero has ‖1 − 1/ρ‖ > 1, the global maximum R > 1 of ‖1 − 1/ρ‖ over all zeros of riemannXi is attained on a finite nonempty subset S, and a strict gap r < R separates S from every other zero, because ‖1 − 1/ρ‖ ≤ 1 + ‖ρ‖⁻¹ and only finitely many zeros have ‖ρ‖ ≤ B.",
+  "lean_name": "FortyTwoI.Analytic.LiModulusSubset.exists_finite_dominant_modulus_subset",
+  "formal": "(p₀ : FortyTwoI.Analytic.LiModulusSubset.zeroIdx) (hp₀ : 1 < ‖FortyTwoI.Analytic.LiModulusSubset.zval p₀‖) :\n  ∃ S R r,\n    S.Nonempty ∧\n      1 < R ∧\n        r < R ∧\n          (∀ p ∈ S, ‖FortyTwoI.Analytic.LiModulusSubset.zval p‖ = R) ∧\n            ∀ p ∉ S, ‖FortyTwoI.Analytic.LiModulusSubset.zval p‖ ≤ r",
+  "formal_sha256": "96eba1b8a10575bfcab06f0b75b5575af3c55d554e1b8ba266428178cf165f16",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer, using finite_divisorZeroIndex₀_subtype_norm_le from the Hadamard order-one product. Still open for Li's converse: assembling the infinite tsum limit for liCoeffPair n by splitting off S and bounding the r < R remainder."
+}
