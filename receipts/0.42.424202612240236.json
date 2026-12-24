@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "id": "0.42.424202612240236",
+  "date": "2026-12-24",
+  "title": "e^π transfer: primes at rational-square and phase-lattice variations",
+  "summary": "At lean-42i commit 8ab439e: the prime-count bounds are generalized over any real constant c and specialized to e^π. At most one prime at e^π·q² (zero given irrationality of e^π, Gelfond classically), at most one on e^π + nπ with none at n = 0 (23 < e^π < 24), and infinitely many in the asymptotic constant class. Standard axioms only, zero sorry in the import closure and the tree. Does not prove Li's converse or RH.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "8ab439e533de4447f239f9e8c55f6c8814d4d14b",
+    "path": "FortyTwoI/CheckRelease.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.release_receipt",
+    "statement": "theorem release_receipt : True",
+    "statement_sha256": "07776651ec4be22b24cda9e82f468c7ff06ac2848cf03a3f67880499a1b4ea69",
+    "covers": [
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.at_most_one_prime_exp_pi_square_class",
+        "statement": "(p₁ p₂ : ℕ) :\n  Nat.Prime p₁ →\n    Nat.Prime p₂ → (∃ q₁, ↑p₁ = Real.exp Real.pi * ↑q₁ ^ 2) → (∃ q₂, ↑p₂ = Real.exp Real.pi * ↑q₂ ^ 2) → p₁ = p₂",
+        "statement_sha256": "f41c541a378b32fcc6ae568522f4887c1c13dd741625f42ff2e3706848451f56"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.at_most_one_prime_exp_pi_phase_shift",
+        "statement": "(p₁ p₂ : ℕ) :\n  Nat.Prime p₁ →\n    Nat.Prime p₂ →\n      (∃ n₁, ↑p₁ = Real.exp Real.pi + ↑n₁ * Real.pi) → (∃ n₂, ↑p₂ = Real.exp Real.pi + ↑n₂ * Real.pi) → p₁ = p₂",
+        "statement_sha256": "13442fee76ffd770b583f35a8da55eeacc61237bb01a84e33bc210d606904a38"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.exp_pi_bounds",
+        "statement": "23 < Real.exp Real.pi ∧ Real.exp Real.pi < 24",
+        "statement_sha256": "6bc1183e731d2af0ec0a87662e832a6896a87d5a1349e75be7a3c318d35e8fcc"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.exp_pi_not_nat",
+        "statement": "(n : ℕ) : Real.exp Real.pi ≠ ↑n",
+        "statement_sha256": "7016a1a43a03ec559ae2fcb101b418d0774122ad35c9d7125d9d027e74f5c2ab"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.no_prime_exp_pi_phase_shift_zero",
+        "statement": "(p : ℕ) : ↑p ≠ Real.exp Real.pi",
+        "statement_sha256": "1264c9d8fea237b0d308905e32de4168a279ba69966179000a783bb87ac876df"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.zero_primes_square_class_of_irrational",
+        "statement": "{c : ℝ} (hc : Irrational c) (p : ℕ) (q : ℚ)\n  (hp : Nat.Prime p) : ↑p ≠ c * ↑q ^ 2",
+        "statement_sha256": "f4fbdf42831a67d9c995cdab719941da4e337d4165d831993c0cf255fbc21a6a"
+      }
+    ]
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Analytic/LiConverse.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/BridgeProbe.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/Check.lean",
+      "FortyTwoI/Check42i.lean",
+      "FortyTwoI/CheckBridgeProbe.lean",
+      "FortyTwoI/CheckCarrier.lean",
+      "FortyTwoI/CheckComplementarity.lean",
+      "FortyTwoI/CheckCoordinateWindow.lean",
+      "FortyTwoI/CheckInversionPosture.lean",
+      "FortyTwoI/CheckLedgerBridge.lean",
+      "FortyTwoI/CheckLiConverse.lean",
+      "FortyTwoI/CheckLimitSelection.lean",
+      "FortyTwoI/CheckNegativeZero.lean",
+      "FortyTwoI/CheckNominalLine.lean",
+      "FortyTwoI/CheckNullOrder.lean",
+      "FortyTwoI/CheckPadic.lean",
+      "FortyTwoI/CheckParabolicVertex.lean",
+      "FortyTwoI/CheckPartition.lean",
+      "FortyTwoI/CheckPrepayment.lean",
+      "FortyTwoI/CheckQuadrature.lean",
+      "FortyTwoI/CheckQuarterTurn.lean",
+      "FortyTwoI/CheckRelease.lean",
+      "FortyTwoI/CheckRotation.lean",
+      "FortyTwoI/CheckStatusGroup.lean",
+      "FortyTwoI/CheckTensorWeb.lean",
+      "FortyTwoI/CheckThetaBridge.lean",
+      "FortyTwoI/CheckTickRotation.lean",
+      "FortyTwoI/CheckTrustZone.lean",
+      "FortyTwoI/CheckTruthStatus.lean",
+      "FortyTwoI/CheckTruthValue.lean",
+      "FortyTwoI/CheckWobbleBridge.lean",
+      "FortyTwoI/CheckWobbleChain.lean",
+      "FortyTwoI/CheckWobbleWavePipeline.lean",
+      "FortyTwoI/CheckZeroSplitPosture.lean",
+      "FortyTwoI/Complementarity.lean",
+      "FortyTwoI/CoordinateWindow.lean",
+      "FortyTwoI/InversionPosture.lean",
+      "FortyTwoI/LedgerBridge.lean",
+      "FortyTwoI/LimitSelection.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/NominalLine.lean",
+      "FortyTwoI/NullOrder.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Padic.lean",
+      "FortyTwoI/ParabolicVertex.lean",
+      "FortyTwoI/Partition.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Prepayment.lean",
+      "FortyTwoI/Quadrature.lean",
+      "FortyTwoI/QuarterTurn.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/StatusGroup.lean",
+      "FortyTwoI/TensorWeb.lean",
+      "FortyTwoI/ThetaBridge.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TrustZone.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/TruthValue.lean",
+      "FortyTwoI/WobbleBridge.lean",
+      "FortyTwoI/WobbleChain.lean",
+      "FortyTwoI/WobbleWavePipeline.lean",
+      "FortyTwoI/ZeroSplitPosture.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2026-12-24T02:00:14.994Z",
+    "command": "lake build FortyTwoI.CheckRelease && lake env lean FortyTwoI/CheckRelease.lean"
+  },
+  "hypotheses": []
+}

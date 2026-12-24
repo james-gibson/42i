@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "exp-pi-square-class-prime",
+  "title": "At most one prime at a rational-square variation of e^π",
+  "statement": "No two distinct primes p₁, p₂ can be written as e^π·q₁² and e^π·q₂² with rational q₁, q₂. With Gelfond's theorem (e^π irrational; classical, not in mathlib), no prime lands there at all.",
+  "lean_name": "FortyTwoI.Analytic.LiConverse.at_most_one_prime_exp_pi_square_class",
+  "formal": "(p₁ p₂ : ℕ) :\n  Nat.Prime p₁ →\n    Nat.Prime p₂ → (∃ q₁, ↑p₁ = Real.exp Real.pi * ↑q₁ ^ 2) → (∃ q₂, ↑p₂ = Real.exp Real.pi * ↑q₂ ^ 2) → p₁ = p₂",
+  "formal_sha256": "f41c541a378b32fcc6ae568522f4887c1c13dd741625f42ff2e3706848451f56",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer, specializing at_most_one_prime_square_class (p-adic valuation parity) to c = e^π. zero_primes_square_class_of_irrational gives zero primes given Irrational (exp π), which is Gelfond's theorem classically and is not imported into mathlib. Does not prove Li's converse or RH."
+}

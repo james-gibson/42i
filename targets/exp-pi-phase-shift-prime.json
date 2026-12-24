@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "exp-pi-phase-shift-prime",
+  "title": "At most one prime on the e^π + nπ phase lattice",
+  "statement": "At most one prime lies on the phase lattice e^π + nπ (n integer); none lies at n = 0 because 23 < e^π < 24. A hit at n ≠ 0 would make e^π = p − nπ, consistent with e^π transcendental but not proved either way.",
+  "lean_name": "FortyTwoI.Analytic.LiConverse.at_most_one_prime_exp_pi_phase_shift",
+  "formal": "(p₁ p₂ : ℕ) :\n  Nat.Prime p₁ →\n    Nat.Prime p₂ →\n      (∃ n₁, ↑p₁ = Real.exp Real.pi + ↑n₁ * Real.pi) → (∃ n₂, ↑p₂ = Real.exp Real.pi + ↑n₂ * Real.pi) → p₁ = p₂",
+  "formal_sha256": "13442fee76ffd770b583f35a8da55eeacc61237bb01a84e33bc210d606904a38",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer, specializing at_most_one_prime_phase_shift (irrational_pi) to c = e^π, with exp_pi_bounds proved from mathlib's 20-digit π and 9-digit e bounds. Does not prove Li's converse or RH."
+}

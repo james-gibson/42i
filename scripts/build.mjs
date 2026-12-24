@@ -606,6 +606,7 @@ const PRIMITIVES = {
   '0.42.424202612240111': ['± parity', 'line'],
   '0.42.424202612240204': ['± parity', 'line'],
   '0.42.424202612240226': ['± parity', 'zero/seed'],
+  '0.42.424202612240236': ['± parity', 'zero/seed'],
 }
 
 const ringVersions = versions
@@ -682,7 +683,10 @@ const notationBody = `<section class="hero">
   lattice <code>π^e + nπ</code> (and none at <code>n = 0</code>, since <code>22 &lt; π^e &lt; 23</code>),
   and infinitely many in the asymptotic constant class. The square-class and phase-lattice
   bounds are unconditional; whether <code>π^e</code> is irrational, and whether a nonzero
-  shift ever hits a prime, are open. Deburdened by attribution.</p>
+  shift ever hits a prime, are open. The same three counts hold with <code>e^π</code>:
+  <code>23 &lt; e^π &lt; 24</code> rules out the unshifted phase, and Gelfond's theorem
+  (<code>e^π</code> irrational, classical and not in mathlib) makes the square-class count
+  zero. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
