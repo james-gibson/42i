@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "pi-pow-e-phase-shift-prime",
+  "title": "At most one prime on the π^e + nπ phase lattice",
+  "statement": "At most one prime lies on the phase lattice π^e + nπ (n integer); none lies at n = 0 because 22 < π^e < 23. A hit at n ≠ 0 would make π^e = p − nπ transcendental.",
+  "lean_name": "FortyTwoI.Analytic.LiConverse.at_most_one_prime_pi_pow_e_phase_shift",
+  "formal": "(p₁ p₂ : ℕ) :\n  Nat.Prime p₁ →\n    Nat.Prime p₂ →\n      (∃ n₁, ↑p₁ = Real.pi ^ Real.exp 1 + ↑n₁ * Real.pi) → (∃ n₂, ↑p₂ = Real.pi ^ Real.exp 1 + ↑n₂ * Real.pi) → p₁ = p₂",
+  "formal_sha256": "20664ddc18702eaa65539f822eb1f2d532fe8a05e275a4cc27034c488eb2d7b0",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer, using irrational_pi and mathlib's 20-digit π and 9-digit e/log bounds (pi_rpow_exp_bounds). The existence of a prime at a nonzero shift is open; it would force π^e transcendental. Does not prove Li's converse or RH."
+}

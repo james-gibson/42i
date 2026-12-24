@@ -605,6 +605,7 @@ const PRIMITIVES = {
   '0.42.424202612240011': ['line', 'fold'],
   '0.42.424202612240111': ['± parity', 'line'],
   '0.42.424202612240204': ['± parity', 'line'],
+  '0.42.424202612240226': ['± parity', 'zero/seed'],
 }
 
 const ringVersions = versions
@@ -676,6 +677,12 @@ const notationBody = `<section class="hero">
   <code>[2]</code> representatives. Dirichlet's approximation theorem supplies the
   irrational-angle density. This is notation for single-pair checks, not Li's converse:
   dominance over the infinite zero set stays open. Deburdened by attribution.</p>
+  <p class="note"><strong>Primes at variations of <code>π^e</code>.</strong> Three counts: at
+  most one prime at a rational-square variation <code>π^e·q²</code>, at most one on the phase
+  lattice <code>π^e + nπ</code> (and none at <code>n = 0</code>, since <code>22 &lt; π^e &lt; 23</code>),
+  and infinitely many in the asymptotic constant class. The square-class and phase-lattice
+  bounds are unconditional; whether <code>π^e</code> is irrational, and whether a nonzero
+  shift ever hits a prime, are open. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
