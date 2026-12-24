@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "li-pair-finite-dominance",
+  "title": "Finite Li dominance: the largest modulus wins",
+  "statement": "For a finite family with a dominant subset S of common modulus R > 1, all 1 ≤ ‖z i‖ and non-dominant ‖z i‖ ≤ r < R, simultaneous positive-angle approximation (cos (n arg z_i) ≥ 1/2 for i ∈ S) forces the finite Li sum to be frequently negative. The unique-dominant case discharges the angle hypothesis via 1D Dirichlet.",
+  "lean_name": "FortyTwoI.Analytic.LiConverse.liPair_sum_re_frequently_neg_of_dominant",
+  "formal": ".{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]\n  (z : ι → ℂ) (S : Finset ι) (R r : ℝ) (hR : 1 < R) (hr0 : 0 ≤ r) (hrR : r < R) (hSne : S.Nonempty)\n  (hS : ∀ i ∈ S, ‖z i‖ = R) (hnotS : ∀ i ∉ S, ‖z i‖ ≤ r) (hone : ∀ (i : ι), 1 ≤ ‖z i‖)\n  (hangles : ∃ᶠ (n : ℕ) in Filter.atTop, ∀ i ∈ S, 1 / 2 ≤ Real.cos (↑n * (z i).arg)) :\n  ∃ᶠ (n : ℕ) in Filter.atTop, (∑ i, FortyTwoI.Analytic.LiConverse.liPair (z i) n).re < 0",
+  "formal_sha256": "6495bf9d3ab0bbb027fe30ad2aa3cabb56e002ab8c262d34ee85638e900a7f4b",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer. The Diophantine input is an explicit hypothesis in this theorem, not an unproved Lean axiom; it is supplied unconditionally when S is a singleton. Still open for Li's converse: dominance over the infinite zero set and multidimensional Kronecker for arbitrarily large n when |S| ≥ 2."
+}

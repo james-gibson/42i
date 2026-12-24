@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "0.42.424202612240412",
+  "date": "2026-12-24",
+  "title": "Li converse: finite dominance with simultaneous-angle hypothesis",
+  "summary": "At lean-42i commit 03856b1: finite Li-pair dominance (largest modulus R > 1 wins) under an explicit Diophantine angle hypothesis, plus the unconditional unique-dominant corollary via 1D Dirichlet. Standard axioms only, zero sorry in the import closure and the tree. Does not prove Li's converse or RH.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "03856b1749d353fc00b7696b4c0d319dcff9bb55",
+    "path": "FortyTwoI/CheckRelease.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.release_receipt",
+    "statement": "theorem release_receipt : True",
+    "statement_sha256": "07776651ec4be22b24cda9e82f468c7ff06ac2848cf03a3f67880499a1b4ea69",
+    "covers": [
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.liPair_re_le_of_one_le_norm",
+        "statement": "{z : ℂ} (hz1 : 1 ≤ ‖z‖) (n : ℕ) :\n  (FortyTwoI.Analytic.LiConverse.liPair z n).re ≤ 2 + 2 * ‖z‖ ^ n",
+        "statement_sha256": "f141a4baa4e249fefb99c8ca4212c8a3f946ab60bf3a5ef1e50faac0e050039a"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.liPair_re_le_of_dominant",
+        "statement": "{z : ℂ} {R : ℝ} (hR : 1 < R) (hz : ‖z‖ = R) {n : ℕ}\n  (hcos : 1 / 2 ≤ Real.cos (↑n * z.arg)) : (FortyTwoI.Analytic.LiConverse.liPair z n).re ≤ 2 - 1 / 2 * R ^ n",
+        "statement_sha256": "3d0cf967c9896ab46f9d9b595acc39d176798e168e6ab803574dca240a1bc7cb"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.liPair_sum_re_frequently_neg_of_dominant",
+        "statement": ".{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]\n  (z : ι → ℂ) (S : Finset ι) (R r : ℝ) (hR : 1 < R) (hr0 : 0 ≤ r) (hrR : r < R) (hSne : S.Nonempty)\n  (hS : ∀ i ∈ S, ‖z i‖ = R) (hnotS : ∀ i ∉ S, ‖z i‖ ≤ r) (hone : ∀ (i : ι), 1 ≤ ‖z i‖)\n  (hangles : ∃ᶠ (n : ℕ) in Filter.atTop, ∀ i ∈ S, 1 / 2 ≤ Real.cos (↑n * (z i).arg)) :\n  ∃ᶠ (n : ℕ) in Filter.atTop, (∑ i, FortyTwoI.Analytic.LiConverse.liPair (z i) n).re < 0",
+        "statement_sha256": "6495bf9d3ab0bbb027fe30ad2aa3cabb56e002ab8c262d34ee85638e900a7f4b"
+      },
+      {
+        "name": "FortyTwoI.Analytic.LiConverse.liPair_sum_re_frequently_neg_of_unique_dominant",
+        "statement": ".{u_1} {ι : Type u_1} [Fintype ι]\n  [DecidableEq ι] (z : ι → ℂ) (i₀ : ι) (R r : ℝ) (hR : 1 < R) (hr0 : 0 ≤ r) (hrR : r < R) (hi₀ : ‖z i₀‖ = R)\n  (hnot : ∀ (i : ι), i ≠ i₀ → ‖z i‖ ≤ r) (hone : ∀ (i : ι), 1 ≤ ‖z i‖) :\n  ∃ᶠ (n : ℕ) in Filter.atTop, (∑ i, FortyTwoI.Analytic.LiConverse.liPair (z i) n).re < 0",
+        "statement_sha256": "1b161b526a5fa2dba21e23522662f06977be77914793e1725e2bc556b80976ca"
+      }
+    ]
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Analytic/LiConverse.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/BridgeProbe.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/Check.lean",
+      "FortyTwoI/Check42i.lean",
+      "FortyTwoI/CheckBridgeProbe.lean",
+      "FortyTwoI/CheckCarrier.lean",
+      "FortyTwoI/CheckComplementarity.lean",
+      "FortyTwoI/CheckCoordinateWindow.lean",
+      "FortyTwoI/CheckInversionPosture.lean",
+      "FortyTwoI/CheckLedgerBridge.lean",
+      "FortyTwoI/CheckLiConverse.lean",
+      "FortyTwoI/CheckLimitSelection.lean",
+      "FortyTwoI/CheckNegativeZero.lean",
+      "FortyTwoI/CheckNominalLine.lean",
+      "FortyTwoI/CheckNullOrder.lean",
+      "FortyTwoI/CheckPadic.lean",
+      "FortyTwoI/CheckParabolicVertex.lean",
+      "FortyTwoI/CheckPartition.lean",
+      "FortyTwoI/CheckPrepayment.lean",
+      "FortyTwoI/CheckQuadrature.lean",
+      "FortyTwoI/CheckQuarterTurn.lean",
+      "FortyTwoI/CheckRelease.lean",
+      "FortyTwoI/CheckRotation.lean",
+      "FortyTwoI/CheckStatusGroup.lean",
+      "FortyTwoI/CheckTensorWeb.lean",
+      "FortyTwoI/CheckThetaBridge.lean",
+      "FortyTwoI/CheckTickRotation.lean",
+      "FortyTwoI/CheckTrustZone.lean",
+      "FortyTwoI/CheckTruthStatus.lean",
+      "FortyTwoI/CheckTruthValue.lean",
+      "FortyTwoI/CheckWobbleBridge.lean",
+      "FortyTwoI/CheckWobbleChain.lean",
+      "FortyTwoI/CheckWobbleWavePipeline.lean",
+      "FortyTwoI/CheckZeroSplitPosture.lean",
+      "FortyTwoI/Complementarity.lean",
+      "FortyTwoI/CoordinateWindow.lean",
+      "FortyTwoI/InversionPosture.lean",
+      "FortyTwoI/LedgerBridge.lean",
+      "FortyTwoI/LimitSelection.lean",
+      "FortyTwoI/NegativeZero.lean",
+      "FortyTwoI/NominalLine.lean",
+      "FortyTwoI/NullOrder.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Padic.lean",
+      "FortyTwoI/ParabolicVertex.lean",
+      "FortyTwoI/Partition.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Prepayment.lean",
+      "FortyTwoI/Quadrature.lean",
+      "FortyTwoI/QuarterTurn.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/StatusGroup.lean",
+      "FortyTwoI/TensorWeb.lean",
+      "FortyTwoI/ThetaBridge.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TrustZone.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/TruthValue.lean",
+      "FortyTwoI/WobbleBridge.lean",
+      "FortyTwoI/WobbleChain.lean",
+      "FortyTwoI/WobbleWavePipeline.lean",
+      "FortyTwoI/ZeroSplitPosture.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2026-12-24T03:00:29.874Z",
+    "command": "lake build FortyTwoI.CheckRelease && lake env lean FortyTwoI/CheckRelease.lean"
+  },
+  "hypotheses": []
+}

@@ -608,6 +608,7 @@ const PRIMITIVES = {
   '0.42.424202612240226': ['± parity', 'zero/seed'],
   '0.42.424202612240236': ['± parity', 'zero/seed'],
   '0.42.424202612240400': ['fold', '± parity'],
+  '0.42.424202612240412': ['fold', 'line'],
 }
 
 const ringVersions = versions
@@ -689,7 +690,10 @@ const notationBody = `<section class="hero">
   (<code>e^π</code> irrational, classical and not in mathlib) makes the square-class count
   zero. Both families collapse: <code>c·q²</code> is one class in <code>ℝ*/(ℚ*)²</code>,
   <code>c + nπ</code> one coset in <code>ℝ/πℤ</code>, each with at most one prime.
-  Deburdened by attribution.</p>
+  The finite dominance step of Li's converse is also checked: when one modulus
+  <code>R &gt; 1</code> dominates a finite family, the paired sum goes negative
+  frequently under simultaneous positive-angle approximation (unconditional for
+  a unique dominant pair). Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
