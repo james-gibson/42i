@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "li-converse-full",
+  "title": "Li's converse for the xi zero set",
+  "statement": "If every Li coefficient λₙ = liCoeffPair n has nonnegative real part, then every zero of riemannXi has zero Wobble, i.e. lies on the critical line Re(s) = 1/2. Proved unconditionally from Σ ‖ρ‖⁻² < ∞, non-real strip zeros, Dirichlet dominance and the geometric tail estimate.",
+  "lean_name": "FortyTwoI.Analytic.LiTail.li_converse_full",
+  "formal": "(hpos : ∀ (n : ℕ), 0 ≤ (FortyTwoI.WobbleBridge.liCoeffPair n).re)\n  (p : FortyTwoI.Analytic.LiModulusSubset.zeroIdx) :\n  FortyTwoI.Analytic.Wobble (Complex.Hadamard.divisorZeroIndex₀_val p) = 0",
+  "formal_sha256": "ffe18e34091799934fd8799409c5451a99d28ae3ce0c6372b630aef1e3e23ce2",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: Li's criterion converse (J. Li, 1997), proved in 42i's own analytic layer with standard axioms only. This is the converse implication (∀ n, 0 ≤ λₙ.re) → all zeros on the critical line; it does not assert λₙ ≥ 0 or prove RH. H_bridge and riemann-invariance-42i remain open."
+}

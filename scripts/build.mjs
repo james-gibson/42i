@@ -612,6 +612,7 @@ const PRIMITIVES = {
   '0.42.424202612240424': ['fold', 'line'],
   '0.42.424202612240433': ['fold', 'zero/seed'],
   '0.42.424202612240505': ['fold', 'line'],
+  '0.42.424202612240604': ['fold', 'line'],
 }
 
 const ringVersions = versions
@@ -699,8 +700,11 @@ const notationBody = `<section class="hero">
   for any number of dominant angles by multidimensional Dirichlet; and if any
   zero has <code>‖1 − 1/ρ‖ &gt; 1</code>, the maximal-modulus zero subset is
   finite and strictly separated from the rest; splitting <code>liCoeffPair n</code>
-  into that finite subset and its complement completes the converse conditional
-  on the complement tail being <code>O(Rⁿ)</code>. Deburdened by attribution.</p>
+  into that finite subset and its complement closes Li's converse: the
+  complement tail is <code>O(Rⁿ)</code> from <code>Σ ‖ρ‖⁻² &lt; ∞</code>, so
+  <code>∀ n, 0 ≤ λₙ.re</code> forces zero Wobble at every <code>ξ</code> zero.
+  This is the converse only — <code>λₙ ≥ 0</code>, <code>H_bridge</code> and
+  <code>riemann-invariance-42i</code> stay open. Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
