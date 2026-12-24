@@ -51,6 +51,28 @@ Riemann Hypothesis isn’t solved. **Conditional ≠ verified; checked component
 Failure to prove RH doesn’t invalidate independently checked `42i`; it also doesn’t prove RH false
 or allow claims stronger than evidence. **Ship correct accurate nothing more.**
 
+Every target this ledger has posed is proved except `riemann-invariance-42i`, which is conditional
+on `H_bridge`. The ledger records an exact reformulation: 42i balance is equivalent to the
+half-line statement, and no symmetry of that object can decide which side a point falls on. Its
+counts are generated, its statuses are derived, and the part it cannot check — whether the
+recorded statement is the one meant — is written on the contract.
+
+## What H_bridge is
+
+`H_bridge` is a named open hypothesis, not an axiom: `∀ s : ℂ, NontrivialZero s → 0 ≤ Departure s`,
+where `Departure s = s.re − 1 / 2` and `Wobble s = |Departure s|`. In essence it is a **one-sided
+sign** (a left barrier): no nontrivial zero of ζ lies strictly left of `Re = 1 / 2`. In 42i's
+charge language it is the folded-charge agreement at a displaced zero — the two sides of the
+reflection `s ↦ 1 − s` must not disagree about which side a zero is on.
+
+One side suffices because mirror closure of the nontrivial zeros (`H_zero_symmetry`, from the
+functional equation) is already checked: ruling out the left side pins every zero to the critical
+line, so `H_bridge` forces zero wobble and RH. The equivalence web is proved in `lean-42i` —
+`H_bridge ↔ H_pos ↔ RhStatement`, and `(∀ n, 0 ≤ (liCoeffPair n).re) ↔ RhStatement` — while
+failure of `H_bridge` is equivalent to a left-charged nontrivial zero and to some Li coefficient
+with negative real part. `riemann_invariance_42i` takes `h_bridge : H_bridge` explicitly; no side
+of the equivalence is asserted.
+
 ## What a version is
 
 A **record** (`versions/<id>.json`) and a **receipt** (`receipts/<id>.json`):

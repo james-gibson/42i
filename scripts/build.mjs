@@ -223,6 +223,17 @@ const homeBody = `<section class="hero">
   <p><strong>Conditional ≠ verified; checked component ≠ target proof.</strong>
   Failure to prove RH doesn’t invalidate independently checked <code>42i</code>; it also doesn’t
   prove RH false or allow claims stronger than evidence. <strong>Correct accurate nothing more.</strong></p>
+  <p><strong>What stays open.</strong> Every target this ledger has posed is proved except
+  <code>riemann-invariance-42i</code>, which is conditional on <code>H_bridge</code>: the
+  one-sided sign that no nontrivial zero sits strictly left of <code>Re = 1/2</code>
+  (<code>∀ s, NontrivialZero s → 0 ≤ Departure s</code>, where
+  <code>Departure s = s.re − 1/2</code> and <code>Wobble s = |Departure s|</code>).
+  Mirror closure of the zeros is checked, so that single barrier already forces zero wobble at
+  every nontrivial zero — and RH. The ledger records an exact reformulation: 42i balance is
+  equivalent to the half-line statement, and no symmetry of that object can decide which side a
+  point falls on. Its counts are generated, its statuses are derived, and the part the guard
+  cannot check — whether the recorded statement is the one meant — is written on the
+  <a href="${href('contract/')}">contract</a>.</p>
 </section>
 
 <section id="targets" class="band">
@@ -432,6 +443,24 @@ const contractBody = `<article class="prose">
     <li><code>generated</code> in <code>ledger.json</code> is the build's write time, not an as-of
     date for the corpus it summarises.</li>
   </ul>
+
+  <h2>What H_bridge is</h2>
+  <p><code>H_bridge</code> is a named open hypothesis, not an axiom of the ledger:
+  <code>∀ s : ℂ, NontrivialZero s → 0 ≤ Departure s</code>, with
+  <code>Departure s = s.re − 1 / 2</code> and <code>Wobble s = |Departure s|</code>.
+  In words, no nontrivial zero of the zeta function lies strictly to the left of the critical
+  line — a one-sided sign, or left barrier. It is the folded-charge agreement at a displaced 42i
+  zero: the two sides of the reflection <code>s ↦ 1 − s</code> must not disagree about which
+  side the zero is on.</p>
+  <p>That one side is enough because mirror closure of the nontrivial zeros
+  (<code>H_zero_symmetry</code>, from the functional equation) is already checked. A zero
+  strictly left of <code>1/2</code> has a mirror strictly right of it; ruling out the left
+  side therefore pins every zero to <code>Re = 1/2</code>, i.e. zero wobble and RH. The
+  equivalence web is checked: <code>H_bridge ↔ H_pos ↔ RhStatement</code> and
+  <code>(∀ n, 0 ≤ (liCoeffPair n).re) ↔ RhStatement</code>. Failure of <code>H_bridge</code>
+  is equivalent to a left-charged nontrivial zero, and to some Li coefficient having negative
+  real part. None of these sides is asserted; <code>riemann_invariance_42i</code> takes
+  <code>h_bridge : H_bridge</code> as an explicit argument.</p>
 
   <h2>Fidelity, not difficulty</h2>
   <p>A verified version may be trivial. The standard measures fidelity to a pinned statement, not
