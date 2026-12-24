@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "variation-class-collapse",
+  "title": "Square classes and phase cosets collapse to one class",
+  "statement": "All nonzero rational-square variations c·q² of a constant c lie in one class of ℝ*/(ℚ*)², and all shifts c + nπ lie in one coset of πℤ; each class contains at most one prime, and for c = e^π with Gelfond's irrationality the square class contains none.",
+  "lean_name": "FortyTwoI.Analytic.LiConverse.square_class_primes_subsingleton",
+  "formal": "{c : ℝ} (hc : c ≠ 0) :\n  {p | Nat.Prime p ∧ ∃ q, ↑p = c * ↑q ^ 2}.Subsingleton",
+  "formal_sha256": "ce3d10010a98881e747ae3d3d7a298a7aea496afbfef99e2d7ea8d643354f46b",
+  "open_lemmas": [],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Attribution: 42i's own analytic layer. The collapse is the multiplicative quotient ℝ*/(ℚ*)² and the additive quotient ℝ/πℤ, mirroring the 2^63/2^65 square-class reduction of the Li-pair indices. Gelfond's theorem (Irrational (exp π)) is classical and not in mathlib. Does not prove Li's converse or RH."
+}

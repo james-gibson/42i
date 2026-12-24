@@ -607,6 +607,7 @@ const PRIMITIVES = {
   '0.42.424202612240204': ['± parity', 'line'],
   '0.42.424202612240226': ['± parity', 'zero/seed'],
   '0.42.424202612240236': ['± parity', 'zero/seed'],
+  '0.42.424202612240400': ['fold', '± parity'],
 }
 
 const ringVersions = versions
@@ -686,7 +687,9 @@ const notationBody = `<section class="hero">
   shift ever hits a prime, are open. The same three counts hold with <code>e^π</code>:
   <code>23 &lt; e^π &lt; 24</code> rules out the unshifted phase, and Gelfond's theorem
   (<code>e^π</code> irrational, classical and not in mathlib) makes the square-class count
-  zero. Deburdened by attribution.</p>
+  zero. Both families collapse: <code>c·q²</code> is one class in <code>ℝ*/(ℚ*)²</code>,
+  <code>c + nπ</code> one coset in <code>ℝ/πℤ</code>, each with at most one prime.
+  Deburdened by attribution.</p>
 </section>
 
 <section id="ring" class="band">
