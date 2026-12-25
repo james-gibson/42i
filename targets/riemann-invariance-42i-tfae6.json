@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "riemann-invariance-42i-tfae6",
+  "title": "Six-way equivalence unifying 42i closure, Li positivity, and H_bridge",
+  "statement": "Unconditional six-way equivalence (List.TFAE) between Wobble_0 s = 0, RhStatement, Wobble_Li s = 1, Li pair positivity, Nonempty FortyTwoIClosure, and H_bridge. Proving any one discharges all six, including riemann-invariance-42i; asserting none of them.",
+  "lean_name": "FortyTwoI.riemann_invariance_42i_tfae6",
+  "module": "FortyTwoI.LiWobbleBridge",
+  "declaration": "riemann_invariance_42i_tfae6",
+  "status": "proved",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "openHypotheses": [],
+  "formal": "List.TFAE [∀ (s : ℂ), NontrivialZero s → Wobble_0 s = 0, FortyTwoI.Partition.RhStatement, ∀ (s : ℂ), NontrivialZero s → Wobble_Li s = 1, ∀ (n : ℕ), 0 ≤ (FortyTwoI.WobbleBridge.liCoeffPair n).re, Nonempty FortyTwoIClosure, FortyTwoI.Analytic.H_bridge]",
+  "formal_sha256": "514a1ffd68bba3aa97b65e3c23a540c979b2a460d382a9411c29ab8f6901c9a5",
+  "open_lemmas": [],
+  "dependsOn": [
+    "riemann_invariance_42i_tfae4",
+    "FortyTwoI.Analytic.LiTail.li_criterion_iff_RhStatement",
+    "FortyTwoI.Partition.h_bridge_iff_rhStatement",
+    "nonempty_fortyTwoIClosure_iff_h_bridge"
+  ],
+  "equivalences": [
+    "∀ s : ℂ, NontrivialZero s → Wobble_0 s = 0",
+    "FortyTwoI.Partition.RhStatement",
+    "∀ s : ℂ, NontrivialZero s → Wobble_Li s = 1",
+    "∀ n : ℕ, 0 ≤ (FortyTwoI.WobbleBridge.liCoeffPair n).re",
+    "Nonempty FortyTwoIClosure",
+    "FortyTwoI.Analytic.H_bridge"
+  ],
+  "closesIfAnyProved": [
+    "riemann-invariance-42i"
+  ],
+  "retiredHypotheses": [
+    "hLiConverse",
+    "phase closure",
+    "hDef",
+    "H_pos_sign",
+    "H_cal",
+    "H_pos"
+  ],
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "note": "Unconditional List.TFAE reduction in FortyTwoI/LiWobbleBridge.lean with zero sorry and only standard axioms. Corrected from the submitted record: module is FortyTwoI.LiWobbleBridge (not FortyTwoI.Analytic.LiTail), and the RhStatement-to-H_bridge link uses h_bridge_iff_rhStatement (not h_bridge_iff_zeros_on_line, which targets RiemannZetaZerosOnLine). Retired hypotheses are bypassed on the critical path but remain in legacy modules. Proving any one of the six statements discharges riemann-invariance-42i; none is asserted."
+}
