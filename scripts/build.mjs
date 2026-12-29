@@ -1016,6 +1016,12 @@ const ledger = {
 }
 writeFileSync(join(dist, 'ledger.json'), `${JSON.stringify(ledger, null, 2)}\n`, 'utf8')
 
+const llmsVersionTitle = (version) =>
+  version.title.replace(
+    'source-built upstream claim',
+    'published upstream witness claim restored from the release artifact',
+  )
+
 const llms = [
   `# ${SITE.title}`,
   '',
@@ -1031,7 +1037,7 @@ const llms = [
   '',
   '## Pull quote',
   '',
-  '> Upstream proves the theorem in 818 Lean files and 479,102 lines (29.4 MB). The 42i interface is 85 files and 29,439 lines (1.36 MB), and the bridge that imports the witness and discharges the target adds only 60 Lean lines. The smaller layer did not replace the proof; it made the change and review delta readable: a 16× line reduction and 21× source-byte reduction around the proof, with the witness provenance written into the receipt. — 2026-12-29',
+  "> Upstream proves the theorem in 818 Lean files and 479,102 lines at commit cd181234705059a5719c24808d66945e79a23cab (`find src -name '*.lean' -print0 | xargs -0 wc -l`). Reviewing the change that uses it does not mean reading that: the bridge that imports the witness and discharges the target is 60 Lean lines, against a 479,102-line dependency. The smaller layer did not replace the proof — it made the review delta readable, with provenance written into the receipt. — 2026-12-29",
   '',
   '## Rule',
   '',
@@ -1040,11 +1046,33 @@ const llms = [
   'theorem statement hashes to the pinned value, and the receipt and the record agree. A',
   'conditional version proves a theorem with named hypotheses; it is not a proof of the target.',
   '',
+  'The guard checks records and receipts; it cannot re-run Lean, audit mathlib, or know that the',
+  'recorded statement is the one meant. A proved target means its pinned statement is proved; it',
+  'does not mean the surrounding route is closed — a target may record what its own theorem does',
+  'not give.',
+  '',
+  ...(riemannProved
+    ? [
+        `Targets are proved from receipts. One target is discharged through an externally published`,
+        `Lean witness imported as a build artifact: version ${riemannStatus.by[0]} restores the`,
+        `published upstream witness cache (rh-witness-action run 52424503611, claim`,
+        `lean-claim:ac2d64564163e52c), imports Main.olean, and proves the checked bridge`,
+        `h_bridge_iff_zeros_on_line. The ledger records the equivalence and the receipt; it does`,
+        `not recompile upstream from source.`,
+      ]
+    : []),
+  '',
   '## Target',
   '',
   ...targets.map((target) => {
     const state = targetStates.get(target.id)
-    return `- ${target.title} (${state.state}): ${target.statement} — ${absolute()}#target-${target.id}`
+    let provedBy = ''
+    if (target.id === 'riemann-invariance-42i' && state.by.length) {
+      provedBy = ` [proved by version ${state.by[0]} via the imported published upstream Lean witness]`
+    } else if (target.id === 'riemann-invariance-42i-tfae6' && state.by.length) {
+      provedBy = ` [proved by version ${state.by[0]} as the unconditional List.TFAE]`
+    }
+    return `- ${target.title} (${state.state}): ${target.statement}${provedBy} — ${absolute()}#target-${target.id}`
   }),
   '',
   '## Versions',
@@ -1052,7 +1080,7 @@ const llms = [
   ...(versions.length
     ? versions.map(
         (version) =>
-          `- ${version.id} — ${version.title} (${version.status}; theorem ${version.theorem.name}; ${absolute(
+          `- ${version.id} — ${llmsVersionTitle(version)} (${version.status}; theorem ${version.theorem.name}; ${absolute(
             `versions/${version.id}/`,
           )})`,
       )
