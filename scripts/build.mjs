@@ -84,8 +84,11 @@ function layout({ title, description, path, body }) {
 <header class="site-header">
   <a class="brand" href="${href()}" aria-label="42i home">42i</a>
   <nav aria-label="Site">
-    <a href="${href('contract/')}">Contract</a>
+    <a href="${href()}#results">Results</a>
+    <a href="${href('history/')}">History</a>
+    <a href="${href('process/')}">Process</a>
     <a href="${href('notation/')}">Notation</a>
+    <a href="${href('contract/')}">Contract</a>
     <a href="${href('ledger.json')}">ledger.json</a>
     <a href="${SITE.repo}">GitHub</a>
     <a href="${SITE.coordinate}">le.gume</a>
@@ -103,43 +106,48 @@ ${body}
 `
 }
 
-function targetCard(target) {
+function targetCard(target, open) {
   const status = targetStates.get(target.id)
   const by = status.by.length
     ? ` <span class="by">Recorded by ${status.by
         .map((id) => `<a href="${href(`versions/${id}/`)}">${esc(id)}</a>`)
         .join(', ')}.</span>`
     : ''
-  return `<article class="target" id="target-${esc(target.id)}">
-  <div class="target-head">
-    <p class="kicker">Target</p>
-    ${badge(status.state)}
+  const detailsOpen = open || status.state !== 'proved'
+  return `<details class="target${status.state === 'proved' ? ' target-result' : ''}" id="target-${esc(target.id)}"${detailsOpen ? ' open' : ''}>
+  <summary>
+    <span class="target-summary">
+      <span class="kicker">Target</span>
+      ${badge(status.state)}
+      <strong>${esc(target.title)}</strong>
+    </span>
+  </summary>
+  <div class="target-body">
+    <p>${esc(target.statement)}</p>
+    <p class="label">Intended Lean statement${status.state === 'proved' ? ' — pinned by a verified version' : ' — not checked until a version pins it'}</p>
+    <pre><code>${esc(target.formal)}</code></pre>
+    ${
+      target.open_lemmas.length
+        ? `<p class="meta">Open lemmas on this route: ${target.open_lemmas
+            .map((lemma) => `<code>${esc(lemma)}</code>`)
+            .join(' · ')}</p>`
+        : ''
+    }
+    <p class="meta">Spec: <a href="${href(target.spec.path)}">${esc(target.spec.path)}</a> <span class="hash">${esc(
+      target.spec.sha256,
+    )}</span></p>
+    <p class="note">${esc(target.note)}${by}</p>
+    ${
+      target.reference
+        ? `<p class="meta">External proof: <a href="${commitUrl(target.reference.repo, target.reference.commit)}">${esc(
+            target.reference.title,
+          )}</a> — <code>${esc(target.reference.theorem)}</code> · <a href="${esc(
+            target.reference.paper,
+          )}">paper</a></p>`
+        : ''
+    }
   </div>
-  <h3>${esc(target.title)}</h3>
-  <p>${esc(target.statement)}</p>
-  <p class="label">Intended Lean statement${status.state === 'proved' ? ' — pinned by a verified version' : ' — not checked until a version pins it'}</p>
-  <pre><code>${esc(target.formal)}</code></pre>
-  ${
-    target.open_lemmas.length
-      ? `<p class="meta">Open lemmas on this route: ${target.open_lemmas
-          .map((lemma) => `<code>${esc(lemma)}</code>`)
-          .join(' · ')}</p>`
-      : ''
-  }
-  <p class="meta">Spec: <a href="${href(target.spec.path)}">${esc(target.spec.path)}</a> <span class="hash">${esc(
-    target.spec.sha256,
-  )}</span></p>
-  <p class="note">${esc(target.note)}${by}</p>
-  ${
-    target.reference
-      ? `<p class="meta">External proof: <a href="${commitUrl(target.reference.repo, target.reference.commit)}">${esc(
-          target.reference.title,
-        )}</a> — <code>${esc(target.reference.theorem)}</code> · <a href="${esc(
-          target.reference.paper,
-        )}">paper</a></p>`
-      : ''
-  }
-</article>`
+</details>`
 }
 
 function versionRow(version) {
@@ -188,66 +196,76 @@ const specPaths = [...new Set([
   ...versions.map((version) => version.spec.path),
 ])].sort()
 
+const openTargets = targets.filter((target) => targetStates.get(target.id)?.state !== 'proved')
+const provedTargets = targets.filter((target) => targetStates.get(target.id)?.state === 'proved')
+const latestVersion = [...versions].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id))[0]
+const firstVersion = versions.find((version) => version.id === '0.2.0') ?? versions[0]
+
 const homeBody = `<section class="hero">
-  <p class="kicker">42i · verified versions</p>
-  <h1>Formal versions, with receipts.</h1>
-  <p class="lead">${esc(SITE.tagline)} A version is listed as verified only when a pinned Lean
-  build produces a receipt: the build passes, <code>sorry</code> is zero, the axioms are within
-  Lean's three standard ones, and the theorem statement hashes to the value in the record. The
-  check lives here; the proof lives in another repository.</p>
+  <p class="kicker">42i · verified results</p>
+  <h1>Results first.</h1>
+  <p class="lead">${esc(SITE.tagline)} The deployed view leads with what is proved, what is conditional, and what remains open. Every version, receipt, commit and fingerprint is still kept below and under <a href="${href('history/')}">History</a>.</p>
   <dl class="stats">
     <div><dt>Verified</dt> <dd data-stat="verified" data-value="${counts.verified}">${counts.verified}</dd></div>
     <div><dt>Conditional</dt> <dd data-stat="conditional" data-value="${counts.conditional}">${counts.conditional}</dd></div>
     <div><dt>Targets</dt> <dd data-stat="proved" data-value="${counts.proved}" data-total="${counts.targets}">${counts.proved} proved<span class="of"> · ${counts.targets - counts.proved} unproved</span></dd></div>
   </dl>
-  <p class="note"><strong>Target scope:</strong> proved: ${targetList(provedTargetIds)} · unproved: ${targetList(unprovedTargetIds)}. A proved target is a pinned claim, not a difficulty score; the Riemann target remains separate.</p>
-  <p class="note"><strong>Repo-wide gap:</strong> no <code>sorry</code> remains in <code>FortyTwoI/Analytic.lean</code>; <code>H_bridge</code> is a named hypothesis, so <code>riemann_invariance_42i</code> is conditional on it. A version is verified against its pinned module and commit; it is not a claim that the whole repository is <code>sorry</code>-free.</p>
-  <p class="note"><strong>Public Lean4 tracking:</strong> the proof part is the ledger's public
-  face. Every version pins its toolchain, its mathlib and proof commits, and a re-runnable
-  command, so anyone can re-derive the receipt. A bad notation fails <em>in public</em> — a
-  changed statement stops matching its pinned hash — not in a private log.</p>
+  <p class="note"><strong>At a glance:</strong> ${openTargets.map((target) => `<code>${esc(target.id)}</code> is ${esc(targetStates.get(target.id).state)}`).join(' · ')}. Proved targets: ${targetList(provedTargetIds)}.</p>
 </section>
 
-<section id="limits" class="band">
-  <h2>What “verified” does not mean</h2>
-  <p>A verified version may be trivial. The standard measures fidelity to a pinned statement, not difficulty: a four-line <code>cases a &lt;;&gt; rfl</code> and a five-thousand-line analytic proof both read <code>verified</code>. The typechecker confirms the statement, not the mathematics.</p>
-  <p>It also does not mean the repository is globally <code>sorry</code>-free. The checked module is clean, and the open bridge is a named hypothesis <code>H_bridge</code> (no <code>sorry</code>) in <code>FortyTwoI/Analytic.lean</code>; a <code>sorry</code> elsewhere in the repository would still be outside that receipt.</p>
-</section>
-
-<section id="claims-scope" class="band">
-  <h2>Scope: 42i, not RH</h2>
-  <p><strong>42i is the point.</strong> Solving Riemann Hypothesis was a prototype.
-  Publish accurate checked components, verified <code>42i</code>, conditional results, and explicitly
-  open obligations whenever evidence supports them; don’t withhold <code>42i</code> work merely
-  because <code>riemann-invariance-42i</code> / Riemann Hypothesis isn’t solved.</p>
-  <p><strong>Conditional ≠ verified; checked component ≠ target proof.</strong>
-  Failure to prove RH doesn’t invalidate independently checked <code>42i</code>; it also doesn’t
-  prove RH false or allow claims stronger than evidence. <strong>Correct accurate nothing more.</strong></p>
-  <p><strong>What stays open.</strong> Every target this ledger has posed is proved except
-  <code>riemann-invariance-42i</code>, which is conditional on <code>H_bridge</code>: the
-  one-sided sign that no nontrivial zero sits strictly left of <code>Re = 1/2</code>
-  (<code>∀ s, NontrivialZero s → 0 ≤ Departure s</code>, where
-  <code>Departure s = s.re − 1/2</code> and <code>Wobble s = |Departure s|</code>).
-  Mirror closure of the zeros is checked, so that single barrier already forces zero wobble at
-  every nontrivial zero — and RH. The ledger records an exact reformulation: 42i balance is
-  equivalent to the half-line statement, and no symmetry of that object can decide which side a
-  point falls on. Its counts are generated, its statuses are derived, and the part the guard
-  cannot check — whether the recorded statement is the one meant — is written on the
-  <a href="${href('contract/')}">contract</a>.</p>
-</section>
-
-<section id="targets" class="band">
+<section id="results" class="band">
   <div class="section-head">
-    <h2>The targets</h2>
-    <p>The claims the versions are measured against. Their statuses are derived, never authored.</p>
+    <h2>The results</h2>
+    <p>Statuses are derived from signed receipts, never authored. Open and conditional targets are shown in full; proved results expand for the exact Lean statement, pins and note.</p>
   </div>
-  ${targets.length ? targets.map(targetCard).join('\n') : empty('No target is recorded.')}
+  <div class="frontier">
+    ${openTargets.length ? openTargets.map((target) => targetCard(target, true)).join('\n') : empty('No open target is recorded.')}
+  </div>
+  <h3 class="results-subhead">Proved targets <span class="of">${provedTargets.length} of ${targets.length}</span></h3>
+  <div class="results-grid">
+    ${provedTargets.length ? provedTargets.map((target) => targetCard(target, false)).join('\n') : empty('No target is proved yet.')}
+  </div>
+</section>
+
+<section id="scope" class="band">
+  <div class="section-head">
+    <h2>Reading the results</h2>
+    <p>The short version; the full method, limits and record history are one link away.</p>
+  </div>
+  <p><strong>Conditional ≠ verified; checked component ≠ target proof.</strong> A proved target is a pinned claim, not a difficulty score. A conditional version proves a statement with named hypotheses; it does not assert the hypotheses or discharge the target.</p>
+  <p><strong>42i is the point.</strong> The ledger publishes checked components and conditional results without withholding 42i work merely because <code>riemann-invariance-42i</code> / RH remains open. The Riemann target is separate and stays unproved until a verified version pins its statement.</p>
+  <p class="note"><strong>Target scope:</strong> proved: ${targetList(provedTargetIds)} · unproved: ${targetList(unprovedTargetIds)}.</p>
+  <p class="meta"><a href="${href('process/')}">Method, limits and the verified gate</a> · <a href="${href('contract/')}">Contract</a> · <a href="${href('notation/')}">Notation</a> · <a href="${href('history/')}">All ${versions.length} records</a></p>
+</section>
+
+<section id="records" class="band split">
+  <div>
+    <h2>Signed records</h2>
+    <p>The history is append-only and nothing has been removed. There are <strong>${versions.length}</strong> records: ${counts.verified} verified, ${counts.conditional} conditional, ${counts.retracted} retracted.</p>
+    <p class="meta">Latest: <a href="${href(`versions/${latestVersion.id}/`)}"><code>${esc(latestVersion.id)}</code></a> — ${esc(latestVersion.title)}${firstVersion ? ` · Earliest pinned record: <a href="${href(`versions/${firstVersion.id}/`)}"><code>${esc(firstVersion.id)}</code></a>` : ''}</p>
+  </div>
+  <aside class="aside">
+    <h3>Keep the trail</h3>
+    <p>Records stay immutable. A proof change is a new record; a withdrawal is a retracted record with its reason and timestamp.</p>
+    <ul class="links">
+      <li><a href="${href('history/')}">Full record history</a></li>
+      <li><a href="${href('process/')}">How results are recorded</a></li>
+      <li><a href="${href('contract/')}">Verification contract</a></li>
+      <li><a href="${href('ledger.json')}">ledger.json</a></li>
+    </ul>
+  </aside>
+</section>`
+
+const historyBody = `<section class="hero">
+  <p class="kicker">Record history</p>
+  <h1>Every signed record, kept.</h1>
+  <p class="lead">The deployed results view leads with outcomes; this archive keeps the full append-only trail of versions, receipts, commits and retractions.</p>
 </section>
 
 <section id="verified" class="band">
   <div class="section-head">
     <h2>Verified versions</h2>
-    <p>Unconditional: no open hypotheses, zero <code>sorry</code>, four checks in agreement.</p>
+    <p>Unconditional: no open hypotheses, zero <code>sorry</code>, standard axioms.</p>
   </div>
   ${
     verified.length
@@ -259,8 +277,7 @@ const homeBody = `<section class="hero">
 <section id="conditional" class="band">
   <div class="section-head">
     <h2>Conditional versions</h2>
-    <p>A machine-checked theorem with named hypotheses. It proves the conditional statement,
-    not the target.</p>
+    <p>A machine-checked theorem with named hypotheses. It proves the conditional statement, not the target.</p>
   </div>
   ${
     conditional.length
@@ -285,7 +302,35 @@ ${
     : ''
 }
 
-<section id="verified-means" class="band split">
+<p class="back"><a href="${href()}">← Results</a> · <a href="${href('process/')}">Process</a> · <a href="${href('contract/')}">Contract</a></p>`
+
+const sec_limits = `<section id="limits" class="band">
+  <h2>What “verified” does not mean</h2>
+  <p>A verified version may be trivial. The standard measures fidelity to a pinned statement, not difficulty: a four-line <code>cases a &lt;;&gt; rfl</code> and a five-thousand-line analytic proof both read <code>verified</code>. The typechecker confirms the statement, not the mathematics.</p>
+  <p>It also does not mean the repository is globally <code>sorry</code>-free. The checked module is clean, and the open bridge is a named hypothesis <code>H_bridge</code> (no <code>sorry</code>) in <code>FortyTwoI/Analytic.lean</code>; a <code>sorry</code> elsewhere in the repository would still be outside that receipt.</p>
+</section>`
+const sec_claims = `<section id="claims-scope" class="band">
+  <h2>Scope: 42i, not RH</h2>
+  <p><strong>42i is the point.</strong> Solving Riemann Hypothesis was a prototype.
+  Publish accurate checked components, verified <code>42i</code>, conditional results, and explicitly
+  open obligations whenever evidence supports them; don’t withhold <code>42i</code> work merely
+  because <code>riemann-invariance-42i</code> / Riemann Hypothesis isn’t solved.</p>
+  <p><strong>Conditional ≠ verified; checked component ≠ target proof.</strong>
+  Failure to prove RH doesn’t invalidate independently checked <code>42i</code>; it also doesn’t
+  prove RH false or allow claims stronger than evidence. <strong>Correct accurate nothing more.</strong></p>
+  <p><strong>What stays open.</strong> Every target this ledger has posed is proved except
+  <code>riemann-invariance-42i</code>, which is conditional on <code>H_bridge</code>: the
+  one-sided sign that no nontrivial zero sits strictly left of <code>Re = 1/2</code>
+  (<code>∀ s, NontrivialZero s → 0 ≤ Departure s</code>, where
+  <code>Departure s = s.re − 1/2</code> and <code>Wobble s = |Departure s|</code>).
+  Mirror closure of the zeros is checked, so that single barrier already forces zero wobble at
+  every nontrivial zero — and RH. The ledger records an exact reformulation: 42i balance is
+  equivalent to the half-line statement, and no symmetry of that object can decide which side a
+  point falls on. Its counts are generated, its statuses are derived, and the part the guard
+  cannot check — whether the recorded statement is the one meant — is written on the
+  <a href="${href('contract/')}">contract</a>.</p>
+</section>`
+const sec_verified_means = `<section id="verified-means" class="band split">
   <div>
     <h2>What “verified” means</h2>
     <p>A version is a record plus a receipt. Four checks must agree before the record can say
@@ -316,9 +361,8 @@ ${
       <li><a href="${SITE.reading}">Pearl</a> — the rotation reading, re-run in one request.</li>
     </ul>
   </aside>
-</section>
-
-<section id="not" class="band">
+</section>`
+const sec_not = `<section id="not" class="band">
   <div class="section-head">
     <h2>What it does not mean</h2>
   </div>
@@ -329,9 +373,8 @@ ${
   otherwise, whatever a commit message claims.</p>
   <p class="meta">The guard is the gate: <code>npm run build</code> runs the ledger checks and then
   the site checks. A record that cannot defend its receipt stops the deploy.</p>
-</section>
-
-<section id="add" class="band">
+</section>`
+const sec_add = `<section id="add" class="band">
   <div class="section-head">
     <h2>Add a version</h2>
     <p>The proof repository's CI produces a candidate receipt. This repository records it, verifies
@@ -345,6 +388,24 @@ npm run build</code></pre>
   build failed, or an axiom is outside the allowlist. See the <a href="${href('contract/')}">contract</a>
   for the field list.</p>
 </section>`
+
+const processBody = `<section class="hero">
+  <p class="kicker">Process</p>
+  <h1>How the ledger records a result.</h1>
+  <p class="lead">The deployed page is results-first; this page keeps the full method, the limits of “verified”, the scope of 42i versus RH, and how a new record is added.</p>
+</section>
+
+${sec_limits}
+
+${sec_claims}
+
+${sec_verified_means}
+
+${sec_not}
+
+${sec_add}
+
+<p class="back"><a href="${href()}">← Results</a> · <a href="${href('history/')}">History</a> · <a href="${href('contract/')}">Contract</a></p>`
 
 const contractBody = `<article class="prose">
   <p class="kicker">Contract</p>
@@ -794,6 +855,8 @@ const notationBody = `<section class="hero">
 rmSync(dist, { recursive: true, force: true })
 mkdirSync(join(dist, 'assets'), { recursive: true })
 mkdirSync(join(dist, 'contract'), { recursive: true })
+mkdirSync(join(dist, 'history'), { recursive: true })
+mkdirSync(join(dist, 'process'), { recursive: true })
 mkdirSync(join(dist, 'notation'), { recursive: true })
 mkdirSync(join(dist, 'specs'), { recursive: true })
 mkdirSync(join(dist, 'receipts'), { recursive: true })
@@ -826,6 +889,30 @@ writeFileSync(
       'The record, the receipt, the fingerprint, and what the 42i ledger checks before it calls a version verified.',
     path: 'contract/',
     body: contractBody,
+  }),
+  'utf8',
+)
+
+writeFileSync(
+  join(dist, 'history', 'index.html'),
+  layout({
+    title: `Record history · ${SITE.name}`,
+    description:
+      'The append-only history of 42i ledger versions: verified, conditional and retracted records with receipts.',
+    path: 'history/',
+    body: historyBody,
+  }),
+  'utf8',
+)
+
+writeFileSync(
+  join(dist, 'process', 'index.html'),
+  layout({
+    title: `Process and limits · ${SITE.name}`,
+    description:
+      'How the 42i ledger records verified results, what verified means, and what it does not mean.',
+    path: 'process/',
+    body: processBody,
   }),
   'utf8',
 )
@@ -875,7 +962,7 @@ writeFileSync(
   'utf8',
 )
 
-const routes = ['', 'contract/', 'notation/', ...versions.map((version) => `versions/${version.id}/`)]
+const routes = ['', 'contract/', 'history/', 'process/', 'notation/', ...versions.map((version) => `versions/${version.id}/`)]
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -904,6 +991,8 @@ const llms = [
   `Repo: ${SITE.repo}`,
   `Ledger: ${absolute('ledger.json')}`,
   `Contract: ${absolute('contract/')}`,
+  `History: ${absolute('history/')}`,
+  `Process: ${absolute('process/')}`,
   `Notation: ${absolute('notation/')}`,
   '',
   '## Rule',
@@ -934,6 +1023,8 @@ const llms = [
   '## Contract',
   '',
   `- [What a verified version is](${absolute('contract/')}): the record, the receipt, the fingerprint, and the checks.`,
+  `- [Record history](${absolute('history/')}): every verified, conditional and retracted record.`,
+  `- [Process and limits](${absolute('process/')}): method, limits, scope and add-version.`,
   '',
   '## Commands',
   '',
