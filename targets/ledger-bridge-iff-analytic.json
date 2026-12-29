@@ -11,5 +11,5 @@
     "path": "specs/2026-12-05-15aab2a4.md",
     "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
   },
-  "note": "Structural target for the FortyTwoI.CheckLedgerBridge.ledger_bridge_receipt receipt layer; proved marks the axiom line over its 6 checked theorems in this layer, including FortyTwoI.LedgerBridge.H_bridge_iff_analytic, ledger_target_discharged. Conditional: H_bridge stays open. Attribution: 42i's own check layer; no external theorem claimed."
+  "note": "Structural target for the FortyTwoI.CheckLedgerBridge.ledger_bridge_receipt receipt layer; proved marks the axiom line over its 6 checked theorems in this layer, including FortyTwoI.LedgerBridge.H_bridge_iff_analytic, ledger_target_discharged. This structural receipt was conditional on H_bridge; H_bridge is now discharged by the witness bridge (version 0.42.424202612290418). Attribution: 42i's own check layer; the witness provenance is recorded in that version."
 }
