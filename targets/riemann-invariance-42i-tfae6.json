@@ -13,7 +13,7 @@
     "Quot.sound"
   ],
   "openHypotheses": [],
-  "formal": "List.TFAE [∀ (s : ℂ), NontrivialZero s → Wobble_0 s = 0, FortyTwoI.Partition.RhStatement, ∀ (s : ℂ), NontrivialZero s → Wobble_Li s = 1, ∀ (n : ℕ), 0 ≤ (FortyTwoI.WobbleBridge.liCoeffPair n).re, Nonempty FortyTwoIClosure, FortyTwoI.Analytic.H_bridge]",
+  "formal": "List.TFAE [\u2200 (s : \u2102), NontrivialZero s \u2192 Wobble_0 s = 0, FortyTwoI.Partition.RhStatement, \u2200 (s : \u2102), NontrivialZero s \u2192 Wobble_Li s = 1, \u2200 (n : \u2115), 0 \u2264 (FortyTwoI.WobbleBridge.liCoeffPair n).re, Nonempty FortyTwoIClosure, FortyTwoI.Analytic.H_bridge]",
   "formal_sha256": "514a1ffd68bba3aa97b65e3c23a540c979b2a460d382a9411c29ab8f6901c9a5",
   "open_lemmas": [],
   "dependsOn": [
@@ -23,10 +23,10 @@
     "nonempty_fortyTwoIClosure_iff_h_bridge"
   ],
   "equivalences": [
-    "∀ s : ℂ, NontrivialZero s → Wobble_0 s = 0",
+    "\u2200 s : \u2102, NontrivialZero s \u2192 Wobble_0 s = 0",
     "FortyTwoI.Partition.RhStatement",
-    "∀ s : ℂ, NontrivialZero s → Wobble_Li s = 1",
-    "∀ n : ℕ, 0 ≤ (FortyTwoI.WobbleBridge.liCoeffPair n).re",
+    "\u2200 s : \u2102, NontrivialZero s \u2192 Wobble_Li s = 1",
+    "\u2200 n : \u2115, 0 \u2264 (FortyTwoI.WobbleBridge.liCoeffPair n).re",
     "Nonempty FortyTwoIClosure",
     "FortyTwoI.Analytic.H_bridge"
   ],
@@ -45,5 +45,5 @@
     "path": "specs/2026-12-05-15aab2a4.md",
     "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
   },
-  "note": "Unconditional List.TFAE reduction in FortyTwoI/LiWobbleBridge.lean with zero sorry and only standard axioms. Corrected from the submitted record: module is FortyTwoI.LiWobbleBridge (not FortyTwoI.Analytic.LiTail), and the RhStatement-to-H_bridge link uses h_bridge_iff_rhStatement (not h_bridge_iff_zeros_on_line, which targets RiemannZetaZerosOnLine). Retired hypotheses are bypassed on the critical path but remain in legacy modules. Proving any one of the six statements discharges riemann-invariance-42i; none is asserted."
+  "note": "Unconditional List.TFAE reduction in FortyTwoI/LiWobbleBridge.lean with zero sorry and only standard axioms. Corrected from the submitted record: module is FortyTwoI.LiWobbleBridge (not FortyTwoI.Analytic.LiTail), and the RhStatement-to-H_bridge link uses h_bridge_iff_rhStatement (not h_bridge_iff_zeros_on_line, which targets RiemannZetaZerosOnLine). Retired hypotheses are bypassed on the critical path but remain in legacy modules. Proving any one of the six statements discharges riemann-invariance-42i; none is asserted. Update 2026-12-29: the unconditional List.TFAE is recorded as verified version 0.42.424202612290429 (proof commit 8d739e5, lean-42i port branch); its hypotheses list is empty and the check prints only propext, Classical.choice, Quot.sound with zero sorry. The six sides are now also discharged through the witnessed H_bridge in version 0.42.424202612290418."
 }

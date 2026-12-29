@@ -70,9 +70,8 @@ or allow claims stronger than evidence. **Ship correct accurate nothing more.**
 `riemann-invariance-42i` is now proved in the ledger by version
 `0.42.424202612290418` through the source-built upstream witness and the checked bridge
 `h_bridge_iff_zeros_on_line`; the ledger records an exact reformulation, and the witness supplies
-the side the symmetry cannot decide. The six-way equivalence target
-`riemann-invariance-42i-tfae6` remains recorded as conditional because its existing version
-records carry the legacy hypothesis label; its equivalence was already proved unconditionally.
+the side the symmetry cannot decide. The six-way equivalence target `riemann-invariance-42i-tfae6` is recorded as verified by
+version `0.42.424202612290429` (the unconditional `List.TFAE` theorem, no hypotheses).
 Counts are generated, statuses are derived, and the part the guard cannot check — whether the
 recorded statement is the one meant — is written on the contract.
 
