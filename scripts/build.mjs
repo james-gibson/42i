@@ -613,8 +613,8 @@ function versionPage(version) {
   return `<article class="prose version">
   <p class="kicker">Version ${esc(version.id)} · ${esc(version.date)}</p>
   <h1>${esc(version.title)}</h1>
+  ${String(version.checks.command || '').includes('restore-witness.py') ? `<p class="note"><strong>Provenance note:</strong> the upstream witness was built from source by the <code>rh-witness-action</code> runner; this ledger restores that published release artifact and checks the axiom line over its imported declarations rather than recompiling upstream in this build. The immutable record title and summary below retain the upstream-artifact phrase “source-built witness cache.”</p>` : ''}
   <p class="lead">${esc(version.summary)}</p>
-  ${String(version.checks.command || '').includes('restore-witness.py') ? `<p class="meta"><strong>Provenance note:</strong> the witness artifacts were built from source by the witness runner; this ledger restores the published release artifact and checks the axiom line over its imported declarations rather than recompiling upstream in this build.</p>` : ''}
   <p>${badge(version.status)} ${targetLine}</p>
 
   <h2>The theorem</h2>
