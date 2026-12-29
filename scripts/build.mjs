@@ -442,7 +442,8 @@ const contractBody = `<article class="prose">
   number with <code>0</code>, the two-digit year, month and day
   (<code>YYMMDD</code>), and a time of day <code>hhmm</code> on a
   <strong>42-minute clock</strong>: <code>hh</code> counts 42-minute hours
-  (00&ndash;34) and <code>mm</code> the minutes inside one (00&ndash;41). So
+  (00&ndash;34) and <code>mm</code> the minutes inside one (00&ndash;41). The date
+  and time are <strong>UTC</strong>, not local time. So
   <code>0.42.424202612212822</code> is 2026-12-21, 28 hours and 22 minutes after
   midnight in 42-minute hours (19:58 UTC). The id must encode the record's own
   <code>date</code> and <code>checks.built_at</code>; <code>add-version</code>
