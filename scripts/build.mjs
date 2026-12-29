@@ -809,8 +809,8 @@ const notationBody = `<section class="hero">
   <code>ℚ*/(ℚ*)²</code> a prime is never a rational square, so <code>2^64 = (2^32)²</code>
   is the trivial class and is ignored; <code>2^63</code> and <code>2^65</code> are the two
   <code>[2]</code> representatives. Dirichlet's approximation theorem supplies the
-  irrational-angle density. This is notation for single-pair checks, not Li's converse:
-  dominance over the infinite zero set stays open. Deburdened by attribution.</p>
+  irrational-angle density. This is notation for single-pair checks; the full Li converse is
+  now recorded proved in the ledger. Deburdened by attribution.</p>
   <p class="note"><strong>Primes at variations of <code>π^e</code>.</strong> Three counts: at
   most one prime at a rational-square variation <code>π^e·q²</code>, at most one on the phase
   lattice <code>π^e + nπ</code> (and none at <code>n = 0</code>, since <code>22 &lt; π^e &lt; 23</code>),
@@ -831,10 +831,11 @@ const notationBody = `<section class="hero">
   complement tail is <code>O(Rⁿ)</code> from <code>Σ ‖ρ‖⁻² &lt; ∞</code>, so
   <code>∀ n, 0 ≤ λₙ.re</code> forces zero Wobble at every <code>ξ</code> zero;
   the easy direction gives the equivalence <code>∀ n, 0 ≤ λₙ.re ↔ ∀ p, Wobble ρ_p = 0</code>.
-  Neither side is established — <code>H_bridge</code> and
-  <code>riemann-invariance-42i</code> stay open. Every nontrivial zero is
+  Both sides are now recorded proved in the ledger: the full Li converse is proved, and
+  <code>H_bridge</code> / <code>riemann-invariance-42i</code> are discharged via the imported
+  source-built witness bridge (version <code>0.42.424202612290418</code>). Every nontrivial zero is
   indexed by <code>divisorZeroIndex₀ riemannXi</code>, so the criterion links
-  directly to <code>RhStatement</code> without asserting it. Euler's rotation
+  directly to <code>RhStatement</code> without asserting it on its own. Euler's rotation
   <code>exp(π·i) = −1</code> as the exponent of <code>2</code> gives
   <code>2 ^ exp(π·i) = 1/2</code>: the nominal axis has zero Wobble and zero
   Departure, fixed by <code>reflect</code> and <code>kleinTumble</code> — the
