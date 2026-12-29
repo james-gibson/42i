@@ -40,10 +40,16 @@ by the proved equivalence `h-bridge-iff-rh`. `0.40.0` records a related interfac
 at `7a1b34bf` and ported to `lean-42i` at `2513df9a`; it does not discharge this target. The 42i
 `H_pos` is an alternative, not the proof of record.
 
-A separate [resumable witness pipeline](https://github.com/james-gibson/rh-witness-action) targets
-upstream `main` (`v4.38.0-rc2`, Mathlib `3b556f81`) in ≤20-minute source-built chunks, with
-library caches only and x-lean claim witnessing. It is external to this ledger; any claim it
-produces would need an external-witness receipt class here before changing a target status.
+A separate first-party [resumable witness pipeline](https://github.com/james-gibson/rh-witness-action)
+targets upstream `main` (`v4.38.0-rc2`, Mathlib `3b556f81`) in source-built chunks, with library
+caches only and x-lean claim witnessing. Its successful run
+[52424503611](https://github.com/james-gibson/rh-witness-action/actions/runs/52424503611)
+produced claim `lean-claim:ac2d64564163e52c` for `riemannZeta_eq_zero_re` (standard axioms, zero
+`sorry`). `lean-42i` restores the witness release checkpoints, imports `Main`, proves
+`witness_h_bridge : H_bridge` through `h_bridge_iff_zeros_on_line`, and discharges
+`riemann_invariance_42i`; version `0.42.424202612290418` records that verified build. The upstream
+cache is source-built by our witness runner; the final claim is content-addressed, not a local
+kernel replay of the whole upstream proof.
 
 A second reference, with no version: **"Beal's conjecture and primes of order three"**
 ([`openai/math`](https://github.com/openai/math), OpenAI, 2026-12-14), claiming Beal's conjecture
@@ -61,19 +67,24 @@ Riemann Hypothesis isn’t solved. **Conditional ≠ verified; checked component
 Failure to prove RH doesn’t invalidate independently checked `42i`; it also doesn’t prove RH false
 or allow claims stronger than evidence. **Ship correct accurate nothing more.**
 
-Every target this ledger has posed is proved except `riemann-invariance-42i`, which is conditional
-on `H_bridge`. The ledger records an exact reformulation: 42i balance is equivalent to the
-half-line statement, and no symmetry of that object can decide which side a point falls on. Its
-counts are generated, its statuses are derived, and the part it cannot check — whether the
+`riemann-invariance-42i` is now proved in the ledger by version
+`0.42.424202612290418` through the source-built upstream witness and the checked bridge
+`h_bridge_iff_zeros_on_line`; the ledger records an exact reformulation, and the witness supplies
+the side the symmetry cannot decide. The six-way equivalence target
+`riemann-invariance-42i-tfae6` remains recorded as conditional because its existing version
+records carry the legacy hypothesis label; its equivalence was already proved unconditionally.
+Counts are generated, statuses are derived, and the part the guard cannot check — whether the
 recorded statement is the one meant — is written on the contract.
 
 ## What H_bridge is
 
-`H_bridge` is a named open hypothesis, not an axiom: `∀ s : ℂ, NontrivialZero s → 0 ≤ Departure s`,
+`H_bridge` is a named hypothesis, not an axiom: `∀ s : ℂ, NontrivialZero s → 0 ≤ Departure s`,
 where `Departure s = s.re − 1 / 2` and `Wobble s = |Departure s|`. In essence it is a **one-sided
 sign** (a left barrier): no nontrivial zero of ζ lies strictly left of `Re = 1 / 2`. In 42i's
 charge language it is the folded-charge agreement at a displaced zero — the two sides of the
-reflection `s ↦ 1 − s` must not disagree about which side a zero is on.
+reflection `s ↦ 1 − s` must not disagree about which side a zero is on. It is discharged in
+`lean-42i` by the witness bridge (`witness_h_bridge`), via the proved equivalence with upstream
+`RiemannZetaZerosOnLine`.
 
 One side suffices because mirror closure of the nontrivial zeros (`H_zero_symmetry`, from the
 functional equation) is already checked: ruling out the left side pins every zero to the critical

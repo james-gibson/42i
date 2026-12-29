@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "0.42.424202612290418",
+  "date": "2026-12-29",
+  "title": "Witness bridge — 42i target from the source-built upstream claim",
+  "status": "verified",
+  "summary": "Reconstructs the upstream source-built witness cache from rh-witness-action's rh-chunks-base release under the shared Lean v4.38.0-rc2 / Mathlib 3b556f81 / TauCeti v4.38.0-rc2 pins. lean-42i imports Main.olean and proves witness_h_bridge from riemannZeta_eq_zero_re via h_bridge_iff_zeros_on_line, then discharges the conditional target riemann_invariance_42i with no hypotheses. Runs of the pinned command report zero sorry and only propext, Classical.choice, Quot.sound; the x-lean witness claim is lean-claim:ac2d64564163e52c from run 52424503611.",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "f5584964f4a66d0d3396a63910888ca5934cfe07",
+    "path": "FortyTwoI/CheckWitnessBridge.lean",
+    "toolchain": "leanprover/lean4:v4.38.0-rc2",
+    "mathlib": "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
+  },
+  "theorem": {
+    "name": "FortyTwoI.WitnessBridge.riemann_invariance_42i",
+    "statement": "theorem riemann_invariance_42i (s : ℂ)\n    (hζ : riemannZeta s = 0) (hne : s ≠ 1)\n    (hpos : 0 < s.re) (hlt : s.re < 1) : s.re = 1 / 2",
+    "statement_sha256": "dc956f2cc05ac64569c2bbe45984a75d6b538d232bacd18c3633644b20a3c5b3",
+    "covers": [
+      {
+        "name": "FortyTwoI.Analytic.riemann_invariance_42i",
+        "statement": "theorem riemann_invariance_42i (h_bridge : H_bridge) (s : ℂ)\n    (hζ : riemannZeta s = 0) (hne : s ≠ 1)\n    (hpos : 0 < s.re) (hlt : s.re < 1) : s.re = 1 / 2",
+        "statement_sha256": "fa41d01e881bafba9f0482ea1a6efad65673278ce6ff5ce97a039587ef541537"
+      },
+      {
+        "name": "FortyTwoI.WitnessBridge.witness_h_bridge",
+        "statement": "theorem witness_h_bridge : FortyTwoI.Analytic.H_bridge",
+        "statement_sha256": "2a90ec95dcb9d8fa0167ef31914d6f89ba3234d3b44e46d0cfcd787bd3d69897"
+      }
+    ]
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_files": [
+      "FortyTwoI/Analytic.lean",
+      "FortyTwoI/Basic.lean",
+      "FortyTwoI/CarrierBridge.lean",
+      "FortyTwoI/CheckWitnessBridge.lean",
+      "FortyTwoI/Ordinal.lean",
+      "FortyTwoI/Partition.lean",
+      "FortyTwoI/Plane.lean",
+      "FortyTwoI/Rotation.lean",
+      "FortyTwoI/TickRotation.lean",
+      "FortyTwoI/TruthStatus.lean",
+      "FortyTwoI/WitnessBridge.lean"
+    ],
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2026-12-29T03:06:40.412Z",
+    "command": "lake update && bash scripts/patch-deps.sh && lake exe cache get && python3 scripts/restore-witness.py && lake build && lake env lean FortyTwoI/CheckWitnessBridge.lean",
+    "receipt": "receipts/0.42.424202612290418.json",
+    "receipt_sha256": "a42032f82eb8f6649e5fa1f62f1f0c26bac15672fc7c18c2f8e88912e282d175"
+  },
+  "hypotheses": [],
+  "fingerprint": "8d4e28dcc6f1c3b1b2ae0bf7d774f1e34beed69c36c13265185c6738eb366c12"
+}

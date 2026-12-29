@@ -24,7 +24,7 @@ const text = (html) =>
     .replace(/\s+/g, ' ')
     .trim()
 
-function audit(html) {
+function audit(html, ledger) {
   const findings = []
   const hit = (detail) => findings.push(detail)
   const plain = text(html)
@@ -89,7 +89,19 @@ function audit(html) {
   if (!plain.includes('Conditional ≠ verified')) {
     hit('rendered text does not state conditional ≠ verified')
   }
-  if (!/badge-unproved/.test(html)) hit('the target is not rendered as unproved')
+  if (ledger?.targets?.length) {
+    for (const target of ledger.targets) {
+      const start = html.indexOf(`id="target-${target.id}"`)
+      if (start < 0) { hit(`target ${target.id} is not rendered on the home page`); continue }
+      const end = html.indexOf('</details>', start)
+      const block = html.slice(start, end < 0 ? undefined : end)
+      if (!block.includes(`badge-${target.status.state}`)) {
+        hit(`target ${target.id} is not rendered with its derived ${target.status.state} badge`)
+      }
+    }
+  } else if (!/badge-(?:proved|conditional|unproved)/.test(html)) {
+    hit('no target status badge is rendered')
+  }
   if (!/href="\/42i\/contract\/"/.test(html)) hit('the page does not link the contract')
   if (!/href="\/42i\/versions\/0\.2\.0\/"/.test(html)) {
     hit('the conditional 0.2.0 version is not linked')
@@ -120,7 +132,9 @@ if (!existsSync(file)) {
 }
 
 const html = readFileSync(file, 'utf8')
-const findings = audit(html)
+const ledgerPath = join(root, 'ledger.json')
+const ledger = existsSync(ledgerPath) ? JSON.parse(readFileSync(ledgerPath, 'utf8')) : null
+const findings = audit(html, ledger)
 for (const finding of findings) console.log(`  CONTRACT ${finding}`)
 console.log(`\nrendered-contract: ${findings.length} finding(s)`)
 process.exit(findings.length ? 1 : 0)
