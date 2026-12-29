@@ -1,8 +1,29 @@
 {
   "schema": 1,
-  "status": "draft",
-  "date": null,
-  "summary": null,
-  "sources": [],
-  "caveat": null
+  "status": "ready",
+  "date": "2026-04-03",
+  "summary": "The 42i notation predates this ledger by eight months. On 2026-04-03, Claude Code session 85984c52 first built the 42i notation as a score CLI in eleven minutes, then spent a rung-test loop issuing 2,313 responses — 1,417,185 output tokens and 240,786,342 cache-read tokens — before an operator instruction stopped it; v0.2.0 followed. The loop's v0.1.1 had shipped with three tests red. The session and its cost were recovered and registered in local-time (PR #292), and PR #303 records the formal continuation into the ledger and Lean scaffold. This is provenance for the formalism, not a claim about the Riemann theorem; the ledger itself was seeded 2026-12-05. The $92.36 figure in PR #292 is a projection over a declared rate table, not a bill.",
+  "sources": [
+    {
+      "label": "local-time #292 — Record the 42i session: cost and spawned projects",
+      "url": "https://github.com/james-gibson/local-time/pull/292"
+    },
+    {
+      "label": "local-time #293 — Capture the 42i spec and the work the agent discarded",
+      "url": "https://github.com/james-gibson/local-time/pull/293"
+    },
+    {
+      "label": "local-time #294 — Record the public report that describes the 42i loop",
+      "url": "https://github.com/james-gibson/local-time/pull/294"
+    },
+    {
+      "label": "local-time #303 — Record the formal 42i continuation and its attribution",
+      "url": "https://github.com/james-gibson/local-time/pull/303"
+    },
+    {
+      "label": "local-time #309 — Register the 42i notation research tree",
+      "url": "https://github.com/james-gibson/local-time/pull/309"
+    }
+  ],
+  "caveat": "The private April billing thread is not published; the public evidence is the linked local-time pull requests. The $92.36 projection in PR #292 is not a billed amount."
 }

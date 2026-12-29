@@ -21,6 +21,23 @@ That is the honest state until another repository produces a receipt. The first 
 with `add-version`, not written by hand. The live site and `ledger.json` are the current state; this
 section records where the ledger started.
 
+## Before the ledger
+
+The 42i formalism predates this ledger by eight months. On 2026-04-03, Claude Code session
+`85984c52` first built the 42i notation as a score CLI in eleven minutes, then spent a
+rung-test loop issuing 2,313 responses — 1,417,185 output tokens and 240,786,342 cache-read
+tokens — before an operator instruction stopped it; v0.2.0 followed, and the loop's v0.1.1 had
+shipped with three tests red. The session and its cost were recovered and registered in
+[`local-time` PR #292](https://github.com/james-gibson/local-time/pull/292), and
+[PR #303](https://github.com/james-gibson/local-time/pull/303) records the formal continuation
+into this ledger and the Lean scaffold.
+
+This repository is the December 2026 decision to give that formalism a receipt standard: it was
+seeded 2026-12-05 with one unproved target. Provenance for the formalism is not a claim about the
+Riemann theorem; the private April billing thread is not published, the public evidence is the
+linked pull requests, and the $92.36 figure in PR #292 is a projection over a declared rate
+table, not a bill.
+
 ## External proof
 
 RH and GRH are also proved by the **Alpöge–Claude Lean 4 release**:
