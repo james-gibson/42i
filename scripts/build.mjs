@@ -49,6 +49,59 @@ const targetList = (ids) => (ids.length ? ids.map((id) => `<code>${esc(id)}</cod
 const riemannTarget = targets.find((target) => target.id === 'riemann-invariance-42i')
 const riemannStatus = riemannTarget ? targetStates.get(riemannTarget.id) : null
 const riemannProved = riemannStatus?.state === 'proved'
+function loadBeforeLedger() {
+  const path = join(root, 'references', 'before-the-ledger.json')
+  if (!existsSync(path)) return null
+  let data
+  try {
+    data = JSON.parse(readFileSync(path, 'utf8'))
+  } catch (error) {
+    console.error(`before-the-ledger: invalid JSON (${error.message})`)
+    process.exit(1)
+  }
+  if (data.status !== 'ready') return null
+  const errors = []
+  if (data.schema !== 1) errors.push('schema must be 1')
+  if (typeof data.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) errors.push('date must be YYYY-MM-DD')
+  if (typeof data.summary !== 'string' || !data.summary.trim()) errors.push('summary is required')
+  if (!Array.isArray(data.sources) || !data.sources.length) errors.push('at least one source is required')
+  else {
+    data.sources.forEach((source, i) => {
+      if (!source || typeof source.label !== 'string' || !source.label.trim()) errors.push(`sources[${i}].label is required`)
+      if (!source || typeof source.url !== 'string' || !/^https:\/\//.test(source.url)) errors.push(`sources[${i}].url must be https://`)
+    })
+  }
+  if (data.caveat !== null && typeof data.caveat !== 'string') errors.push('caveat must be a string or null')
+  if (errors.length) {
+    console.error('before-the-ledger: refusing to render an incomplete entry')
+    for (const error of errors) console.error(`  ! ${error}`)
+    process.exit(1)
+  }
+  return data
+}
+
+const beforeLedger = loadBeforeLedger()
+const beforeLedgerBody = beforeLedger
+  ? `<section id="before-ledger" class="band">
+  <div class="section-head">
+    <h2>Before the ledger</h2>
+    <p>Dated ${esc(beforeLedger.date)} · the formalism predates this receipt ledger.</p>
+  </div>
+  <p>${esc(beforeLedger.summary)}</p>
+  ${beforeLedger.caveat ? `<p class="note">${esc(beforeLedger.caveat)}</p>` : ''}
+  <p class="meta">Sources: ${beforeLedger.sources
+    .map((source) => `<a href="${esc(source.url)}">${esc(source.label)}</a>`)
+    .join(' · ')}</p>
+</section>`
+  : ''
+const beforeLedgerLlms = beforeLedger
+  ? [
+      `Before the ledger: ${beforeLedger.summary} Dated ${beforeLedger.date}; sources: ${beforeLedger.sources
+        .map((source) => `${source.label} (${source.url})`)
+        .join(', ')}.`,
+    ]
+  : []
+
 const generated = new Date().toISOString()
 
 function badge(state) {
@@ -245,6 +298,8 @@ const homeBody = `<section class="hero">
       : `<p class="note"><strong>Riemann target:</strong> <code>riemann-invariance-42i</code> is ${esc(riemannStatus?.state ?? 'unproved')}; the ledger target remains separate from external references.</p>`
   }
 </section>
+
+${beforeLedgerBody}
 
 <section id="results" class="band">
   <div class="section-head">
@@ -1069,6 +1124,8 @@ const llms = [
   '`sorry_count` is zero, every axiom is within propext / Classical.choice / Quot.sound, the',
   'theorem statement hashes to the pinned value, and the receipt and the record agree. A',
   'conditional version proves a theorem with named hypotheses; it is not a proof of the target.',
+  '',
+  ...beforeLedgerLlms,
   '',
   'The guard checks records and receipts; it cannot re-run Lean, audit mathlib, or know that the',
   'recorded statement is the one meant. A proved target means its pinned statement is proved; it',
