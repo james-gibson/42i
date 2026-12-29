@@ -154,10 +154,34 @@ function targetCard(target, open) {
 </details>`
 }
 
+const isWitnessVersion = (version) =>
+  String(version.checks?.command || '').includes('restore-witness.py')
+
+const displayVersionTitle = (version) =>
+  isWitnessVersion(version)
+    ? version.title.replace(
+        'source-built upstream claim',
+        'published upstream witness (restored from the release artifact)',
+      )
+    : version.title
+
+const displayVersionSummary = (version) =>
+  isWitnessVersion(version)
+    ? version.summary
+        .replace(
+          'Reconstructs the upstream source-built witness cache from',
+          'Restores the published upstream witness cache from',
+        )
+        .replace(
+          "rh-witness-action's rh-chunks-base release under",
+          "rh-witness-action's rh-chunks-base release artifact (built from source by that runner) under",
+        )
+    : version.summary
+
 function versionRow(version) {
   return [
     `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a>`,
-    esc(version.title),
+    esc(displayVersionTitle(version)),
     `<code>${esc(version.theorem.name)}</code>`,
     `<a href="${commitUrl(version.proof.repo, version.proof.commit)}"><code>${esc(
       short(version.proof.commit),
@@ -169,7 +193,7 @@ function versionRow(version) {
 function conditionalRow(version) {
   return [
     `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a>`,
-    esc(version.title),
+    esc(displayVersionTitle(version)),
     version.hypotheses.map((hypothesis) => `<code>${esc(hypothesis)}</code>`).join(' '),
     `<a href="${commitUrl(version.proof.repo, version.proof.commit)}"><code>${esc(
       short(version.proof.commit),
@@ -181,7 +205,7 @@ function conditionalRow(version) {
 function retractedRow(version) {
   return [
     `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a>`,
-    esc(version.title),
+    esc(displayVersionTitle(version)),
     esc(version.reason),
     esc(version.retracted_at.slice(0, 10)),
   ]
@@ -595,6 +619,8 @@ function coversBlock(version) {
 }
 
 function versionPage(version) {
+  const pageTitle = displayVersionTitle(version)
+  const pageSummary = displayVersionSummary(version)
   const target = version.target ? targets.find((candidate) => candidate.id === version.target) : null
   const mathlib = version.proof.mathlib
     ? `<a href="https://github.com/leanprover-community/mathlib4/commit/${esc(version.proof.mathlib)}"><code>${esc(
@@ -613,9 +639,9 @@ function versionPage(version) {
     : ''
   return `<article class="prose version">
   <p class="kicker">Version ${esc(version.id)} · ${esc(version.date)}</p>
-  <h1>${esc(version.title)}</h1>
-  ${String(version.checks.command || '').includes('restore-witness.py') ? `<p class="note"><strong>Provenance note:</strong> the upstream witness was built from source by the <code>rh-witness-action</code> runner; this ledger restores that published release artifact and checks the axiom line over its imported declarations rather than recompiling upstream in this build. The immutable record title and summary below retain the upstream-artifact phrase “source-built witness cache.”</p>` : ''}
-  <p class="lead">${esc(version.summary)}</p>
+  <h1>${esc(pageTitle)}</h1>
+  ${isWitnessVersion(version) ? `<p class="note"><strong>Provenance note:</strong> the upstream witness was built from source by the <code>rh-witness-action</code> runner; this ledger restores that published release artifact and checks the axiom line over its imported declarations rather than recompiling upstream in this build. The displayed title and summary are an amended presentation; the immutable signed record keeps the original fields “source-built upstream claim” / “source-built witness cache” in <a href="${href(`ledger.json`)}">ledger.json</a> and the receipt.</p>` : ''}
+  <p class="lead">${esc(pageSummary)}</p>
   <p>${badge(version.status)} ${targetLine}</p>
 
   <h2>The theorem</h2>
@@ -866,7 +892,7 @@ const notationBody = `<section class="hero">
           ['Version', 'Claim', 'Primitives'],
           ringVersions.map((version) => [
             `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a> ${badge(version.status)}`,
-            esc(version.title),
+            esc(displayVersionTitle(version)),
             (PRIMITIVES[version.id] ?? []).map(primitiveTag).join(' '),
           ]),
         )
@@ -970,8 +996,8 @@ for (const version of versions) {
   writeFileSync(
     join(dist, 'versions', version.id, 'index.html'),
     layout({
-      title: `${version.id} — ${version.title} · ${SITE.name}`,
-      description: version.summary,
+      title: `${version.id} — ${displayVersionTitle(version)} · ${SITE.name}`,
+      description: displayVersionSummary(version),
       path: `versions/${version.id}/`,
       body: versionPage(version),
     }),
@@ -1018,11 +1044,7 @@ const ledger = {
 }
 writeFileSync(join(dist, 'ledger.json'), `${JSON.stringify(ledger, null, 2)}\n`, 'utf8')
 
-const llmsVersionTitle = (version) =>
-  version.title.replace(
-    'source-built upstream claim',
-    'published upstream witness claim restored from the release artifact',
-  )
+const llmsVersionTitle = (version) => displayVersionTitle(version)
 
 const llms = [
   `# ${SITE.title}`,
@@ -1039,7 +1061,7 @@ const llms = [
   '',
   '## Pull quote',
   '',
-  "> Upstream proves the theorem in 818 Lean files and 479,102 lines at commit cd181234705059a5719c24808d66945e79a23cab (`find src -name '*.lean' -print0 | xargs -0 wc -l`). Reviewing the change that uses it does not mean reading that: the bridge that imports the witness and discharges the target is 60 Lean lines, against a 479,102-line dependency. The smaller layer did not replace the proof — it made the review delta readable, with provenance written into the receipt. — 2026-12-29",
+  "> Upstream proves the theorem in 818 Lean files and 479,102 lines at upstream main, commit cd181234705059a5719c24808d66945e79a23cab (`find src -name '*.lean' -print0 | xargs -0 wc -l`). Reviewing the change that uses it does not mean reading that: the bridge that imports the witness and discharges the target is 60 Lean lines, against a 479,102-line dependency. The smaller layer did not replace the proof — it made the review delta readable, with provenance written into the receipt. — 2026-12-29",
   '',
   '## Rule',
   '',
