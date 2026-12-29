@@ -68,7 +68,7 @@ Failure to prove RH doesn’t invalidate independently checked `42i`; it also do
 or allow claims stronger than evidence. **Ship correct accurate nothing more.**
 
 `riemann-invariance-42i` is now proved in the ledger by version
-`0.42.424202612290418` through the source-built upstream witness and the checked bridge
+`0.42.424202612290418` through the published upstream Lean witness (restored from the rh-witness-action release artifact) and the checked bridge
 `h_bridge_iff_zeros_on_line`; the ledger records an exact reformulation, and the witness supplies
 the side the symmetry cannot decide. The six-way equivalence target `riemann-invariance-42i-tfae6` is recorded as verified by
 version `0.42.424202612290429` (the unconditional `List.TFAE` theorem, no hypotheses).
