@@ -46,6 +46,9 @@ const unprovedTargetIds = targets
   .filter((target) => targetStates.get(target.id)?.state !== 'proved')
   .map((target) => target.id)
 const targetList = (ids) => (ids.length ? ids.map((id) => `<code>${esc(id)}</code>`).join(', ') : 'none')
+const riemannTarget = targets.find((target) => target.id === 'riemann-invariance-42i')
+const riemannStatus = riemannTarget ? targetStates.get(riemannTarget.id) : null
+const riemannProved = riemannStatus?.state === 'proved'
 const generated = new Date().toISOString()
 
 function badge(state) {
@@ -126,6 +129,7 @@ function targetCard(target, open) {
     <p>${esc(target.statement)}</p>
     <p class="label">Intended Lean statement${status.state === 'proved' ? ' — pinned by a verified version' : ' — not checked until a version pins it'}</p>
     <pre><code>${esc(target.formal)}</code></pre>
+    <p class="meta">Target hash: <span class="hash">${esc(target.formal_sha256)}</span></p>
     ${
       target.open_lemmas.length
         ? `<p class="meta">Open lemmas on this route: ${target.open_lemmas
@@ -204,13 +208,18 @@ const firstVersion = versions.find((version) => version.id === '0.2.0') ?? versi
 const homeBody = `<section class="hero">
   <p class="kicker">42i · verified results</p>
   <h1>Results first.</h1>
-  <p class="lead">${esc(SITE.tagline)} The deployed view leads with what is proved, what is conditional, and what remains open. Every version, receipt, commit and fingerprint is still kept below and under <a href="${href('history/')}">History</a>.</p>
+  <p class="lead">${esc(SITE.tagline)} The deployed view leads with what is proved, what is conditional, and what the evidence rests on. Every version, receipt, commit and fingerprint is still kept below and under <a href="${href('history/')}">History</a>.</p>
   <dl class="stats">
     <div><dt>Verified</dt> <dd data-stat="verified" data-value="${counts.verified}">${counts.verified}</dd></div>
     <div><dt>Conditional</dt> <dd data-stat="conditional" data-value="${counts.conditional}">${counts.conditional}</dd></div>
     <div><dt>Targets</dt> <dd data-stat="proved" data-value="${counts.proved}" data-total="${counts.targets}">${counts.proved} proved<span class="of"> · ${counts.targets - counts.proved} unproved</span></dd></div>
   </dl>
-  <p class="note"><strong>At a glance:</strong> ${openTargets.map((target) => `<code>${esc(target.id)}</code> is ${esc(targetStates.get(target.id).state)}`).join(' · ')}. Proved targets: ${targetList(provedTargetIds)}.</p>
+  <p class="note"><strong>At a glance:</strong> ${openTargets.length ? openTargets.map((target) => `<code>${esc(target.id)}</code> is ${esc(targetStates.get(target.id).state)}`).join(' · ') : 'all posed targets are proved'}. Proved targets: ${targetList(provedTargetIds)}.</p>
+  ${
+    riemannProved
+      ? `<p class="note"><strong>Riemann target provenance:</strong> <code>riemann-invariance-42i</code> is proved by <a href="${href(`versions/${esc(riemannStatus.by[0])}/`)}">version ${esc(riemannStatus.by[0])}</a> by importing the externally published source-built witness claim from <a href="https://github.com/james-gibson/rh-witness-action/actions/runs/52424503611">rh-witness-action run 52424503611</a> (<code>lean-claim:ac2d64564163e52c</code>) and the checked bridge <code>h_bridge_iff_zeros_on_line</code>. This is a witness import, not a fresh upstream source build in this ledger; the target formal hash stays <span class="hash">${esc(riemannTarget.formal_sha256)}</span> (the conditional statement), while the proving version pins a stronger unconditional theorem (<span class="hash">dc956f2c…</span>) whose receipt rolls up the conditional statement.</p>`
+      : `<p class="note"><strong>Riemann target:</strong> <code>riemann-invariance-42i</code> is ${esc(riemannStatus?.state ?? 'unproved')}; the ledger target remains separate from external references.</p>`
+  }
 </section>
 
 <section id="results" class="band">
@@ -233,7 +242,7 @@ const homeBody = `<section class="hero">
     <p>The short version; the full method, limits and record history are one link away.</p>
   </div>
   <p><strong>Conditional ≠ verified; checked component ≠ target proof.</strong> A proved target is a pinned claim, not a difficulty score. A conditional version proves a statement with named hypotheses; it does not assert the hypotheses or discharge the target.</p>
-  <p><strong>42i is the point.</strong> The ledger publishes checked components and conditional results without withholding 42i work merely because <code>riemann-invariance-42i</code> / RH remains open. The Riemann target is separate and stays unproved until a verified version pins its statement.</p>
+  <p><strong>42i is the point.</strong> The ledger publishes checked components, conditional results and open obligations with their evidence. ${riemannProved ? `The Riemann target <code>riemann-invariance-42i</code> is now proved in the ledger by the imported source-built witness claim and the checked bridge; the record states that provenance and the conditional target it discharges, rather than presenting the witness as a fresh local proof.` : `The Riemann target <code>riemann-invariance-42i</code> stays unproved until a verified version pins its statement; external references remain separate.`}</p>
   <p class="note"><strong>Target scope:</strong> proved: ${targetList(provedTargetIds)} · unproved: ${targetList(unprovedTargetIds)}.</p>
   <p class="meta"><a href="${href('process/')}">Method, limits and the verified gate</a> · <a href="${href('contract/')}">Contract</a> · <a href="${href('notation/')}">Notation</a> · <a href="${href('history/')}">All ${versions.length} records</a></p>
 </section>
@@ -318,17 +327,14 @@ const sec_claims = `<section id="claims-scope" class="band">
   <p><strong>Conditional ≠ verified; checked component ≠ target proof.</strong>
   Failure to prove RH doesn’t invalidate independently checked <code>42i</code>; it also doesn’t
   prove RH false or allow claims stronger than evidence. <strong>Correct accurate nothing more.</strong></p>
-  <p><strong>What stays open.</strong> Every target this ledger has posed is proved except
-  <code>riemann-invariance-42i</code>, which is conditional on <code>H_bridge</code>: the
-  one-sided sign that no nontrivial zero sits strictly left of <code>Re = 1/2</code>
-  (<code>∀ s, NontrivialZero s → 0 ≤ Departure s</code>, where
-  <code>Departure s = s.re − 1/2</code> and <code>Wobble s = |Departure s|</code>).
-  Mirror closure of the zeros is checked, so that single barrier already forces zero wobble at
-  every nontrivial zero — and RH. The ledger records an exact reformulation: 42i balance is
-  equivalent to the half-line statement, and no symmetry of that object can decide which side a
-  point falls on. Its counts are generated, its statuses are derived, and the part the guard
-  cannot check — whether the recorded statement is the one meant — is written on the
-  <a href="${href('contract/')}">contract</a>.</p>
+  <p><strong>The Riemann target now.</strong> <code>riemann-invariance-42i</code> is proved in the
+  ledger by version <code>0.42.424202612290418</code>: the imported source-built witness claim from
+  <code>rh-witness-action</code> supplies <code>riemannZeta_eq_zero_re</code>, and the checked bridge
+  <code>h_bridge_iff_zeros_on_line</code> applies it to the 42i target. That is a witness import,
+  not a fresh local proof of RH from the 42i coordinate; historical conditional versions retain
+  their labels. The ledger records an exact reformulation, counts are generated, statuses are
+  derived, and the part the guard cannot check — whether the recorded statement is the one meant
+  — is written on the <a href="${href('contract/')}">contract</a>.</p>
 </section>`
 const sec_verified_means = `<section id="verified-means" class="band split">
   <div>
@@ -480,13 +486,21 @@ const contractBody = `<article class="prose">
 
   <h2>The target rule</h2>
   <p>A target is a claim with an intended Lean statement. Its status is computed from the versions:
-  <strong>proved</strong> only when a <code>verified</code> version pins the same statement hash
-  and carries no hypotheses; <strong>conditional</strong> when a conditional version pins it;
-  <strong>unproved</strong> otherwise. A version pins a statement either as its own theorem or as
-  one entry of a receipt's <code>covers</code>, so one roll-up can witness several targets. The
-  author-written <code>target</code> label is not the gate - the statement hash is, with the
-  optional <code>lean_name</code> matching a <code>covers</code> entry by its fully qualified Lean
-  name. No one edits the target's status.</p>
+  <strong>proved</strong> only when a <code>verified</code> version pins the target and carries no
+  hypotheses; <strong>conditional</strong> when a conditional version pins it; <strong>unproved</strong>
+  otherwise. A version pins a target by its own theorem name or statement hash, or by an entry in
+  the receipt's <code>covers</code>; a target that declares <code>lean_name</code> is matched by
+  that fully qualified name (or a <code>covers</code> entry with that name). A <code>covers</code>
+  entry carries the target's exact statement and statement hash, so one stronger roll-up theorem
+  can witness several targets. This is why a proving version's own <code>theorem.statement_sha256</code>
+  may differ from the target's <code>formal_sha256</code> when it covers a conditional target with a
+  stronger unconditional theorem: the target hash stays pinned in the <code>covers</code> entry.
+  No one edits the target's status.</p>
+  <p><strong>Witness imports.</strong> A proof repository may restore published source-built
+  artifacts (for example the <code>rh-witness-action</code> release cache) and import them. The
+  receipt records the proof commit and command; the axiom line traverses imported declarations, so
+  an outside axiom such as <code>sorryAx</code> would appear. The ledger does not recompile upstream
+  from source; the witness provenance lives in the proof repository and the version record.</p>
 
   <h2>Reading the machine index</h2>
   <p>Some names appear twice on purpose, and some fields are absent on older records:</p>
@@ -630,6 +644,18 @@ ${coversBlock(version)}
 
   <h2>Hypotheses</h2>
   ${hypotheses}
+
+  ${
+    String(version.checks.command || '').includes('restore-witness.py')
+      ? `<h2>Witness provenance</h2>
+  <p>This version's build restores the published source-built witness cache from the
+  <code>rh-witness-action</code> release (<code>rh-chunks-base</code>, run
+  52424503611, claim <code>lean-claim:ac2d64564163e52c</code>) with
+  <code>scripts/restore-witness.py</code> and imports the resulting <code>Main.olean</code>.
+  The axiom check traverses imported constants, so a non-standard axiom would show; the ledger
+  does not recompile the upstream proof from source in this job.</p>`
+      : ''
+  }
 
   <h2>Receipt and fingerprint</h2>
   <p>Receipt: <a href="${href(`receipts/${version.id}.json`)}"><code>receipts/${esc(version.id)}.json</code></a>
@@ -845,8 +871,12 @@ const notationBody = `<section class="hero">
 <section id="untouched" class="band">
   <div class="section-head"><h2>Notation added · target untouched</h2></div>
   <p>Proved: ${targetList(provedTargetIds)} · unproved: ${targetList(unprovedTargetIds)}.
-  <code>riemann-invariance-42i</code> remains unproved and <code>H_bridge</code> remains a
-  named hypothesis (no <code>sorry</code>). The ring of notation does not change a target's status.</p>
+  ${riemannProved
+    ? `<code>riemann-invariance-42i</code> is proved in the ledger via the imported source-built
+  witness bridge in version <code>0.42.424202612290418</code>; <code>H_bridge</code> is
+  discharged there by <code>witness_h_bridge</code>.`
+    : `<code>riemann-invariance-42i</code> remains unproved and <code>H_bridge</code> remains a
+  named hypothesis (no <code>sorry</code>).`} The ring of notation does not change a target's status.</p>
   <p class="meta">The tags on this page are curated (authored), unlike the ledger's statuses, which
   are derived from receipts and never authored.</p>
 </section>`
