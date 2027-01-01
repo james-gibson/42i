@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701010810",
+  "date": "2027-01-01",
+  "title": "Grh Of Left Barrier",
+  "summary": "42i socket: one-sided barrier forces the critical line",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "82fed75936883830703515daffabb7c855a7bc41",
+    "path": "FortyTwoI/LanglandsCarrier.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.LanglandsCarrier.grh_of_left_barrier",
+    "statement": "theorem grh_of_left_barrier (F : CompletedLFunction)\n    (hb : ∀ s : ℂ, ZeroSet F s → 1 / 2 ≤ s.re)\n    {s : ℂ} (hs : ZeroSet F s) : s.re = 1 / 2",
+    "statement_sha256": "a96a28f6fc00d5650340d205273f10a181c292ebbdf9df4782f96d6ea1be14ad"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions/runs/53095110418",
+    "built_at": "2027-01-01T05:46:00.402Z",
+    "command": "lake env lean publish-out/check-grh-of-left-barrier.lean  # #check FortyTwoI.LanglandsCarrier.grh_of_left_barrier; #print axioms FortyTwoI.LanglandsCarrier.grh_of_left_barrier"
+  },
+  "target": "grh-of-left-barrier"
+}

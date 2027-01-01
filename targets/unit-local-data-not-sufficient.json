@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "unit-local-data-not-sufficient",
+ "title": "Unit Local Data Not Sufficient",
+ "statement": "unit local Ramanujan data + FE does not imply the barrier",
+ "lean_name": "FortyTwoI.LanglandsBridgeObstruction.unit_local_data_not_sufficient",
+ "formal": "theorem unit_local_data_not_sufficient :\n    \u2203 F : CompletedLFunction, \u2203 s : \u2102,\n      ZeroSet F s \u2227 \u2016Complex.exp (-s)\u2016 = 1 \u2227 s.re \u2260 1 / 2",
+ "formal_sha256": "d1f15f1008acd9d58615dc1537f7c2c00ac1bbdd9498a8478b80a80f8b4540a1",
+ "open_lemmas": [],
+ "spec": {
+  "path": "specs/2026-12-05-15aab2a4.md",
+  "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+ },
+ "note": "Additive checked component from the gln decomposition; no existing target or statement hash changed."
+}

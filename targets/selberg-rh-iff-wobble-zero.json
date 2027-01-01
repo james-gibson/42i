@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "selberg-rh-iff-wobble-zero",
+ "title": "Selberg Rh Iff Wobble Zero",
+ "statement": "extracted Selberg GRH statement in 42i zero-wobble coordinate",
+ "lean_name": "ChallengeParts.Selberg42i.selbergRH_iff_wobble_zero",
+ "formal": "theorem selbergRH_iff_wobble_zero (F : Selberg) :\n    Selberg.RiemannHypothesis F \u2194\n      (\u2200 s : \u2102, F.entire s = 0 \u2192 SelbergTrivialZero F s \u2228 Wobble s = 0)",
+ "formal_sha256": "abbaf8a722fbf3ca0ec5ca9ac30fe0111f73a7ad7e8ee64a65d8848ae7000a9d",
+ "open_lemmas": [],
+ "spec": {
+  "path": "specs/2026-12-05-15aab2a4.md",
+  "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+ },
+ "note": "Additive checked component from the gln decomposition; no existing target or statement hash changed."
+}

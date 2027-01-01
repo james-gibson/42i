@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "local-ramanujan-grh-false",
+ "title": "Local Ramanujan Grh False",
+ "statement": "zero-sorry negative control refuting a false challenge statement",
+ "lean_name": "ChallengeParts.NegativeControl.localRamanujanGRH_false",
+ "formal": "theorem localRamanujanGRH_false : \u00ac LocalRamanujanGRH",
+ "formal_sha256": "317f29f1f911f22e571dfde133bde3339645034fc157eb93cbb114acee7eda1a",
+ "open_lemmas": [],
+ "spec": {
+  "path": "specs/2026-12-05-15aab2a4.md",
+  "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+ },
+ "note": "Additive checked component from the gln decomposition; no existing target or statement hash changed."
+}

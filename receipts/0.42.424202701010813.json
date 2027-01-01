@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701010813",
+  "date": "2027-01-01",
+  "title": "Selberg Rh Iff Wobble Zero",
+  "summary": "extracted Selberg GRH statement in 42i zero-wobble coordinate",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "0b93d8f7fdeb2062df66632c20a2465c2a5b46a7",
+    "path": "ChallengeParts/Selberg42i.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "ChallengeParts.Selberg42i.selbergRH_iff_wobble_zero",
+    "statement": "theorem selbergRH_iff_wobble_zero (F : Selberg) :\n    Selberg.RiemannHypothesis F ↔\n      (∀ s : ℂ, F.entire s = 0 → SelbergTrivialZero F s ∨ Wobble s = 0)",
+    "statement_sha256": "abbaf8a722fbf3ca0ec5ca9ac30fe0111f73a7ad7e8ee64a65d8848ae7000a9d"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions/runs/53095110418",
+    "built_at": "2027-01-01T05:49:00.103Z",
+    "command": "lake env lean publish-out/check-selberg-rh-iff-wobble-zero.lean  # #check ChallengeParts.Selberg42i.selbergRH_iff_wobble_zero; #print axioms ChallengeParts.Selberg42i.selbergRH_iff_wobble_zero"
+  },
+  "target": "selberg-rh-iff-wobble-zero"
+}

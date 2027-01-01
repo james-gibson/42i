@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701010811",
+  "date": "2027-01-01",
+  "title": "Unit Local Data Not Sufficient",
+  "summary": "unit local Ramanujan data + FE does not imply the barrier",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "82fed75936883830703515daffabb7c855a7bc41",
+    "path": "FortyTwoI/LanglandsBridgeObstruction.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.LanglandsBridgeObstruction.unit_local_data_not_sufficient",
+    "statement": "theorem unit_local_data_not_sufficient :\n    ∃ F : CompletedLFunction, ∃ s : ℂ,\n      ZeroSet F s ∧ ‖Complex.exp (-s)‖ = 1 ∧ s.re ≠ 1 / 2",
+    "statement_sha256": "d1f15f1008acd9d58615dc1537f7c2c00ac1bbdd9498a8478b80a80f8b4540a1"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions/runs/53095110418",
+    "built_at": "2027-01-01T05:47:00.360Z",
+    "command": "lake env lean publish-out/check-unit-local-data-not-sufficient.lean  # #check FortyTwoI.LanglandsBridgeObstruction.unit_local_data_not_sufficient; #print axioms FortyTwoI.LanglandsBridgeObstruction.unit_local_data_not_sufficient",
+    "receipt": "receipts/0.42.424202701010811.json",
+    "receipt_sha256": "a02ca49164e52e85dfd1ff0a09a18ae2d77e318984527b267129d1350cabea8f"
+  },
+  "target": "unit-local-data-not-sufficient",
+  "fingerprint": "bfad173b278cdd21c7d45a10b0629c83b3056a2beb01e347a12ea010038288d5"
+}

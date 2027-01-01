@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "challenge-rh-eq-mathlib",
+ "title": "Challenge Rh Eq Mathlib",
+ "statement": "statement identity across Mathlib pins (rfl)",
+ "lean_name": "FortyTwoI.ChallengeStatement.challengeRH_eq_mathlib",
+ "formal": "theorem challengeRH_eq_mathlib : ChallengeRiemannHypothesis = RiemannHypothesis",
+ "formal_sha256": "f36cb445a0315efa79df76d77f8a78223d8bbbd07b7447996b5ae824b30ae617",
+ "open_lemmas": [],
+ "spec": {
+  "path": "specs/2026-12-05-15aab2a4.md",
+  "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+ },
+ "note": "Additive checked component from the gln decomposition; no existing target or statement hash changed."
+}

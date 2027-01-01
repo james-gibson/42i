@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "gal-anti-reversed-sorry",
+ "title": "Gal Anti Reversed Sorry",
+ "statement": "first reversed Challenge.lean sorry proved outside it",
+ "lean_name": "CharactersWithLocalConditions.Gal_anti",
+ "formal": "lemma Gal_anti {k k' : Fld} (h : k \u2264 k') : Gal k' \u2264 Gal k",
+ "formal_sha256": "5dadc666498acdad5dd9f2900f181af6fa3c4768c1f646e8125e8fb977f4f0f3",
+ "open_lemmas": [],
+ "spec": {
+  "path": "specs/2026-12-05-15aab2a4.md",
+  "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+ },
+ "note": "Additive checked component from the gln decomposition; no existing target or statement hash changed."
+}

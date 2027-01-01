@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "grh-of-left-barrier",
+ "title": "Grh Of Left Barrier",
+ "statement": "42i socket: one-sided barrier forces the critical line",
+ "lean_name": "FortyTwoI.LanglandsCarrier.grh_of_left_barrier",
+ "formal": "theorem grh_of_left_barrier (F : CompletedLFunction)\n    (hb : \u2200 s : \u2102, ZeroSet F s \u2192 1 / 2 \u2264 s.re)\n    {s : \u2102} (hs : ZeroSet F s) : s.re = 1 / 2",
+ "formal_sha256": "a96a28f6fc00d5650340d205273f10a181c292ebbdf9df4782f96d6ea1be14ad",
+ "open_lemmas": [],
+ "spec": {
+  "path": "specs/2026-12-05-15aab2a4.md",
+  "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+ },
+ "note": "Additive checked component from the gln decomposition; no existing target or statement hash changed."
+}

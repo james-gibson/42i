@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701010828",
+  "date": "2027-01-01",
+  "title": "Gal Anti Reversed Sorry",
+  "summary": "first reversed Challenge.lean sorry proved outside it",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "0b93d8f7fdeb2062df66632c20a2465c2a5b46a7",
+    "path": "ChallengeParts/Sorries/GalAnti.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "CharactersWithLocalConditions.Gal_anti",
+    "statement": "lemma Gal_anti {k k' : Fld} (h : k ≤ k') : Gal k' ≤ Gal k",
+    "statement_sha256": "5dadc666498acdad5dd9f2900f181af6fa3c4768c1f646e8125e8fb977f4f0f3"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions/runs/53096873584",
+    "built_at": "2027-01-01T06:04:00.007Z",
+    "command": "lake env lean publish-out/check-gal-anti-reversed-sorry.lean  # #check CharactersWithLocalConditions.Gal_anti; #print axioms CharactersWithLocalConditions.Gal_anti",
+    "receipt": "receipts/0.42.424202701010828.json",
+    "receipt_sha256": "f4adb3b8dc1bc66a0a95fbc84ab0fe32f2a81b4a1e6ba3b788d3a428ef0ebd84"
+  },
+  "target": "gal-anti-reversed-sorry",
+  "fingerprint": "1d634cbe0d31ac22aba2a15f972259554aa65458270ec21cce50443386f44cb1"
+}
