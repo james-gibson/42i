@@ -48,7 +48,7 @@
   },
   "statement_scope": "checked Lean statement about 42i's own finite spacing model; no theorem about nuclear spectra, and no shadow-to-floor lift result transferred",
   "status": "verified",
-  "summary": "Shape witness (42i's own finite/coordinate definitions; NOT a theorem about the external domain): Shape witness (42i's own finite/coordinate definitions; NOT a theorem about the external domain): Shape witness (42i's own finite/coordinate definitions; NOT a theorem about the external domain): Structural match: two normalised spectra share one shadow with different floors, so no value-respecting lift from shadow to floor exists. Break: 42i avoids collisions by a lattice with hard floor 4 and a firing guard, while level repulsion has no uniform gap, so the mechanisms are negations.",
+  "summary": "Shape witness (42i's own finite/coordinate definitions; NOT a theorem about the external domain): Structural match: two normalised spectra share one shadow with different floors, so no value-respecting lift from shadow to floor exists. Break: 42i avoids collisions by a lattice with hard floor 4 and a firing guard, while level repulsion has no uniform gap, so the mechanisms are negations.",
   "theorem": {
     "name": "FortyTwoI.Lab.LevelRepulsion.no_lift",
     "statement": "∀ (f : List FortyTwoI.Lab.LevelRepulsion.GapV → ℕ), (∀ (x y : List FortyTwoI.Lab.LevelRepulsion.GapV), FortyTwoI.Lab.LevelRepulsion.allValuesEq x y = true → f x = f y) → f (FortyTwoI.Lab.LevelRepulsion.normSpacings [0, 2, 4]) = 2 → f (FortyTwoI.Lab.LevelRepulsion.normSpacings [0, 5, 10]) = 5 → False",
