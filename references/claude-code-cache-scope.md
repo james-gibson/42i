@@ -701,6 +701,44 @@ exact-request transcripts, `/cost` miss causes and `promptCache` miss reasons ar
 retrospective proof that the bytes were the thing to pin all along: the lab's
 "immutable pinned statement + falsifier" rule generalized to API requests.
 
+## SEC S-1/A-1 primary-source check (disclosure wording)
+
+Checked `https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm`
+(14.3 MB; ~1.59M plain-text characters). Findings relevant to "between two and three":
+
+- **"Prompt Caching" appears once in the entire filing**, in the product/capability
+  description: *"Large, reused prompt components can be cached for up to one hour,
+  reducing cost by up to approximately 97% and latency by approximately 60% for long
+  prompts, compared with processing the same requests without caching."* It is a
+  selling point, not a risk or measurement disclosure.
+- **"Run-Rate Revenue" is defined verbatim as Zitron reported**: trailing 28-day
+  consumption-based fees × 13 plus monthly subscription fees × 12, derived from
+  customer usage and active subscriptions.
+- **The risk factor (p. 69) explicitly caveats the metric**: *"Run-Rate Revenue is not
+  a substitute for revenue prepared in accordance with GAAP or a forecast of revenue"*;
+  it is based on internal systems with *"inherent limitations in measurement"*, annualizes
+  a short period so *"may differ significantly"* from recognized revenue, *"is not
+  indicative of historical revenue and may not be indicative of our revenue for any
+  future period"*, and includes amounts from customers later found in violation of usage
+  policy whose revenue would not recur. Recent growth is attributed to *"rapid initial
+  customer adoption and expansion often characteristic of an early-adoption period… that
+  may not be sustainable."*
+- **No disclosure** of the Mar 26–Apr 10 cache-miss bug, the 1h→5m TTL experiment, or
+  harness/API-induced prefix invalidation as a driver or confound of Run-Rate Revenue.
+  "Degradation" appears 7 times, all in general model/data/training or competitive risk
+  context, not tied to the April post-mortem.
+
+**Verdict on the user's "between two and three":** the S-1 formally caveats the
+run-rate metric and reports GAAP recognized revenue (Q1 $4.73B → Q2 $11.56B), so the
+*amounts* and the *formula* are not false facts. The gap is **attribution**: the
+narrative attributes recent run-rate growth to early-adoption demand without
+disclosing the known cache-burn confound, while caching is presented only as a
+97%-savings feature. Whether that omission crosses a materiality threshold requires
+an estimate of bug-attributable token volume in the relevant 28-day windows — not
+available from public aggregates. The delayed ratchet (Mar 26 bug → Apr 10 fix →
+Apr 23 post-mortem, with the $19B and $30B disclosures both inside the un-ratcheted
+window) is the provenance fact that makes the confound non-trivial to exclude.
+
 ## Next checks if pursuing this further
 
 1. Obtain the raw `85984c52-b7b3-4215-9974-398d7b6dc29c.jsonl` and compare each
