@@ -804,7 +804,8 @@ function versionPage(version) {
     version.matches || version.breaks
       ? `<p class="note"><strong>Structural match:</strong> ${esc(version.matches ?? '—')}</p>
   <p class="note"><strong>Where it breaks:</strong> ${esc(version.breaks ?? '—')}</p>
-  <p class="meta">Correspondence receipts are checked Lean statements about structural analogies; analytic obligations remain in the analytic-verified track.</p>`
+  ${version.statement_scope ? `<p class="note"><strong>Statement scope:</strong> ${esc(version.statement_scope)}</p>` : ''}
+  <p class="meta">This receipt checks a Lean statement about 42i's own shape definitions; the structural match and the break are editorial, not certified by the receipt. No external theorem is claimed or transferred. Analytic obligations remain in the analytic-verified track.</p>`
       : ''
   }
 
@@ -1215,15 +1216,17 @@ writeFileSync(join(dist, 'ledger.json'), `${JSON.stringify(ledger, null, 2)}\n`,
 const correspondencesFile = {
   schema: 1,
   generated,
-  note: 'Cross-domain structural correspondences from lean-42i-lab. Each receipt is checked Lean; analytic obligations stay in the analytic-verified track.',
+  note: 'Cross-domain structural correspondences from the public lean-42i spec. Each receipt checks a Lean statement about 42i own shape definitions; matches and breaks are editorial, not transferred proofs. Analytic obligations stay in the analytic-verified track.',
   entries: correspondence.map((version) => ({
     id: version.id,
     version: href(`versions/${version.id}/`),
     route: version.route,
     theorem: version.theorem.name,
+    statement: version.theorem.statement,
     statement_sha256: version.theorem.statement_sha256,
     matches: version.matches ?? null,
     breaks: version.breaks ?? null,
+    statement_scope: version.statement_scope ?? null,
   })),
 }
 writeFileSync(join(dist, 'correspondences.json'), `${JSON.stringify(correspondencesFile, null, 2)}\n`, 'utf8')

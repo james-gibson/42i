@@ -1,57 +1,58 @@
 {
-  "schema": 1,
-  "id": "0.42.424202701020122",
-  "date": "2027-01-02",
-  "title": "Correspondence: the zero slot is type-dependent",
-  "summary": "Structural match: four theories share the four vocabulary slots (bottom, sign, falsifier, phase). Break: the zero slot changes type from Set N to SignedZero to C to a FlowField with a nonzero point, so the RH point-zero is not the null and the NS value is not null.",
-  "status": "verified",
-  "spec": {
-    "path": "specs/2026-12-05-15aab2a4.md",
-    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
-  },
-  "proof": {
-    "repo": "https://github.com/james-gibson/lean-42i-lab",
-    "commit": "1e3075a80cb93ecb86cebac7673c489ec72ada2f",
-    "path": "FortyTwoI/CheckZeroTypes.lean",
-    "toolchain": "leanprover/lean4:v4.36.0",
-    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-  },
-  "theorem": {
-    "name": "FortyTwoI.Lab.ZeroTypes.zeros_live_in_types",
-    "statement": "FortyTwoI.Lab.ZeroTypes.setZero = ∅ ∧\n    FortyTwoI.Lab.ZeroTypes.carrierZero.sign = 1 ∧ FortyTwoI.Lab.ZeroTypes.pointZero = 0",
-    "statement_sha256": "ff65ff1d601a8167304582404c88762684af884c0c6b868f155a025d2141040c"
-  },
-  "hypotheses": [],
+  "breaks": "the zero slot is type-local: Set N, SignedZero, C point, and FlowField; NS value is not null",
+  "bundle": [
+    "FortyTwoI.Lab.ZeroTypes.zeros_live_in_types",
+    "FortyTwoI.Lab.ZeroTypes.navier_stokes_not_null"
+  ],
   "checks": {
-    "build": "pass",
-    "sorry_scope": "import-closure",
-    "sorry_count": 0,
-    "repo_sorry_count": 0,
-    "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "allowed_axioms": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
-    "built_at": "2027-01-02T01:04:00.196Z",
-    "command": "lake env lean publish-out/check-zero-types.lean  # #check FortyTwoI.Lab.ZeroTypes.zeros_live_in_types; #print axioms FortyTwoI.Lab.ZeroTypes.zeros_live_in_types",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "build": "pass",
+    "built_at": "2027-01-02T08:53:21.257Z",
+    "command": "lake env lean FortyTwoI/CheckZeroTypes.lean  # #check @FortyTwoI.Lab.ZeroTypes.zeros_live_in_types; #print axioms FortyTwoI.Lab.ZeroTypes.zeros_live_in_types",
     "receipt": "receipts/0.42.424202701020122.json",
-    "receipt_sha256": "8ac083778a1d2b19d1687e90e432d18dd10f59b32fa17e73db398567eb0b104c"
+    "receipt_sha256": "4cb1fec78ca8966fc6e9858764bce1c048e05965ec64c3e461ebcfbdce8035c7",
+    "repo_sorry_count": 0,
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "sorry_count": 0,
+    "sorry_scope": "import-closure"
   },
-  "track": "correspondence",
-  "phase": "3",
-  "milestone": "lab-port-phase-3",
-  "route": "exp/zero-types",
-  "bundle": [
-    "FortyTwoI.Lab.ZeroTypes.zeros_live_in_types",
-    "FortyTwoI.Lab.ZeroTypes.navier_stokes_not_null"
-  ],
+  "date": "2027-01-02",
+  "fingerprint": "2bbf40e1ca372b36821076f7958aca1eac292a7247bcf286146eb285a615818b",
+  "hypotheses": [],
+  "id": "0.42.424202701020122",
   "matches": "a shared four-slot vocabulary (bottom, sign, falsifier, phase) across the theories",
-  "breaks": "the zero slot is type-local: Set N, SignedZero, C point, and FlowField; NS value is not null",
-  "fingerprint": "d520ad8fed36a97784ec519b02338eb1227228472258c2ea6bb53c5070dd91c9"
+  "milestone": "lab-port-phase-3",
+  "phase": "3",
+  "proof": {
+    "commit": "3d56a8773e8cff0210bd4b71ffaea67781c2b6f3",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "path": "FortyTwoI/CheckZeroTypes.lean",
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "route": "exp/zero-types",
+  "schema": 1,
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "statement_scope": "checked Lean statement about custom 42i zero constants; no claim about RH zeros or Navier-Stokes values",
+  "status": "verified",
+  "summary": "Shape witness (42i's own finite/coordinate definitions; NOT a theorem about the external domain): Structural match: four theories share the four vocabulary slots (bottom, sign, falsifier, phase). Break: the zero slot changes type from Set N to SignedZero to C to a FlowField with a nonzero point, so the RH point-zero is not the null and the NS value is not null.",
+  "theorem": {
+    "name": "FortyTwoI.Lab.ZeroTypes.zeros_live_in_types",
+    "statement": "FortyTwoI.Lab.ZeroTypes.setZero = ∅ ∧ FortyTwoI.Lab.ZeroTypes.carrierZero.sign = 1 ∧ FortyTwoI.Lab.ZeroTypes.pointZero = 0",
+    "statement_sha256": "c8659474432acc3a36af4f39138563d6adb177843959e038dbd206bae6764446"
+  },
+  "title": "Correspondence: the zero slot is type-dependent",
+  "track": "correspondence"
 }

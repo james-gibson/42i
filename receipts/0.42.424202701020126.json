@@ -1,49 +1,5 @@
 {
-  "schema": 1,
-  "id": "0.42.424202701020126",
-  "date": "2027-01-02",
-  "title": "Correspondence: shared shadow, opposite collision mechanisms",
-  "summary": "Structural match: two normalised spectra share one shadow with different floors, so no value-respecting lift from shadow to floor exists. Break: 42i avoids collisions by a lattice with hard floor 4 and a firing guard, while level repulsion has no uniform gap, so the mechanisms are negations.",
-  "status": "verified",
-  "spec": {
-    "path": "specs/2026-12-05-15aab2a4.md",
-    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
-  },
-  "proof": {
-    "repo": "https://github.com/james-gibson/lean-42i-lab",
-    "commit": "12d48260a3ead44ebde95ad897351a8203969a2d",
-    "path": "FortyTwoI/CheckLevelRepulsion.lean",
-    "toolchain": "leanprover/lean4:v4.36.0",
-    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-  },
-  "theorem": {
-    "name": "FortyTwoI.Lab.LevelRepulsion.no_lift",
-    "statement": "False",
-    "statement_sha256": "7fc755fadc1b31a6696b8ed57c69d2bfc37f5457735c8fcfae31fcbd7bba97d5"
-  },
-  "hypotheses": [],
-  "checks": {
-    "build": "pass",
-    "sorry_scope": "import-closure",
-    "sorry_count": 0,
-    "repo_sorry_count": 0,
-    "axioms": [
-      "Quot.sound",
-      "propext"
-    ],
-    "allowed_axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
-    "built_at": "2027-01-02T01:08:00.042Z",
-    "command": "lake env lean publish-out/check-level-repulsion.lean  # #check FortyTwoI.Lab.LevelRepulsion.no_lift; #print axioms FortyTwoI.Lab.LevelRepulsion.no_lift"
-  },
-  "track": "correspondence",
-  "phase": "3",
-  "milestone": "lab-port-phase-3",
-  "route": "exp/level-repulsion",
+  "breaks": "42i has a hard lattice floor and a witnessed collision; repulsion has no uniform gap and its guard polarity flips",
   "bundle": [
     "FortyTwoI.Lab.LevelRepulsion.collision_at_the_floor",
     "FortyTwoI.Lab.LevelRepulsion.no_lift",
@@ -52,6 +8,52 @@
     "FortyTwoI.Lab.LevelRepulsion.guard_fires",
     "FortyTwoI.Lab.LevelRepulsion.no_uniform_gap"
   ],
+  "checks": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "build": "pass",
+    "built_at": "2027-01-02T08:53:21.257Z",
+    "command": "lake env lean FortyTwoI/CheckLevelRepulsion.lean  # #check @FortyTwoI.Lab.LevelRepulsion.no_lift; #print axioms FortyTwoI.Lab.LevelRepulsion.no_lift",
+    "repo_sorry_count": 0,
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "sorry_count": 0,
+    "sorry_scope": "import-closure"
+  },
+  "date": "2027-01-02",
+  "hypotheses": [],
+  "id": "0.42.424202701020126",
   "matches": "one normalised spacing shadow with two distinct floors and no shadow-to-floor lift",
-  "breaks": "42i has a hard lattice floor and a witnessed collision; repulsion has no uniform gap and its guard polarity flips"
+  "milestone": "lab-port-phase-3",
+  "phase": "3",
+  "proof": {
+    "commit": "3d56a8773e8cff0210bd4b71ffaea67781c2b6f3",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "path": "FortyTwoI/CheckLevelRepulsion.lean",
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "route": "exp/level-repulsion",
+  "schema": 1,
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "statement_scope": "checked Lean statement about 42i's own finite spacing model; no theorem about nuclear spectra, and no shadow-to-floor lift result transferred",
+  "status": "verified",
+  "summary": "Shape witness (42i's own finite/coordinate definitions; NOT a theorem about the external domain): Shape witness (42i's own finite/coordinate definitions; NOT a theorem about the external domain): Shape witness (42i's own finite/coordinate definitions; NOT a theorem about the external domain): Structural match: two normalised spectra share one shadow with different floors, so no value-respecting lift from shadow to floor exists. Break: 42i avoids collisions by a lattice with hard floor 4 and a firing guard, while level repulsion has no uniform gap, so the mechanisms are negations.",
+  "theorem": {
+    "name": "FortyTwoI.Lab.LevelRepulsion.no_lift",
+    "statement": "∀ (f : List FortyTwoI.Lab.LevelRepulsion.GapV → ℕ), (∀ (x y : List FortyTwoI.Lab.LevelRepulsion.GapV), FortyTwoI.Lab.LevelRepulsion.allValuesEq x y = true → f x = f y) → f (FortyTwoI.Lab.LevelRepulsion.normSpacings [0, 2, 4]) = 2 → f (FortyTwoI.Lab.LevelRepulsion.normSpacings [0, 5, 10]) = 5 → False",
+    "statement_sha256": "0c1423d2ed51e2cc25dd32fe18ee7309d8a29cf2015c4022f433b41e708867a9"
+  },
+  "title": "Correspondence: shared shadow, opposite collision mechanisms",
+  "track": "correspondence"
 }

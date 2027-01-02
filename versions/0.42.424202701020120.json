@@ -1,59 +1,60 @@
 {
-  "schema": 1,
-  "id": "0.42.424202701020120",
-  "date": "2027-01-02",
-  "title": "Correspondence: critical-line conjugation and the time arrow",
-  "summary": "Structural match: on s = 1/2 + it, conjugation is t -> -t and pairs zeros (no preferred direction), matching a time-reversal pairing. Break: dissipative Navier-Stokes flow has no time-reversal symmetry, so the arrow is real and not shared.",
-  "status": "verified",
-  "spec": {
-    "path": "specs/2026-12-05-15aab2a4.md",
-    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
-  },
-  "proof": {
-    "repo": "https://github.com/james-gibson/lean-42i-lab",
-    "commit": "297eb437a24ac99db50a7508629ce54563366eb8",
-    "path": "FortyTwoI/CheckTimeArrow.lean",
-    "toolchain": "leanprover/lean4:v4.36.0",
-    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-  },
-  "theorem": {
-    "name": "FortyTwoI.Lab.TimeArrow.time_arrow",
-    "statement": "f (star s) = 0 ∧ ¬∀ (t : ℝ), Real.exp (-t) = Real.exp t",
-    "statement_sha256": "07a89fd416755bedc5a608178d49e3e52ade9617d5cb1f49a0823961e0645801"
-  },
-  "hypotheses": [],
-  "checks": {
-    "build": "pass",
-    "sorry_scope": "import-closure",
-    "sorry_count": 0,
-    "repo_sorry_count": 0,
-    "axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "allowed_axioms": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
-    "built_at": "2027-01-02T01:02:00.174Z",
-    "command": "lake env lean publish-out/check-time-arrow.lean  # #check FortyTwoI.Lab.TimeArrow.time_arrow; #print axioms FortyTwoI.Lab.TimeArrow.time_arrow",
-    "receipt": "receipts/0.42.424202701020120.json",
-    "receipt_sha256": "d2ebe9bdd090cc7ca62d76b4a826ef1670784c0d813802a7af906102fd63b677"
-  },
-  "track": "correspondence",
-  "phase": "3",
-  "milestone": "lab-port-phase-3",
-  "route": "exp/time-arrow",
+  "breaks": "dissipation breaks time-reversal symmetry in Navier-Stokes; RH is time-symmetric, NS has an arrow",
   "bundle": [
     "FortyTwoI.Lab.TimeArrow.conjugate_pairs_zeros",
     "FortyTwoI.Lab.TimeArrow.on_line_conj_is_time_reversal",
     "FortyTwoI.Lab.TimeArrow.dissipation_breaks_time_reversal",
     "FortyTwoI.Lab.TimeArrow.time_arrow"
   ],
+  "checks": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "build": "pass",
+    "built_at": "2027-01-02T08:53:21.257Z",
+    "command": "lake env lean FortyTwoI/CheckTimeArrow.lean  # #check @FortyTwoI.Lab.TimeArrow.time_arrow; #print axioms FortyTwoI.Lab.TimeArrow.time_arrow",
+    "receipt": "receipts/0.42.424202701020120.json",
+    "receipt_sha256": "4aa6be6dbd0ee11edbb3cbbf09827089676d094d8a7918fbd3b6ce4f01e23172",
+    "repo_sorry_count": 0,
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "sorry_count": 0,
+    "sorry_scope": "import-closure"
+  },
+  "date": "2027-01-02",
+  "fingerprint": "2e494896542e8c717a11d1ad808af1326f6f62b9c6aa0f3a2d0c3f7c370f97b0",
+  "hypotheses": [],
+  "id": "0.42.424202701020120",
   "matches": "on the critical line conjugation acts as t -> -t and pairs zeros, a two-point time-reversal pairing",
-  "breaks": "dissipation breaks time-reversal symmetry in Navier-Stokes; RH is time-symmetric, NS has an arrow",
-  "fingerprint": "afbd2e06d66f07564af3013e3c515ccf1939c935894948edb5d51c85608d357c"
+  "milestone": "lab-port-phase-3",
+  "phase": "3",
+  "proof": {
+    "commit": "3d56a8773e8cff0210bd4b71ffaea67781c2b6f3",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "path": "FortyTwoI/CheckTimeArrow.lean",
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "route": "exp/time-arrow",
+  "schema": 1,
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "statement_scope": "checked Lean statement about an arbitrary conjugate-symmetric function and exp; RH/NS time-arrow comparison is editorial, not certified",
+  "status": "verified",
+  "summary": "Shape witness (42i's own finite/coordinate definitions; NOT a theorem about the external domain): Structural match: on s = 1/2 + it, conjugation is t -> -t and pairs zeros (no preferred direction), matching a time-reversal pairing. Break: dissipative Navier-Stokes flow has no time-reversal symmetry, so the arrow is real and not shared.",
+  "theorem": {
+    "name": "FortyTwoI.Lab.TimeArrow.time_arrow",
+    "statement": "∀ (f : ℂ → ℂ), (∀ (s : ℂ), f (star s) = star (f s)) → ∀ {s : ℂ}, f s = 0 → f (star s) = 0 ∧ ¬∀ (t : ℝ), Real.exp (-t) = Real.exp t",
+    "statement_sha256": "d8b31036db9be1a60b87b74b363c8fc3269e69a7f9b9b92688c2e258cb062a85"
+  },
+  "title": "Correspondence: critical-line conjugation and the time arrow",
+  "track": "correspondence"
 }
