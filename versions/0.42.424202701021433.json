@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:21:08.173Z",
+    "command": "lake env lean FortyTwoI/CheckLanglandsFunctorialityBridge.lean  # #check @FortyTwoI.Bridge.langlands_functoriality_probe_isobaric_transfer; #print axioms FortyTwoI.Bridge.langlands_functoriality_probe_isobaric_transfer",
+    "receipt": "receipts/0.42.424202701021433.json",
+    "receipt_sha256": "02545f79746da35a8c52ab3ccf4c86a854b9297daa2d4dfb244fabb0fdb2e417"
+  },
+  "id": "0.42.424202701021433",
+  "verdict": "ledger-inversion",
+  "title": "Adversarial probe: functoriality → isobaric Satake transfer against no_lift",
+  "summary": "Conditional consequence of family-389 functoriality: granting it as an unproven 42i slot, homomorphisms of products of GL_n transfer cuspidals to an isobaric sum with matching Satake parameters at unramified places. Test assertion for a 42i-native copy; NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "0d32510bb6e422326ffb8449f954e5f624e1be6e",
+    "path": "FortyTwoI/CheckLanglandsFunctorialityBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.langlands_functoriality_probe_isobaric_transfer",
+    "statement": "∀ (F : Type) [inst : Field F]\n  [inst_1 : NumberField F],\n  FortyTwoI.Bridge.LanglandsFunctorialitySlot F →\n    ∃ C A,\n      ∀ (d : ℕ) (n : Fin d → ℕ) (m : ℕ) (π : (j : Fin d) → OAI.NumberTheory.Langlands.Challenges.Global C (n j))\n        (r :\n          ((j : Fin d) → OAI.NumberTheory.Langlands.Challenges.GLC (n j)) →ₜ*\n            OAI.NumberTheory.Langlands.Challenges.GLC m),\n        (∀ (j : Fin d), n j ≠ 0) →\n          m ≠ 0 →\n            (∀ (j : Fin d), (A (n j)).Cusp (π j)) →\n              ∃ k b τ,\n                (∀ (i : Fin k), b i ≠ 0) ∧\n                  ∑ i, b i = m ∧\n                    (∀ (i : Fin k), (A (b i)).Cusp (τ i)) ∧\n                      ∀ (v : OAI.NumberTheory.Langlands.FinPlace F),\n                        (∀ (j : Fin d), OAI.NumberTheory.Langlands.Challenges.Unramified (A (n j)) (π j) v) →\n                          ∃ S α,\n                            (∀ (j : Fin d),\n                                OAI.NumberTheory.Langlands.Challenges.ConjugateUnitary (S j) ∧\n                                  (A (n j)).SatakeMatch (π j) v (OAI.NumberTheory.Langlands.Challenges.roots (S j))) ∧\n                              OAI.NumberTheory.Langlands.Challenges.ConjugateUnitary (r S) ∧\n                                OAI.NumberTheory.Langlands.Challenges.roots (r S) = ∑ i, α i ∧\n                                  ∀ (i : Fin k), (A (b i)).SatakeMatch (τ i) v (α i)",
+    "statement_sha256": "51d586ec1c65654dc44758699b5f97b443c748ac76c095eaa61ec35132aa368a"
+  },
+  "falsifier_target": [
+    "H_bridge",
+    "exp/named-factor",
+    "exp/address-ring:no_lift (universal reading)"
+  ],
+  "external_anchor": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/LanglandsFunctoriality.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality",
+  "statement_scope": "Conditional probe only: granting the upstream functoriality statement as an unproven slot, extract the isobaric Satake-transfer assertion. Finite 42i theorems survive; no dated retraction. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "probe": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/LanglandsFunctoriality.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality; 42i probe: H_bridge, exp/named-factor, exp/address-ring:no_lift (universal reading)",
+  "fingerprint": "1a0a78d4aa6f406f336efd3249d3152e124572e0e619923f2c6c84ca530d58b3"
+}

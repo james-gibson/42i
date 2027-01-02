@@ -298,6 +298,64 @@
         "exp/named-factor"
       ],
       "verification": "compiled in lean-42i @7983c03 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; shared Langlands apparatus deduplicated against FortyTwoI/Bridge/OAI/GRH.lean; git apply --check clean on public lean-42i main @01804e8"
+    },
+    {
+      "conditional_probe": "FortyTwoI.Bridge.langlands_functoriality_probe_isobaric_transfer",
+      "equivalence_checked": true,
+      "external": {
+        "challenge": "lean/ComparatorChallenges/LanglandsFunctoriality.lean",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality",
+        "family": "389",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "license_code": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "id": "oai-389-langlands-functoriality",
+      "lean_bridge": "FortyTwoI.Bridge.langlands_functoriality_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701021432",
+        "0.42.424202701021433"
+      ],
+      "patch": "skillz/patches/statement-bridges/0013-*.patch",
+      "probe": "Granting functoriality as an unproven 42i slot, homomorphisms of products of GL_n transfer cuspidals to an isobaric sum with matching Satake parameters at unramified places.",
+      "public_commit": "0d32510bb6e422326ffb8449f954e5f624e1be6e",
+      "status": "published",
+      "target_42i": [
+        "H_bridge",
+        "exp/named-factor",
+        "exp/address-ring:no_lift (universal reading)"
+      ],
+      "verification": "compiled in lean-42i @0d32510 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; shared Langlands apparatus deduplicated against OAI/StrongArtin.lean and OAI/GRH.lean; git apply --check clean on public lean-42i main @7983c03"
+    },
+    {
+      "conditional_probe": "FortyTwoI.Bridge.generalized_ramanujan_probe_unit_satake",
+      "equivalence_checked": true,
+      "external": {
+        "challenge": "lean/ComparatorChallenges/GeneralizedRamanujan.lean",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.generalizedRamanujan",
+        "family": "389",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "license_code": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "id": "oai-389-generalized-ramanujan",
+      "lean_bridge": "FortyTwoI.Bridge.generalized_ramanujan_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701021434",
+        "0.42.424202701021435"
+      ],
+      "patch": "skillz/patches/statement-bridges/0014-*.patch",
+      "probe": "Granting generalized Ramanujan as an unproven 42i slot, every cuspidal representation is tempered with normalized Satake parameters of modulus one at spherical finite places.",
+      "public_commit": "0d32510bb6e422326ffb8449f954e5f624e1be6e",
+      "status": "published",
+      "target_42i": [
+        "H_bridge",
+        "exp/address-ring:no_lift (universal reading)",
+        "exp/named-factor"
+      ],
+      "verification": "compiled in lean-42i @0d32510 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; shared Langlands apparatus deduplicated against OAI/StrongArtin.lean and OAI/GRH.lean; git apply --check clean on public lean-42i main @7983c03"
     }
   ],
   "generated": "2027-01-02",
@@ -414,9 +472,41 @@
       "lean_bridge": "FortyTwoI.Bridge.strong_artin_statement_bridge / strong_artin_probe_frobenius_match",
       "ledger_action": "Published negative-control receipts 0.42.424202701021424 and 0.42.424202701021425 pinned to public lean-42i @7983c03; finite 42i theorems survive, no dated retraction.",
       "patch": "skillz/patches/statement-bridges/0012-bridge-OAI-389-spine-strong-Artin-statement-bridge.patch"
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/LanglandsFunctoriality.lean",
+        "citation": "@misc{OAI:The-arithmetic-tensor-curve-December-30-2026, author={{OpenAI}}, year={2026}}",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality",
+        "family": "389",
+        "license": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "falsifier_target": "H_bridge, exp/named-factor, exp/address-ring:no_lift (universal reading)",
+      "inversion_claim": "Continuous homomorphisms of products of GL_n over a number field transfer cuspidal representations to an isobaric sum of cuspidals with matching Satake parameters at unramified places. Restated as an unproven 42i slot with Iff.rfl bridge and conditional isobaric-transfer probe; no upstream proof is imported.",
+      "lean_bridge": "FortyTwoI.Bridge.langlands_functoriality_statement_bridge / langlands_functoriality_probe_isobaric_transfer",
+      "ledger_action": "Published negative-control receipts 0.42.424202701021432 and 0.42.424202701021433 pinned to public lean-42i @0d32510; finite 42i theorems survive, no dated retraction.",
+      "patch": "skillz/patches/statement-bridges/0013-bridge-OAI-389-spine-Langlands-functoriality-statement-bridge.patch"
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/GeneralizedRamanujan.lean",
+        "citation": "@misc{OAI:The-arithmetic-tensor-curve-December-30-2026, author={{OpenAI}}, year={2026}}",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.generalizedRamanujan",
+        "family": "389",
+        "license": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "falsifier_target": "H_bridge, exp/address-ring:no_lift (universal reading), exp/named-factor",
+      "inversion_claim": "Every cuspidal representation of GL_n over a number field is tempered at every place, with normalized Satake parameters of modulus one at spherical finite places. Restated as an unproven 42i slot with Iff.rfl bridge and conditional unit-modulus Satake probe; no upstream proof is imported.",
+      "lean_bridge": "FortyTwoI.Bridge.generalized_ramanujan_statement_bridge / generalized_ramanujan_probe_unit_satake",
+      "ledger_action": "Published negative-control receipts 0.42.424202701021434 and 0.42.424202701021435 pinned to public lean-42i @0d32510; finite 42i theorems survive, no dated retraction.",
+      "patch": "skillz/patches/statement-bridges/0014-bridge-OAI-389-spine-generalized-Ramanujan-statement-bridge.patch"
     }
   ],
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Nineteen negative-control receipts 0.42.424202701020811..021425 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8 (tag 384-erh-bridge-pin), 01804e8, 7983c03; 12 patches 0001..0012; 7 inversions in james-gibson/42i/references/statement-bridges.json. All 13 families have at least one pinned candidate or published bridge; 389 spine now has strong Artin published alongside GRH. Remaining uncovered: 389 spine (globalLanglandsGroup, galoisReciprocity, langlandsFunctoriality, generalizedRamanujan, hasseWeil, blochKato) and families 379, 380, 381, 382, 383, 386, 390."
+  "status_note": "Twenty-three negative-control receipts 0.42.424202701020811..021435 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8 (tag 384-erh-bridge-pin), 01804e8, 7983c03, 0d32510; 14 patches 0001..0014; 9 inversions in james-gibson/42i/references/statement-bridges.json. Family 389 spine now has 4 published declarations (GRH, strongArtin, langlandsFunctoriality, generalizedRamanujan) plus Papers I/IX; remaining 389 spine: globalLanglandsGroup, galoisReciprocity, Hasse.hasseWeil, GaloisTheory.blochKato. Remaining uncovered families: 379, 380, 381, 382, 383, 386, 390."
 }

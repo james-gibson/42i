@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:22:08.181Z",
+    "command": "lake env lean FortyTwoI/CheckGeneralizedRamanujanBridge.lean  # #check @FortyTwoI.Bridge.generalized_ramanujan_statement_bridge; #print axioms FortyTwoI.Bridge.generalized_ramanujan_statement_bridge"
+  },
+  "id": "0.42.424202701021434",
+  "verdict": "statement-bridge",
+  "title": "Statement bridge: OAI family 389 spine generalized Ramanujan ↔ 42i slot",
+  "summary": "Statement identity between adapted openai/math@a2bbc6f family-389 generalizedRamanujan (Apache-2.0, shared Langlands apparatus deduplicated) and the 42i slot. Test fixture only; NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "0d32510bb6e422326ffb8449f954e5f624e1be6e",
+    "path": "FortyTwoI/CheckGeneralizedRamanujanBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.generalized_ramanujan_statement_bridge",
+    "statement": "∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  OAI.NumberTheory.Langlands.Challenges.generalizedRamanujan F ↔ FortyTwoI.Bridge.GeneralizedRamanujanSlot F\nFortyTwoI.Bridge.generalized_ramanujan_probe_unit_satake : ∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  FortyTwoI.Bridge.GeneralizedRamanujanSlot F →\n    ∃ C A,\n      ∀ (n : ℕ),\n        n ≠ 0 →\n          (A n).Sound ∧\n            (∃ π, (A n).Cusp π) ∧\n              ∀ (π : OAI.NumberTheory.Langlands.Challenges.Global C n),\n                (A n).Cusp π →\n                  (∀ (v : OAI.NumberTheory.Langlands.Place F), ∃ σ, (A n).Component π v σ) ∧\n                    (∀ (v : OAI.NumberTheory.Langlands.Place F) (σ : OAI.NumberTheory.Langlands.Challenges.Local C n v),\n                        (A n).Component π v σ → OAI.NumberTheory.Langlands.Challenges.AlmostL2 C v σ) ∧\n                      (∀ᶠ (v : OAI.NumberTheory.Langlands.FinPlace F) in Filter.cofinite,\n                          ∃ α, (A n).SatakeMatch π v α) ∧\n                        ∀ (v : OAI.NumberTheory.Langlands.FinPlace F)\n                          (σ :\n                            OAI.NumberTheory.Langlands.Challenges.Local C n\n                              (OAI.NumberTheory.Langlands.Place.finite v)),\n                          (A n).Component π (OAI.NumberTheory.Langlands.Place.finite v) σ →\n                            (A n).Spherical (OAI.NumberTheory.Langlands.Place.finite v) σ →\n                              ∃ α, (∀ z ∈ α, ‖z‖ = 1) ∧ ∀ (β : Multiset ℂ), (A n).Hecke v σ β ↔ β = α",
+    "statement_sha256": "83245c7e3e0e2488c39797b111870bed3f2d21025d84e95c1884f574b65e5151"
+  },
+  "falsifier_target": [
+    "H_bridge",
+    "exp/address-ring:no_lift (universal reading)",
+    "exp/named-factor"
+  ],
+  "external_anchor": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/GeneralizedRamanujan.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.generalizedRamanujan",
+  "statement_scope": "Statement bridge / test fixture only: restates upstream generalized Ramanujan as an unproven 42i proposition. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "probe": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/GeneralizedRamanujan.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.generalizedRamanujan; 42i probe: H_bridge, exp/address-ring:no_lift (universal reading), exp/named-factor"
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:20:03.795Z",
+    "command": "lake env lean FortyTwoI/CheckLanglandsFunctorialityBridge.lean  # #check @FortyTwoI.Bridge.langlands_functoriality_statement_bridge; #print axioms FortyTwoI.Bridge.langlands_functoriality_statement_bridge",
+    "receipt": "receipts/0.42.424202701021432.json",
+    "receipt_sha256": "ce7b755d08fb02822f5c942101a3400b7561ddeb2acc267e6a9607d812aba278"
+  },
+  "id": "0.42.424202701021432",
+  "verdict": "statement-bridge",
+  "title": "Statement bridge: OAI family 389 spine functoriality ↔ 42i slot",
+  "summary": "Statement identity between adapted openai/math@a2bbc6f family-389 LanglandsFunctoriality (Apache-2.0, shared Langlands apparatus deduplicated against OAI/StrongArtin.lean and OAI/GRH.lean) and the 42i slot. Test fixture only; NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "0d32510bb6e422326ffb8449f954e5f624e1be6e",
+    "path": "FortyTwoI/CheckLanglandsFunctorialityBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.langlands_functoriality_statement_bridge",
+    "statement": "∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality F ↔ FortyTwoI.Bridge.LanglandsFunctorialitySlot F\nFortyTwoI.Bridge.langlands_functoriality_probe_isobaric_transfer : ∀ (F : Type) [inst : Field F]\n  [inst_1 : NumberField F],\n  FortyTwoI.Bridge.LanglandsFunctorialitySlot F →\n    ∃ C A,\n      ∀ (d : ℕ) (n : Fin d → ℕ) (m : ℕ) (π : (j : Fin d) → OAI.NumberTheory.Langlands.Challenges.Global C (n j))\n        (r :\n          ((j : Fin d) → OAI.NumberTheory.Langlands.Challenges.GLC (n j)) →ₜ*\n            OAI.NumberTheory.Langlands.Challenges.GLC m),\n        (∀ (j : Fin d), n j ≠ 0) →\n          m ≠ 0 →\n            (∀ (j : Fin d), (A (n j)).Cusp (π j)) →\n              ∃ k b τ,\n                (∀ (i : Fin k), b i ≠ 0) ∧\n                  ∑ i, b i = m ∧\n                    (∀ (i : Fin k), (A (b i)).Cusp (τ i)) ∧\n                      ∀ (v : OAI.NumberTheory.Langlands.FinPlace F),\n                        (∀ (j : Fin d), OAI.NumberTheory.Langlands.Challenges.Unramified (A (n j)) (π j) v) →\n                          ∃ S α,\n                            (∀ (j : Fin d),\n                                OAI.NumberTheory.Langlands.Challenges.ConjugateUnitary (S j) ∧\n                                  (A (n j)).SatakeMatch (π j) v (OAI.NumberTheory.Langlands.Challenges.roots (S j))) ∧\n                              OAI.NumberTheory.Langlands.Challenges.ConjugateUnitary (r S) ∧\n                                OAI.NumberTheory.Langlands.Challenges.roots (r S) = ∑ i, α i ∧\n                                  ∀ (i : Fin k), (A (b i)).SatakeMatch (τ i) v (α i)",
+    "statement_sha256": "92bf3461f4288263ac5fb5d3f31e52df28a4f22de2549bc74a42fdb9fd8bc8ef"
+  },
+  "falsifier_target": [
+    "H_bridge",
+    "exp/named-factor",
+    "exp/address-ring:no_lift (universal reading)"
+  ],
+  "external_anchor": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/LanglandsFunctoriality.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality",
+  "statement_scope": "Statement bridge / test fixture only: restates upstream functoriality as an unproven 42i proposition. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "probe": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/LanglandsFunctoriality.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality; 42i probe: H_bridge, exp/named-factor, exp/address-ring:no_lift (universal reading)",
+  "fingerprint": "c47fab39dac55e039aae97ecb716c32a74bd9685ca62914fcaf40102993bdb91"
+}
