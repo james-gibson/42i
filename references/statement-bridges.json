@@ -14,9 +14,14 @@
       },
       "id": "oai-388-stable-first-singularities",
       "lean_bridge": "FortyTwoI.Bridge.ns_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701021311",
+        "0.42.424202701021211"
+      ],
       "patch": "skillz/patches/statement-bridges/0001-*.patch",
       "probe": "An open ball of initial data with a Holder-continuous singular event supplies a concrete exists-falsifier on the NS side; does 42i's unpaired-falsifier / no-transfer reading survive a statement bridge to this result, or does det_vacuous fire?",
-      "status": "patch-ready",
+      "public_commit": "8a85fefca867d6964e6afb52a50a6f139679e6a3",
+      "status": "published",
       "target_42i": [
         "exp/half-turn-falsifier",
         "exp/time-arrow",
@@ -58,9 +63,13 @@
       },
       "id": "oai-389-grh",
       "lean_bridge": "FortyTwoI.Bridge.grh_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701021111"
+      ],
       "patch": "skillz/patches/statement-bridges/0002-*.patch",
       "probe": "With GRH externally established, does any 42i shape-layer no_lift or H_bridge statement become false, vacuous, or newly decidable by equivalence rather than by 42i content?",
-      "status": "patch-ready",
+      "public_commit": "8a85fefca867d6964e6afb52a50a6f139679e6a3",
+      "status": "published",
       "target_42i": [
         "no_lift",
         "H_bridge",
@@ -116,9 +125,13 @@
       },
       "id": "hexagon-2612-00212v1",
       "lean_bridge": "FortyTwoI.Bridge.oscillation_bridge",
+      "ledger_versions": [
+        "0.42.424202701021011"
+      ],
       "patch": "skillz/patches/statement-bridges/0003-*.patch",
       "probe": "A cluster set filling the whole admissible interval is the strongest external no_uniform_gap witness; does 42i's lattice floor or band logic survive an exact statement bridge?",
-      "status": "patch-ready",
+      "public_commit": "8a85fefca867d6964e6afb52a50a6f139679e6a3",
+      "status": "published",
       "target_42i": [
         "no_uniform_gap",
         "exp.bands"
@@ -200,9 +213,14 @@
       },
       "id": "oai-391-newtonian-paradox",
       "lean_bridge": "FortyTwoI.Bridge.escape_statement_bridge / halting_statement_bridge / entanglement_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701020911",
+        "0.42.424202701020811"
+      ],
       "patch": "skillz/patches/statement-bridges/0005-*.patch + 0006-*.patch",
       "probe": "Positive phase-volume escape gives a substantive exists-falsifier (rh-paradox / falsifier-vacuity); survival probability equal to a universal halting probability realizes oracle/witness-asymmetry in Newtonian gravity; uniform divergence of six-body cut entropy across every bipartition realizes no_uniform_gap.",
-      "status": "patch-ready",
+      "public_commit": "8a85fefca867d6964e6afb52a50a6f139679e6a3",
+      "status": "published",
       "target_42i": [
         "exp/rh-paradox",
         "exp/falsifier-vacuity",
@@ -216,5 +234,5 @@
   "generated": "2027-01-02",
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Four bridges are patch-ready (compile-verified in a worktree, not yet applied to public lean-42i main); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
+  "status_note": "Six bridge/probe statements published as negative-control receipts in james-gibson/42i (versions 0.42.424202701020811..021311, pinned to public lean-42i @8a85fef); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
 }

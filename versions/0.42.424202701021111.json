@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021111",
+  "date": "2027-01-02",
+  "title": "Statement bridge: OAI family 389 GRH ↔ 42i content slot",
+  "summary": "Shape witness / statement bridge (NOT a proof of the external theorem): checks statement identity between the adapted openai/math family 389 GRH statement and the 42i content slot, to probe no_lift and H_bridge.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "statement-bridge",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "8a85fefca867d6964e6afb52a50a6f139679e6a3",
+    "path": "FortyTwoI/CheckStatementBridges.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.grh_statement_bridge",
+    "statement": "∀ (F : Type) [inst : Field F] [inst_1 : NumberField F], OAI.NumberTheory.Langlands.Challenges.grand_riemann_hypothesis_Statement F ↔ FortyTwoI.Bridge.GrhContentSlot F",
+    "statement_sha256": "5546ca25731f9a4e05cb1f41c67bf00113b4c37f0b788ce3219c933293831be8"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T07:53:39.035Z",
+    "command": "lake env lean FortyTwoI/CheckStatementBridges.lean  # #check @FortyTwoI.Bridge.grh_statement_bridge; #print axioms FortyTwoI.Bridge.grh_statement_bridge",
+    "receipt": "receipts/0.42.424202701021111.json",
+    "receipt_sha256": "9379718b14fd06f4a7570bad4e05f69d5b4bb336b1b17e76041e4ce7f9d6f255"
+  },
+  "probe": "openai/math family 389 (GRH), Apache-2.0; 42i probe: no_lift, H_bridge",
+  "statement_scope": "Statement bridge / adversarial probe on externally observed mathematics; NOT a proof of the external theorem, NOT a 42i content-layer transfer, NO priority claim.",
+  "external_anchor": "openai/math family 389 (GRH), Apache-2.0; 42i probe: no_lift, H_bridge",
+  "fingerprint": "8a96f5cf32c49d063f6c53abb6e38914b7babca12d08fd3426fa8f56cc32d201"
+}

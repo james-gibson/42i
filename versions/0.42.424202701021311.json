@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021311",
+  "date": "2027-01-02",
+  "title": "Statement bridge: OAI family 388 stable NS blowup ↔ 42i falsifier slot",
+  "summary": "Shape witness / statement bridge (NOT a proof of the external theorem): checks statement identity between the adapted openai/math family 388 stable_first_singularities statement and 42i falsifier slot, to probe falsifier-content and det_vacuous.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "statement-bridge",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "8a85fefca867d6964e6afb52a50a6f139679e6a3",
+    "path": "FortyTwoI/CheckStatementBridges.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.ns_statement_bridge",
+    "statement": "∀ (ν : ℝ) (hν : 0 < ν) (N : ℕ), OAI.MathematicalPhysics.NavierStokes.WholeSpace.stable_first_singularities_Statement ν hν N ↔ FortyTwoI.Bridge.NsFalsifierSlot ν hν N",
+    "statement_sha256": "d9ecbf53a8f15683ee06534be1fcd497f84d9e7006eec40b5dc6f9cf988a641e"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T09:17:39.035Z",
+    "command": "lake env lean FortyTwoI/CheckStatementBridges.lean  # #check @FortyTwoI.Bridge.ns_statement_bridge; #print axioms FortyTwoI.Bridge.ns_statement_bridge",
+    "receipt": "receipts/0.42.424202701021311.json",
+    "receipt_sha256": "e3675f0034544ad782ecf64f90ba2aca8c24c8bb1adb527a95cf443c7e77aab2"
+  },
+  "probe": "openai/math family 388 (Navier-Stokes stable first singularities), Apache-2.0; 42i probe: falsifier-content, det_vacuous",
+  "statement_scope": "Statement bridge / adversarial probe on externally observed mathematics; NOT a proof of the external theorem, NOT a 42i content-layer transfer, NO priority claim.",
+  "external_anchor": "openai/math family 388 (Navier-Stokes stable first singularities), Apache-2.0; 42i probe: falsifier-content, det_vacuous",
+  "fingerprint": "2baa939b49d90a4b9b8939699b5035e3484013a8703881c9b2b2e72d601c2f58"
+}

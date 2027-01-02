@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021211",
+  "date": "2027-01-02",
+  "title": "Adversarial probe: conditional NS falsifier witness extraction",
+  "summary": "Conditional consequence of the family-388 statement: a stable breakdown witness in H³, used to probe 42i falsifier-content and det_vacuous. Does not assume the external theorem.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "statement-bridge",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "8a85fefca867d6964e6afb52a50a6f139679e6a3",
+    "path": "FortyTwoI/CheckStatementBridges.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.ns_probe_falsifier_inhabited",
+    "statement": "∀ (ν : ℝ) (hν : 0 < ν) (N : ℕ), FortyTwoI.Bridge.NsFalsifierSlot ν hν N → ∃ (C : ℝ) (a₃ : OAI.MathematicalPhysics.NavierStokes.WholeSpace.H3) (r : ℝ) (event : OAI.MathematicalPhysics.NavierStokes.WholeSpace.H3 → OAI.MathematicalPhysics.NavierStokes.WholeSpace.Event), C > 0 ∧ r > 0 ∧ ∀ f ∈ OAI.MathematicalPhysics.NavierStokes.WholeSpace.h3Ball a₃ r, OAI.MathematicalPhysics.NavierStokes.WholeSpace.StrongBreakdown ν C f (event f)",
+    "statement_sha256": "4460683e08b9356a7c72a41d90168684fda646b4a45d87644432d18eb05c75db"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T08:35:39.035Z",
+    "command": "lake env lean FortyTwoI/CheckStatementBridges.lean  # #check @FortyTwoI.Bridge.ns_probe_falsifier_inhabited; #print axioms FortyTwoI.Bridge.ns_probe_falsifier_inhabited"
+  },
+  "probe": "openai/math family 388; 42i probe: falsifier-content, det_vacuous",
+  "statement_scope": "Statement bridge / adversarial probe on externally observed mathematics; NOT a proof of the external theorem, NOT a 42i content-layer transfer, NO priority claim.",
+  "external_anchor": "openai/math family 388; 42i probe: falsifier-content, det_vacuous"
+}

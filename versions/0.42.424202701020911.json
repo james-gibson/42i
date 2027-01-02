@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020911",
+  "date": "2027-01-02",
+  "title": "Adversarial probe: OAI family 391 positive-volume escape ↔ rh-paradox",
+  "summary": "Conditional consequence of the family-391 positiveVolumeEscape statement: positive phase volume forces a genuine exists-witness (rh-paradox / falsifier-vacuity). Statement bridge only, NOT a proof of the external theorem.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "statement-bridge",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "8a85fefca867d6964e6afb52a50a6f139679e6a3",
+    "path": "FortyTwoI/CheckParadoxBridges.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.escape_probe_witness_nonempty",
+    "statement": "∀ {n d : ℕ} (hn : 6 ≤ n) (hd : d = 2 ∨ d = 3) (m : OAI.MathematicalPhysics.NewtonianGravity.Mass (Fin n)) (hm : ∀ (i : Fin n), 0 < m i) (a b : ℝ) (ha : 0 ≤ a) (hab : a < b), FortyTwoI.Bridge.EscapeFalsifierSlot hn hd m hm a b ha hab → ∃ z : OAI.MathematicalPhysics.NewtonianGravity.Phase (Fin n) d, ∃ T ∈ Set.Ioo a b, ∃ f, OAI.MathematicalPhysics.NewtonianMotion.IsNewtonianMotion m z (Set.Ico 0 T) f ∧ Filter.Tendsto (fun t => Metric.diam (Set.range (f t).1)) (nhdsWithin T (Set.Iio T)) Filter.atTop",
+    "statement_sha256": "ff6e82527cdb888d5d12a8b245b325124a65ba9d671b955c9fc1bdf77e852d76"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T06:29:39.035Z",
+    "command": "lake env lean FortyTwoI/CheckParadoxBridges.lean  # #check @FortyTwoI.Bridge.escape_probe_witness_nonempty; #print axioms FortyTwoI.Bridge.escape_probe_witness_nonempty",
+    "receipt": "receipts/0.42.424202701020911.json",
+    "receipt_sha256": "23c2e81a275f82ccb5634080188417c8b4fd7e7a2826cf8f30b5468ae8921c02"
+  },
+  "probe": "openai/math family 391 (Newtonian explosions), Apache-2.0; 42i probe: rh-paradox, falsifier-vacuity",
+  "statement_scope": "Statement bridge / adversarial probe on externally observed mathematics; NOT a proof of the external theorem, NOT a 42i content-layer transfer, NO priority claim.",
+  "external_anchor": "openai/math family 391 (Newtonian explosions), Apache-2.0; 42i probe: rh-paradox, falsifier-vacuity",
+  "fingerprint": "04c8e4472efd37234ca7607f56b56b106499e4988ce4f1a151b46edbb7e8c819"
+}
