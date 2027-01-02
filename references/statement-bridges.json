@@ -81,19 +81,41 @@
       "equivalence_checked": false,
       "external": {
         "challenge": "lean/ComparatorChallenges/GrandRiemannHypothesis.lean",
+        "challenges": [
+          "lean/ComparatorChallenges/GlobalLanglandsGroup.lean",
+          "lean/ComparatorChallenges/GaloisReciprocity.lean",
+          "lean/ComparatorChallenges/LanglandsFunctoriality.lean",
+          "lean/ComparatorChallenges/StrongArtin.lean",
+          "lean/ComparatorChallenges/GeneralizedRamanujan.lean",
+          "lean/ComparatorChallenges/HasseWeil.lean",
+          "lean/ComparatorChallenges/BlochKato.lean"
+        ],
         "declaration": "OAI.NumberTheory.Langlands.Challenges.grandRiemannHypothesis",
+        "declarations": [
+          "OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup",
+          "OAI.NumberTheory.Langlands.Challenges.GaloisTheory.galoisReciprocity",
+          "OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality",
+          "OAI.NumberTheory.Langlands.Challenges.strongArtin",
+          "OAI.NumberTheory.Langlands.Challenges.generalizedRamanujan",
+          "OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil",
+          "OAI.NumberTheory.Langlands.Challenges.GaloisTheory.blochKato",
+          "OAI.NumberTheory.Langlands.Challenges.GaloisTheory.weightMonodromy"
+        ],
         "family": "389",
         "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
         "license_code": "Apache-2.0",
-        "repo": "https://github.com/openai/math"
+        "repo": "https://github.com/openai/math",
+        "series_summary": "The arithmetic tensor curve proves GRH and the Generalized Ramanujan Conjecture for unitary cuspidal representations of GL_n over number fields, gives a global Langlands group with reciprocity and functoriality for GL_n, and applies to strong Artin, Hasse-Weil, Fontaine-Mazur in Hodge-Tate weights zero and one, and Bloch-Kato on orders of vanishing. OpenAI notes no priority claim for results established elsewhere."
       },
       "id": "oai-389-grand-riemann-hypothesis",
       "lean_bridge": null,
-      "probe": "If the Langlands content side is externally proved, does charge classification from H_bridge remain load-bearing or become a re-expression of an imported theorem?",
+      "probe": "Statement-bridge spine for the Langlands content side: do reciprocity/functoriality/global Langlands group statements leave 42i charge classification and named-factor dependency intact, or turn H_bridge into a re-expression of an imported theorem?",
       "status": "candidate",
       "target_42i": [
         "exp/charge-classification",
-        "exp/named-factor"
+        "exp/named-factor",
+        "H_bridge",
+        "no_lift"
       ]
     },
     {
