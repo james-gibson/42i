@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020103",
+  "date": "2027-01-02",
+  "title": "Anti-converse: a nontrivial two-point fibre",
+  "summary": "Classical.choice buys existence of a representative but not uniqueness: recovery of every object exists iff the shadow is injective, and the toy fibre has two distinct tau-invariant functions with different line classes.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "78959a2082b145b0ef14deb6fb64b9b679ddf81a",
+    "path": "FortyTwoI/CheckAntiConverse.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.AntiConverse.toy_fibre_nontrivial",
+    "statement": "FortyTwoI.Lab.AntiConverse.toyA ≠ FortyTwoI.Lab.AntiConverse.toyB ∧\n    FortyTwoI.Lab.AntiConverse.shadowPred FortyTwoI.Lab.AntiConverse.toyA =\n        FortyTwoI.Lab.AntiConverse.shadowPred FortyTwoI.Lab.AntiConverse.toyB ∧\n      FortyTwoI.Lab.AntiConverse.ZerosOnLine FortyTwoI.Lab.AntiConverse.toyA ∧\n        ¬FortyTwoI.Lab.AntiConverse.ZerosOnLine FortyTwoI.Lab.AntiConverse.toyB",
+    "statement_sha256": "a3749b29a3bda50f380100279a832c4c060a37c47c2e0a62898a0ea56910d3c5"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:45:00.063Z",
+    "command": "lake env lean publish-out/check-anti-converse.lean  # #check FortyTwoI.Lab.AntiConverse.toy_fibre_nontrivial; #print axioms FortyTwoI.Lab.AntiConverse.toy_fibre_nontrivial"
+  },
+  "track": "analytic-verified",
+  "phase": "1",
+  "milestone": "lab-port-phase-1",
+  "route": "exp/anti-converse",
+  "bundle": [
+    "FortyTwoI.Lab.AntiConverse.no_universal_recovery",
+    "FortyTwoI.Lab.AntiConverse.choice_builds_a_section",
+    "FortyTwoI.Lab.AntiConverse.recovery_iff_injective",
+    "FortyTwoI.Lab.AntiConverse.toy_anti_converse",
+    "FortyTwoI.Lab.AntiConverse.toy_fibre_nontrivial"
+  ],
+  "related_versions": [
+    "0.42.424202701020101",
+    "0.42.424202701020104"
+  ]
+}

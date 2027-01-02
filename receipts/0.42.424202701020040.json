@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020040",
+  "date": "2027-01-02",
+  "title": "Bridge argument: reflection fixes place, not class",
+  "summary": "21-theorem Mathlib-only reconstruction of the anti-converse to selector chain: tau fixes 1/2 and sigma fixes the critical line, a two-point fibre blocks any shadow-implied selector, and bridge_argument carries all six clauses in its type with zero sorry.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "784db34b3f9b2a1b3a7995c9639721f35d021735",
+    "path": "FortyTwoI/CheckBridgeArgument.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.BridgeArgument.bridge_argument",
+    "statement": "(∀ (s : ℂ), FortyTwoI.Lab.BridgeArgument.tau s = s ↔ s = 1 / 2) ∧\n    (∀ (s : ℂ), FortyTwoI.Lab.BridgeArgument.sigma s = s ↔ s.re = 1 / 2) ∧\n      (¬∀ (f : ℂ → ℂ), FortyTwoI.Lab.BridgeArgument.Shadow f → FortyTwoI.Lab.BridgeArgument.OnLine f) ∧\n        (FortyTwoI.Lab.BridgeArgument.partner ≠ FortyTwoI.Lab.BridgeArgument.witness ∧\n            FortyTwoI.Lab.BridgeArgument.shadowValue FortyTwoI.Lab.BridgeArgument.partner =\n              FortyTwoI.Lab.BridgeArgument.shadowValue FortyTwoI.Lab.BridgeArgument.witness) ∧\n          (¬∃ s,\n                s (FortyTwoI.Lab.BridgeArgument.shadowValue FortyTwoI.Lab.BridgeArgument.partner) =\n                    FortyTwoI.Lab.BridgeArgument.partner ∧\n                  s (FortyTwoI.Lab.BridgeArgument.shadowValue FortyTwoI.Lab.BridgeArgument.witness) =\n                    FortyTwoI.Lab.BridgeArgument.witness) ∧\n            ((∃ s, ∀ (a : ℂ → ℂ), s (FortyTwoI.Lab.BridgeArgument.shadowValue a) = a) ↔\n                Function.Injective FortyTwoI.Lab.BridgeArgument.shadowValue) ∧\n              (∀ (P : (ℂ → ℂ) → Prop),\n                  FortyTwoI.Lab.BridgeArgument.Selector P →\n                    ¬∀ (f : ℂ → ℂ), FortyTwoI.Lab.BridgeArgument.Shadow f → P f) ∧\n                ∃ P, FortyTwoI.Lab.BridgeArgument.Selector P",
+    "statement_sha256": "7c54b1c315d754916e61058443a438a1d692c22b46c3fbcfec9a61ae69a11615"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:40:00.210Z",
+    "command": "lake env lean publish-out/check-bridge-argument.lean  # #check FortyTwoI.Lab.BridgeArgument.bridge_argument; #print axioms FortyTwoI.Lab.BridgeArgument.bridge_argument"
+  },
+  "track": "analytic-verified",
+  "phase": "1",
+  "milestone": "lab-port-phase-1",
+  "route": "exp/bridge-argument",
+  "bundle": [
+    "FortyTwoI.Lab.BridgeArgument.tau_involution",
+    "FortyTwoI.Lab.BridgeArgument.sigma_involution",
+    "FortyTwoI.Lab.BridgeArgument.tau_fixed_point",
+    "FortyTwoI.Lab.BridgeArgument.sigma_fixed_iff_line",
+    "FortyTwoI.Lab.BridgeArgument.witness_shadow",
+    "FortyTwoI.Lab.BridgeArgument.witness_not_onLine",
+    "FortyTwoI.Lab.BridgeArgument.partner_shadow",
+    "FortyTwoI.Lab.BridgeArgument.partner_onLine",
+    "FortyTwoI.Lab.BridgeArgument.shadow_not_sufficient",
+    "FortyTwoI.Lab.BridgeArgument.no_universal_recovery",
+    "FortyTwoI.Lab.BridgeArgument.choice_builds_a_section",
+    "FortyTwoI.Lab.BridgeArgument.recovery_iff_injective",
+    "FortyTwoI.Lab.BridgeArgument.fibre_two_points",
+    "FortyTwoI.Lab.BridgeArgument.shadow_anti_converse",
+    "FortyTwoI.Lab.BridgeArgument.selector_excludes",
+    "FortyTwoI.Lab.BridgeArgument.selector_not_entailed",
+    "FortyTwoI.Lab.BridgeArgument.no_shadow_implied_selector",
+    "FortyTwoI.Lab.BridgeArgument.selector_exists",
+    "FortyTwoI.Lab.BridgeArgument.bridge_argument"
+  ],
+  "related_versions": [
+    "0.42.424202701020101",
+    "0.42.424202701020102",
+    "0.42.424202701020103",
+    "0.42.424202701020104"
+  ]
+}

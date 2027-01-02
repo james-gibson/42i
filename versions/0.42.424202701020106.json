@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020106",
+  "date": "2027-01-02",
+  "title": "Scope seal: H_bridge, H_pos and RH are one obligation",
+  "summary": "H_bridge <-> RH proved losslessly (one direction from the ledger, the other one line of arithmetic) and H_pos in modulus form; the forward arithmetic is a tautology over every complex number, so shipping or citing it would be theatre.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "e5d8949a8a6192ba370378c230b5e471e93a2893",
+    "path": "FortyTwoI/CheckBridgeIffRH.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.BridgeIffRH.three_forms_one_obligation",
+    "statement": "(FortyTwoI.Analytic.H_bridge ↔ FortyTwoI.Lab.BridgeIffRH.RHForm) ∧\n    (FortyTwoI.Analytic.H_pos ↔ FortyTwoI.Lab.BridgeIffRH.RHForm) ∧\n      (FortyTwoI.Lab.BridgeIffRH.RHForm → FortyTwoI.Analytic.H_bridge)",
+    "statement_sha256": "3b54f88089bb1987b5b09d20486d5286d5ff19c8f4241bbcae07d35b7e76bcb5"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:48:00.394Z",
+    "command": "lake env lean publish-out/check-bridge-iff-rh.lean  # #check FortyTwoI.Lab.BridgeIffRH.three_forms_one_obligation; #print axioms FortyTwoI.Lab.BridgeIffRH.three_forms_one_obligation",
+    "receipt": "receipts/0.42.424202701020106.json",
+    "receipt_sha256": "ed157a38223f69f028540035b8d73dd82469c9828556181d12bcb0bee3caa892"
+  },
+  "track": "analytic-verified",
+  "phase": "1",
+  "milestone": "lab-port-phase-1",
+  "route": "exp/bridge-iff-rh",
+  "bundle": [
+    "FortyTwoI.Lab.BridgeIffRH.forward_tautology",
+    "FortyTwoI.Lab.BridgeIffRH.trivial_direction",
+    "FortyTwoI.Lab.BridgeIffRH.ledger_direction",
+    "FortyTwoI.Lab.BridgeIffRH.bridge_iff_rh",
+    "FortyTwoI.Lab.BridgeIffRH.h_pos_iff_rh",
+    "FortyTwoI.Lab.BridgeIffRH.three_forms_one_obligation"
+  ],
+  "related_versions": [
+    "0.42.424202701020105",
+    "0.42.424202701020116"
+  ],
+  "fingerprint": "3f79152ac35c48029e05bef0a93476d9bff48dd0337d372c5ce2f75a37cc0281"
+}

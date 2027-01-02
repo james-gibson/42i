@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020104",
+  "date": "2027-01-02",
+  "title": "Bridge selector: H_bridge is an additional input",
+  "summary": "H_bridge forces the class while every selector rejects the off-line witness, so no class-forcing selector is entailed by tau-invariance; the statement of H_bridge is unchanged, its status becomes necessarily additional input.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "bb00e13c1790e2835d4a1bfd37f448615e217e42",
+    "path": "FortyTwoI/CheckBridgeSelector.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.BridgeSelector.no_shadow_implied_selector",
+    "statement": "¬∃ P, (∀ (f : ℂ → ℂ), FortyTwoI.Lab.BridgeSelector.TauInvariant f → P f) ∧ FortyTwoI.Lab.BridgeSelector.Selector P",
+    "statement_sha256": "81dd9db4d3dbe810337ff703853bc8f59b2b1d2c52948caebd4c21c0a6ab63c8"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:46:00.029Z",
+    "command": "lake env lean publish-out/check-bridge-selector.lean  # #check FortyTwoI.Lab.BridgeSelector.no_shadow_implied_selector; #print axioms FortyTwoI.Lab.BridgeSelector.no_shadow_implied_selector",
+    "receipt": "receipts/0.42.424202701020104.json",
+    "receipt_sha256": "ec2677eee564ee0e4b0fd2ce1758a2577f33faf5bc8d09438d00bcedbbdd139a"
+  },
+  "track": "analytic-verified",
+  "phase": "1",
+  "milestone": "lab-port-phase-1",
+  "route": "exp/bridge-selector",
+  "bundle": [
+    "FortyTwoI.Lab.BridgeSelector.no_shadow_implied_forcing",
+    "FortyTwoI.Lab.BridgeSelector.toyB_inv",
+    "FortyTwoI.Lab.BridgeSelector.toyB_not_line",
+    "FortyTwoI.Lab.BridgeSelector.selector_excludes",
+    "FortyTwoI.Lab.BridgeSelector.no_shadow_implied_selector",
+    "FortyTwoI.Lab.BridgeSelector.selector_exists"
+  ],
+  "related_versions": [
+    "0.42.424202701020103",
+    "0.42.424202701020040",
+    "0.42.424202701020101"
+  ],
+  "fingerprint": "aabedd16acfdc43fcdfbe2e28e163b709a8b944197f4b939c7f54c503fe2b1cd"
+}

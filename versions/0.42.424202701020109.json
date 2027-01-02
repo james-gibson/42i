@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020109",
+  "date": "2027-01-02",
+  "title": "Scope boundary: PNT stops at Re >= 1",
+  "summary": "The prime number theorem and the absence of zeros with Re >= 1 are proved in Mathlib, but the 42i hinge is Re >= 1/2, strictly interior to that boundary; the explicit formula is not formalized.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "c6e0fd1a80e41a5ce5b526d9e5a19a6c3bf0972f",
+    "path": "FortyTwoI/CheckPNTCheckpoint.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.PNTCheckpoint.hinge_is_interior",
+    "statement": "FortyTwoI.Analytic.NontrivialZero s → 1 / 2 ≤ s.re",
+    "statement_sha256": "5cbd80cfb1cc36c406a9ee66f277723eaa359112092495e0925d1150778eee44"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:51:00.229Z",
+    "command": "lake env lean publish-out/check-pnt-checkpoint.lean  # #check FortyTwoI.Lab.PNTCheckpoint.hinge_is_interior; #print axioms FortyTwoI.Lab.PNTCheckpoint.hinge_is_interior",
+    "receipt": "receipts/0.42.424202701020109.json",
+    "receipt_sha256": "963ddf583907a05b66afd235aaa2cd3d8a059508a5bd92dff8b8e5a9d0e86c9e"
+  },
+  "track": "negative-control",
+  "phase": "2",
+  "milestone": "lab-port-phase-2",
+  "route": "exp/pnt-checkpoint",
+  "bundle": [
+    "FortyTwoI.Lab.PNTCheckpoint.pnt_psi",
+    "FortyTwoI.Lab.PNTCheckpoint.pnt_boundary",
+    "FortyTwoI.Lab.PNTCheckpoint.hinge_is_interior"
+  ],
+  "verdict": "scope-boundary",
+  "fingerprint": "8dfd55687818543dc399b9a93a2085a59144327ae72456eb497e71d1d68326dd"
+}

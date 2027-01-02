@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020115",
+  "date": "2027-01-02",
+  "title": "Folded carrier: re-expression, not a shorter proof",
+  "summary": "The folded Lambda carrier has no spurious zeros, but carrierZero_iff_nontrivial is exactly RhStatement; the missing half is RH itself, so the re-expression adds no proof content.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "6c75a67b773d2b4d7c3f29b48e89f61e2e4da641",
+    "path": "FortyTwoI/CheckBridgeProbe.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.BridgeProbe.bridge_iff_rh",
+    "statement": "(∀ (s : ℂ),\n      FortyTwoI.Analytic.NontrivialZero s → FortyTwoI.CarrierBridge.CarrierZero FortyTwoI.BridgeProbe.zetaCarrier s) ↔\n    FortyTwoI.Partition.RhStatement",
+    "statement_sha256": "32bd56961381e0ae5ecd2a79c97b6561b1c3cfaeab04802ead8189c147a219d2"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:57:00.465Z",
+    "command": "lake env lean publish-out/check-folded-carrier.lean  # #check FortyTwoI.BridgeProbe.bridge_iff_rh; #print axioms FortyTwoI.BridgeProbe.bridge_iff_rh"
+  },
+  "track": "negative-control",
+  "phase": "2",
+  "milestone": "lab-port-phase-2",
+  "route": "exp/folded-carrier",
+  "bundle": [
+    "FortyTwoI.BridgeProbe.totalCharge_reflect",
+    "FortyTwoI.BridgeProbe.totalCharge_zero_of_nontrivial",
+    "FortyTwoI.BridgeProbe.carrierZero_imp_nontrivial",
+    "FortyTwoI.BridgeProbe.carrierZero_iff_re",
+    "FortyTwoI.BridgeProbe.carrierZero_iff_nontrivial",
+    "FortyTwoI.BridgeProbe.bridge_iff_rh"
+  ],
+  "verdict": "negative"
+}

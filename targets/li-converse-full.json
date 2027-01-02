@@ -11,5 +11,5 @@
     "path": "specs/2026-12-05-15aab2a4.md",
     "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
   },
-  "note": "Attribution: Li's criterion converse (J. Li, 1997), proved in 42i's own analytic layer with standard axioms only. This is the converse implication (∀ n, 0 ≤ λₙ.re) → all zeros on the critical line; it does not assert λₙ ≥ 0 or prove RH. H_bridge and riemann-invariance-42i remain open."
+  "note": "Attribution: Li's criterion converse (J. Li, 1997), proved in 42i's own analytic layer with standard axioms only. This is the converse implication (∀ n, 0 ≤ λₙ.re) → all zeros on the critical line; it does not assert λₙ ≥ 0 or prove RH. H_bridge and riemann-invariance-42i are proved in the ledger by versions 0.42.424202612290418 and 0.42.424202612290429 via the published upstream Lean witness; this target itself does not assert λₙ ≥ 0 or prove RH locally."
 }

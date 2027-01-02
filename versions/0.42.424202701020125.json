@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020125",
+  "date": "2027-01-02",
+  "title": "Correspondence: T-duality fibre and symmetry breaking",
+  "summary": "Structural match: T-duality r -> 1/r produces a two-point fibre with a forced self-dual centre and no equivariant section, matching spontaneous symmetry breaking as absence of a symmetric section. Break: the physics is independent origin and carries no transfer of the analytic RH obligation.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "5b74adf813acd96b7cdb7bc18114e752304cdaf3",
+    "path": "FortyTwoI/CheckDualityVacua.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.DualityVacua.no_symmetric_vacuum",
+    "statement": "¬∃ v, FortyTwoI.Lab.DualityVacua.parity v = v",
+    "statement_sha256": "c569d9c24d53e2eb4d4b6ac67ee8c132a950531e7f474d5536cb676158dd9ff8"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T01:07:00.397Z",
+    "command": "lake env lean publish-out/check-duality-vacua.lean  # #check FortyTwoI.Lab.DualityVacua.no_symmetric_vacuum; #print axioms FortyTwoI.Lab.DualityVacua.no_symmetric_vacuum",
+    "receipt": "receipts/0.42.424202701020125.json",
+    "receipt_sha256": "5cc002280c557b14d9f14cc5c986373cf3fac67b73712e734f1738fdf3234874"
+  },
+  "track": "correspondence",
+  "phase": "3",
+  "milestone": "lab-port-phase-3",
+  "route": "exp/duality-vacua",
+  "bundle": [
+    "FortyTwoI.Lab.DualityVacua.tdu_involutive_on_samples",
+    "FortyTwoI.Lab.DualityVacua.tdu_two_point_fibre",
+    "FortyTwoI.Lab.DualityVacua.no_symmetric_section",
+    "FortyTwoI.Lab.DualityVacua.degenerate_fibre",
+    "FortyTwoI.Lab.DualityVacua.law_symmetric",
+    "FortyTwoI.Lab.DualityVacua.no_symmetric_vacuum",
+    "FortyTwoI.Lab.DualityVacua.stable_vacuum_vacuous",
+    "FortyTwoI.Lab.DualityVacua.metastable_vacuum_substantive",
+    "FortyTwoI.Lab.DualityVacua.one_bit_flips",
+    "FortyTwoI.Lab.DualityVacua.fermions_have_a_floor",
+    "FortyTwoI.Lab.DualityVacua.bosons_allow_collision"
+  ],
+  "matches": "T-duality two-point fibre, forced self-dual centre, and SSB as absence of an equivariant section",
+  "breaks": "metastability and Pauli/Bose statistics are measured physics, not 42i analytic content; no proof transfers to RH",
+  "fingerprint": "4161ee72868827a96aa43644f6af18c3f8befd76bf29247670c84301e7b552a0"
+}

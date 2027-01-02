@@ -32,6 +32,13 @@ export function renderOgSvg({ counts, targets, versions }) {
 
   const t1 = targets.find((t) => t.id === 'claim-plane-status-group') ?? targets[0]
   const t2 = targets.find((t) => t.id === 'riemann-invariance-42i') ?? targets[1]
+  const tracks = counts.tracks ?? {}
+  const trackLine = [
+    tracks['negative-control'] ? `${tracks['negative-control']} negative controls` : null,
+    tracks.correspondence ? `${tracks.correspondence} correspondences` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
 
   function targetCard(target, x) {
     if (!target) return ''
@@ -82,6 +89,7 @@ ${targetCard(t2, 612)}
   <text x="488" y="540" font-family="ui-monospace, monospace" font-size="22" fill="#484F58">·</text>
   <text x="518" y="540" font-family="ui-monospace, monospace" font-size="22" font-weight="600" fill="#8B949E">${esc(counts.retracted)} retracted</text>
   <text x="1136" y="540" text-anchor="end" font-family="ui-monospace, monospace" font-size="20" fill="#58A6FF">james-gibson.github.io/42i/</text>
+${trackLine ? `  <text x="64" y="580" font-family="ui-monospace, monospace" font-size="16" fill="#8B949E">tracks · ${esc(trackLine)} (not in headline verified)</text>` : ''}
 </svg>
 `
 }

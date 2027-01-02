@@ -3,9 +3,11 @@ import { execFileSync } from 'node:child_process'
 import { join, relative } from 'node:path'
 import {
   SITE,
+  TRACKS,
   countsOf,
   loadLedger,
   targetStatus,
+  trackOf,
 } from './ledger.mjs'
 import { renderOgSvg } from './og.mjs'
 
@@ -106,6 +108,11 @@ const generated = new Date().toISOString()
 
 function badge(state) {
   return `<span class="badge badge-${esc(state)}">${esc(state)}</span>`
+}
+
+function trackBadge(version) {
+  const track = trackOf(version)
+  return `<span class="badge badge-track badge-track-${esc(track)}">${esc(track)}</span>`
 }
 
 function table(caption, headers, rows) {
@@ -329,7 +336,7 @@ ${beforeLedgerBody}
 <section id="records" class="band split">
   <div>
     <h2>Signed records</h2>
-    <p>The history is append-only and nothing has been removed. There are <strong>${versions.length}</strong> records: ${counts.verified} verified, ${counts.conditional} conditional, ${counts.retracted} retracted.</p>
+    <p>The history is append-only and nothing has been removed. There are <strong>${versions.length}</strong> records across ${TRACKS.length} tracks: <a href="${href('history/#verified')}">${counts.tracks['analytic-verified']} analytic-verified</a> (${counts.verified} verified, ${counts.conditional} conditional, ${counts.retracted} retracted), <a href="${href('history/#negative-control')}">${counts.tracks['negative-control']} falsified / obstructed negative controls</a>, and <a href="${href('history/#correspondence')}">${counts.tracks.correspondence} cross-domain correspondences</a>. Only the analytic track feeds the headline verified count and the target tally.</p>
     <p class="meta">Latest: <a href="${href(`versions/${latestVersion.id}/`)}"><code>${esc(latestVersion.id)}</code></a> — ${esc(latestVersion.title)}${firstVersion ? ` · Earliest pinned record: <a href="${href(`versions/${firstVersion.id}/`)}"><code>${esc(firstVersion.id)}</code></a>` : ''}</p>
   </div>
   <aside class="aside">
@@ -344,23 +351,97 @@ ${beforeLedgerBody}
   </aside>
 </section>`
 
+const negativeControl = versions.filter((version) => version.status === 'verified' && trackOf(version) === 'negative-control')
+const correspondence = versions.filter((version) => version.status === 'verified' && trackOf(version) === 'correspondence')
+const trackFilterBar = `<div class="track-filter" role="group" aria-label="Filter verified records by track">
+  <span class="track-filter-label">Track:</span>
+  <button type="button" data-track-filter="all" aria-pressed="true">All (${verified.length})</button>
+  ${TRACKS.map((track) => `<button type="button" data-track-filter="${esc(track)}" aria-pressed="false">${esc(track)} (${verified.filter((v) => trackOf(v) === track).length})</button>`).join(' ')}
+</div>`
+const trackFilterScript = `<script>
+(function () {
+  var bar = document.querySelector('.track-filter');
+  if (!bar) return;
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#verified tbody tr[data-track]'));
+  bar.addEventListener('click', function (e) {
+    var button = e.target.closest('button[data-track-filter]');
+    if (!button) return;
+    var track = button.getAttribute('data-track-filter');
+    bar.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+    });
+    rows.forEach(function (row) {
+      row.hidden = track !== 'all' && row.getAttribute('data-track') !== track;
+    });
+  });
+})();
+</script>`
+const verifiedTable = `<div class="table-wrap"><table>
+  <caption class="sr-only">Verified versions</caption>
+  <thead><tr><th scope="col">Version</th><th scope="col">Title</th><th scope="col">Track</th><th scope="col">Theorem</th><th scope="col">Proof commit</th><th scope="col">Date</th></tr></thead>
+  <tbody>${verified
+    .map((version) => {
+      const cells = versionRow(version)
+      return `<tr data-track="${esc(trackOf(version))}">${cells.slice(0, 2).map((cell) => `<td>${cell}</td>`).join('')}<td>${trackBadge(version)}</td>${cells.slice(2).map((cell) => `<td>${cell}</td>`).join('')}</tr>`
+    })
+    .join('')}</tbody>
+</table></div>`
+
 const historyBody = `<section class="hero">
   <p class="kicker">Record history</p>
   <h1>Every signed record, kept.</h1>
-  <p class="lead">The deployed results view leads with outcomes; this archive keeps the full append-only trail of versions, receipts, commits and retractions.</p>
+  <p class="lead">The deployed results view leads with outcomes; this archive keeps the full append-only trail of versions, receipts, commits and retractions. Negative controls and cross-domain correspondences are tagged by track and do not inflate the headline verified count.</p>
 </section>
 
 <section id="verified" class="band">
   <div class="section-head">
     <h2>Verified versions</h2>
-    <p>Unconditional: no open hypotheses, zero <code>sorry</code>, standard axioms.</p>
+    <p>Unconditional: no open hypotheses, zero <code>sorry</code>, standard axioms. Filter the table by track; only <code>analytic-verified</code> feeds the headline count and the proved targets.</p>
   </div>
+  ${trackFilterBar}
   ${
     verified.length
-      ? table('Verified versions', ['Version', 'Title', 'Theorem', 'Proof commit', 'Date'], verified.map(versionRow))
+      ? verifiedTable
       : empty('No verified versions yet. A version appears here only after <code>add-version</code> accepts a receipt with <code>status: verified</code>, zero <code>sorry</code>, and the standard axioms.')
   }
+  ${trackFilterScript}
 </section>
+
+${
+  negativeControl.length
+    ? `<section id="negative-control" class="band">
+  <div class="section-head">
+    <h2>Falsified / Obstructed Routes</h2>
+    <p>Negative controls: scope-boundary proofs, refuted lifts, and natural definitions unavailable at the zeros. Each receipt is checked Lean; none is an analytic proof of the target.</p>
+  </div>
+  ${table('Falsified and obstructed routes', ['Version', 'Title', 'Verdict', 'Theorem', 'Date'], negativeControl.map((version) => [
+    `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a>`,
+    esc(version.title),
+    `<code>${esc(version.verdict ?? 'negative-control')}</code>`,
+    `<code>${esc(version.theorem.name)}</code>`,
+    esc(version.date),
+  ]))}
+</section>`
+    : ''
+}
+
+${
+  correspondence.length
+    ? `<section id="correspondence" class="band">
+  <div class="section-head">
+    <h2>Cross-Domain Correspondences</h2>
+    <p>Structural matches across domains, each labelled with what matches and what breaks. Analytic obligations stay in the analytic track; these receipts are not transferred proofs. Machine-readable: <a href="${href('correspondences.json')}"><code>correspondences.json</code></a>.</p>
+  </div>
+  ${table('Cross-domain correspondences', ['Version', 'Title', 'Theorem', 'Proof commit', 'Date'], correspondence.map((version) => [
+    `<a href="${href(`versions/${version.id}/`)}"><strong>${esc(version.id)}</strong></a>`,
+    esc(version.title),
+    `<code>${esc(version.theorem.name)}</code>`,
+    `<a href="${commitUrl(version.proof.repo, version.proof.commit)}"><code>${esc(short(version.proof.commit))}</code></a>`,
+    esc(version.date),
+  ]))}
+</section>`
+    : ''
+}
 
 <section id="conditional" class="band">
   <div class="section-head">
@@ -507,6 +588,7 @@ const contractBody = `<article class="prose">
     <tbody>
       <tr><td><code>id</code>, <code>date</code>, <code>title</code>, <code>summary</code></td><td>the label and the one-paragraph claim</td></tr>
       <tr><td><code>status</code></td><td><code>verified</code>, <code>conditional</code>, or <code>retracted</code></td></tr>
+      <tr><td><code>track</code></td><td>optional: <code>analytic-verified</code> (the default for records without the field), <code>negative-control</code>, or <code>correspondence</code></td></tr>
       <tr><td><code>spec</code></td><td>the brief snapshot and its SHA-256</td></tr>
       <tr><td><code>proof</code></td><td>repository, commit, file, Lean toolchain, mathlib commit</td></tr>
       <tr><td><code>theorem</code></td><td>the Lean name, the exact statement text, and its hash; optionally <code>covers</code>, the statements a receipt theorem rolls up</td></tr>
@@ -558,6 +640,16 @@ const contractBody = `<article class="prose">
       <tr><td>${badge('retracted')}</td><td>Kept for history with a reason and a timestamp. A retraction does not delete the evidence.</td></tr>
     </tbody>
   </table></div>
+
+  <h2>The tracks</h2>
+  <p>Every receipt still passes the same build, <code>sorry</code>, axiom and hash checks. The
+  <code>track</code> field says what kind of claim it is. <code>analytic-verified</code> is the
+  primary track and the only one that feeds the headline verified count and the proved-target tally;
+  records published before this field existed default to it. <code>negative-control</code> holds
+  scope-boundary proofs, refuted lifts and obstructed definitions, so dead ends reinforce credibility
+  without inflating the verified count. <code>correspondence</code> holds cross-domain structural
+  matches, each labelled with what matches structurally and what breaks; no analytic obligation is
+  transferred from a physical analogy.</p>
 
   <h2>The fingerprint</h2>
   <p>The fingerprint is a SHA-256 over the canonical JSON of the record, with the fingerprint field
@@ -697,7 +789,24 @@ function versionPage(version) {
   <h1>${esc(pageTitle)}</h1>
   ${isWitnessVersion(version) ? `<p class="note"><strong>Provenance note:</strong> the upstream witness was built from source by the <code>rh-witness-action</code> runner; this ledger restores that published release artifact and checks the axiom line over its imported declarations rather than recompiling upstream in this build. The displayed title and summary are an amended presentation; the immutable signed record keeps the original fields “source-built upstream claim” / “source-built witness cache” in <a href="${href(`ledger.json`)}">ledger.json</a> and the receipt.</p>` : ''}
   <p class="lead">${esc(pageSummary)}</p>
-  <p>${badge(version.status)} ${targetLine}</p>
+  <p>${badge(version.status)} ${trackBadge(version)} ${targetLine}</p>
+  ${
+    version.route
+      ? `<p class="meta">Lab route: <code>${esc(version.route)}</code>${version.milestone ? ` · Milestone: <code>${esc(version.milestone)}</code>` : ''}${version.bundle?.length ? ` · ${version.bundle.length} checked declarations in the bundle` : ''}</p>`
+      : ''
+  }
+  ${
+    version.verdict
+      ? `<p class="note"><strong>Negative-control verdict:</strong> <code>${esc(version.verdict)}</code>. This is a checked Lean statement about a dead end or scope boundary, not a proof of the target.</p>`
+      : ''
+  }
+  ${
+    version.matches || version.breaks
+      ? `<p class="note"><strong>Structural match:</strong> ${esc(version.matches ?? '—')}</p>
+  <p class="note"><strong>Where it breaks:</strong> ${esc(version.breaks ?? '—')}</p>
+  <p class="meta">Correspondence receipts are checked Lean statements about structural analogies; analytic obligations remain in the analytic-verified track.</p>`
+      : ''
+  }
 
   <h2>The theorem</h2>
   <p class="label">Pinned Lean statement</p>
@@ -1094,10 +1203,30 @@ const ledger = {
   site: SITE.title,
   generated,
   counts,
+  tracks: TRACKS,
+  defaults: { track: 'analytic-verified' },
   targets: targets.map((target) => ({ ...target, status: targetStates.get(target.id) })),
   versions,
 }
 writeFileSync(join(dist, 'ledger.json'), `${JSON.stringify(ledger, null, 2)}\n`, 'utf8')
+
+// A companion file for the cross-domain track: structural matches and breaks
+// travel beside the checked receipts, never inside the analytic verified count.
+const correspondencesFile = {
+  schema: 1,
+  generated,
+  note: 'Cross-domain structural correspondences from lean-42i-lab. Each receipt is checked Lean; analytic obligations stay in the analytic-verified track.',
+  entries: correspondence.map((version) => ({
+    id: version.id,
+    version: href(`versions/${version.id}/`),
+    route: version.route,
+    theorem: version.theorem.name,
+    statement_sha256: version.theorem.statement_sha256,
+    matches: version.matches ?? null,
+    breaks: version.breaks ?? null,
+  })),
+}
+writeFileSync(join(dist, 'correspondences.json'), `${JSON.stringify(correspondencesFile, null, 2)}\n`, 'utf8')
 
 const llmsVersionTitle = (version) => displayVersionTitle(version)
 
@@ -1117,6 +1246,18 @@ const llms = [
   '## Pull quote',
   '',
   "> Upstream proves the theorem in 818 Lean files and 479,102 lines at upstream main, commit cd181234705059a5719c24808d66945e79a23cab (`find src -name '*.lean' -print0 | xargs -0 wc -l`). Reviewing the change that uses it does not mean reading that: the bridge that imports the witness and discharges the target is 60 Lean lines, against a 479,102-line dependency. The smaller layer did not replace the proof — it made the review delta readable, with provenance written into the receipt. — 2026-12-29",
+  '',
+  '## Why 42i',
+  '',
+  '42i is a contract discipline earned against its own failure mode: session 85984c52',
+  'looped for ~40 minutes on TestRungBoundaryAlert (two legitimate threshold models, a',
+  'shifted context/cache ratio, a fix written and reverted three days earlier, and a',
+  'compaction briefing that still carried the answer). The resolution was a contract and a',
+  'check — split rung detection from boundary detection, add the TotalDistance > 0 guard,',
+  'pin the spec, falsify before shipping (2e93258, v0.2.0). Published versions inherit that',
+  'rule: immutable records, exact statement hashes, zero sorry, standard axioms only, and a',
+  'guard that refuses a receipt disagreeing with its record. Evidence dossier:',
+  'references/claude-code-cache-scope.md.',
   '',
   '## Rule',
   '',
@@ -1156,12 +1297,25 @@ const llms = [
     return `- ${target.title} (${state.state}): ${target.statement}${provedBy} — ${absolute()}#target-${target.id}`
   }),
   '',
+  '## Tracks',
+  '',
+  ...TRACKS.map(
+    (track) =>
+      `- ${track}: ${counts.tracks[track]} records${
+        track === 'analytic-verified'
+          ? ' — the only track feeding the headline verified count and proved targets'
+          : track === 'negative-control'
+            ? ' — falsified or obstructed routes, checked Lean and kept out of the headline count'
+            : ' — cross-domain structural correspondences, each labelled with what matches and what breaks'
+      }.`,
+  ),
+  '',
   '## Versions',
   '',
   ...(versions.length
     ? versions.map(
         (version) =>
-          `- ${version.id} — ${llmsVersionTitle(version)} (${version.status}; theorem ${version.theorem.name}; ${absolute(
+          `- ${version.id} — ${llmsVersionTitle(version)} (${version.status}; track ${trackOf(version)}; theorem ${version.theorem.name}; ${absolute(
             `versions/${version.id}/`,
           )})`,
       )

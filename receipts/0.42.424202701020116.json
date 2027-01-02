@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020116",
+  "date": "2027-01-02",
+  "title": "Upstream interface: what an external citation costs",
+  "summary": "Mathlib RiemannHypothesis implies the strip form, hence H_bridge and the target, in ten locally proved lines; the 300k-line upstream proof is not built here, so a citation records a documented integration rather than a local discharge.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "d163a52168f5acc75399b0a722e20cbc28014671",
+    "path": "FortyTwoI/CheckUpstreamInterface.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.UpstreamInterface.cite_upstream",
+    "statement": "s.re = 1 / 2",
+    "statement_sha256": "c245ef09e5cb5ad55da17ed4c4986b4645234e1fc4bd46db4b9ff3316a3683d1"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:58:00.353Z",
+    "command": "lake env lean publish-out/check-upstream-interface.lean  # #check FortyTwoI.Lab.UpstreamInterface.cite_upstream; #print axioms FortyTwoI.Lab.UpstreamInterface.cite_upstream"
+  },
+  "track": "analytic-verified",
+  "phase": "1",
+  "milestone": "lab-port-phase-1",
+  "route": "exp/upstream-interface",
+  "bundle": [
+    "FortyTwoI.Lab.UpstreamInterface.mathlib_rh_implies_strip",
+    "FortyTwoI.Lab.UpstreamInterface.mathlib_rh_implies_bridge",
+    "FortyTwoI.Lab.UpstreamInterface.cite_upstream"
+  ],
+  "related_versions": [
+    "0.42.424202701020106",
+    "0.42.424202701020105"
+  ]
+}

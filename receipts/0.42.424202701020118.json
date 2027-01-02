@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020118",
+  "date": "2027-01-02",
+  "title": "Ordinal charge: the integer shadow is lossy",
+  "summary": "The integer departure collapses 1/2 and 3/4 to 0 while their real departures differ (0 versus 1/4), so an Int-valued shadow cannot carry the bridge.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "e1592c6064c09b6355ad74622949a770947e16af",
+    "path": "FortyTwoI/CheckOrdinalCharge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.OrdinalCharge.departureInt_collapses",
+    "statement": "FortyTwoI.Lab.OrdinalCharge.departureInt ↑(1 / 2) = FortyTwoI.Lab.OrdinalCharge.departureInt ↑(3 / 4)",
+    "statement_sha256": "9efc42cb55d350e3a70074303b656519865083234e6218deb9df77cdd8f7ff0b"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T01:00:00.000Z",
+    "command": "lake env lean publish-out/check-ordinal-charge.lean  # #check FortyTwoI.Lab.OrdinalCharge.departureInt_collapses; #print axioms FortyTwoI.Lab.OrdinalCharge.departureInt_collapses"
+  },
+  "track": "negative-control",
+  "phase": "2",
+  "milestone": "lab-port-phase-2",
+  "route": "exp/ordinal-charge",
+  "bundle": [
+    "FortyTwoI.Lab.OrdinalCharge.departureInt_collapses",
+    "FortyTwoI.Lab.OrdinalCharge.departure_re_differs"
+  ],
+  "verdict": "lossy"
+}

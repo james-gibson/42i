@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020100",
+  "date": "2027-01-02",
+  "title": "Assembly: three-module split composes from exports",
+  "summary": "Reflect <- Selector <- Main compiles from exports only; assembled restates no proof, so the split is checked by compilation. Davenport-Heilbronn is proven for a constructed series but not formalized for zeta and is not needed for the toy witness.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "e2c905d068739f31f240708e6697ff1a25210263",
+    "path": "FortyTwoI/CheckAssembly.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.Assembly.Main.assembled",
+    "statement": "(∀ (s : ℂ), FortyTwoI.Lab.Assembly.Reflect.tau s = s ↔ s = 1 / 2) ∧\n    (∃ f, FortyTwoI.Lab.Assembly.Reflect.Shadow f ∧ FortyTwoI.Lab.Assembly.Reflect.OnLine f) ∧\n      (∃ f, FortyTwoI.Lab.Assembly.Reflect.Shadow f ∧ ¬FortyTwoI.Lab.Assembly.Reflect.OnLine f) ∧\n        (∀ (P : (ℂ → ℂ) → Prop),\n            FortyTwoI.Lab.Assembly.Selector.IsSelector P →\n              ¬∀ (f : ℂ → ℂ), FortyTwoI.Lab.Assembly.Reflect.Shadow f → P f) ∧\n          ∃ P, FortyTwoI.Lab.Assembly.Selector.IsSelector P",
+    "statement_sha256": "66472bd2da61e4a5d37925f6d80d37a48bdf2f3bfe9bcb746658e94aaf00b60f"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:42:00.185Z",
+    "command": "lake env lean publish-out/check-assembly.lean  # #check FortyTwoI.Lab.Assembly.Main.assembled; #print axioms FortyTwoI.Lab.Assembly.Main.assembled"
+  },
+  "track": "analytic-verified",
+  "phase": "1",
+  "milestone": "lab-port-phase-1",
+  "route": "exp/assembly",
+  "bundle": [
+    "FortyTwoI.Lab.Assembly.Reflect.tau_fixed_point",
+    "FortyTwoI.Lab.Assembly.Reflect.witness_shadow",
+    "FortyTwoI.Lab.Assembly.Reflect.witness_not_onLine",
+    "FortyTwoI.Lab.Assembly.Selector.selector_not_entailed",
+    "FortyTwoI.Lab.Assembly.Selector.selector_exists",
+    "FortyTwoI.Lab.Assembly.Main.assembled"
+  ],
+  "related_versions": [
+    "0.42.424202701020040",
+    "0.42.424202701020041"
+  ]
+}

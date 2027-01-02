@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020041",
+  "date": "2027-01-02",
+  "title": "Full argument: one reflection law at three centres",
+  "summary": "One reflection law instantiated at 0, 42 and 1/2 yields the shape collision and the content separation: on-line and off-line objects share the shadow while no selector is entailed; still the toy shadow, no Departure or zeta claim.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "e68e4f4b551b06bf730adea4b7f4bd86d20f330e",
+    "path": "FortyTwoI/CheckFullArgument.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.FullArgument.full_argument",
+    "statement": "(∀ (c x : ℂ), FortyTwoI.Lab.FullArgument.reflect c x = x ↔ x = c) ∧\n    (∀ (c x : ℂ), star c = c → (FortyTwoI.Lab.FullArgument.reflectConj c x = x ↔ x.re = c.re)) ∧\n      (∃ f, FortyTwoI.Lab.FullArgument.Shadow f ∧ FortyTwoI.Lab.FullArgument.OnLine f) ∧\n        (∃ f, FortyTwoI.Lab.FullArgument.Shadow f ∧ ¬FortyTwoI.Lab.FullArgument.OnLine f) ∧\n          (∀ (P : (ℂ → ℂ) → Prop),\n              FortyTwoI.Lab.FullArgument.Selector P → ¬∀ (f : ℂ → ℂ), FortyTwoI.Lab.FullArgument.Shadow f → P f) ∧\n            ∃ P, FortyTwoI.Lab.FullArgument.Selector P",
+    "statement_sha256": "35ccfcd20c39f0e8386df1176144b603a81ad8546cc8f6a59b2bdb73468138c4"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:41:00.069Z",
+    "command": "lake env lean publish-out/check-full-argument.lean  # #check FortyTwoI.Lab.FullArgument.full_argument; #print axioms FortyTwoI.Lab.FullArgument.full_argument",
+    "receipt": "receipts/0.42.424202701020041.json",
+    "receipt_sha256": "becec210ec3c9b491b7327d8185b23e7f5a42b3dce68d5b07ed375f4e8f53586"
+  },
+  "track": "analytic-verified",
+  "phase": "1",
+  "milestone": "lab-port-phase-1",
+  "route": "exp/full-argument",
+  "bundle": [
+    "FortyTwoI.Lab.FullArgument.reflect_involution",
+    "FortyTwoI.Lab.FullArgument.reflect_fixed_iff",
+    "FortyTwoI.Lab.FullArgument.reflect_flips",
+    "FortyTwoI.Lab.FullArgument.reflect_midpoint",
+    "FortyTwoI.Lab.FullArgument.reflectConj_involution",
+    "FortyTwoI.Lab.FullArgument.reflectConj_fixed_iff",
+    "FortyTwoI.Lab.FullArgument.centre_null",
+    "FortyTwoI.Lab.FullArgument.centre_42",
+    "FortyTwoI.Lab.FullArgument.centre_half",
+    "FortyTwoI.Lab.FullArgument.line_42",
+    "FortyTwoI.Lab.FullArgument.line_half",
+    "FortyTwoI.Lab.FullArgument.null_inhabited",
+    "FortyTwoI.Lab.FullArgument.three_zeros",
+    "FortyTwoI.Lab.FullArgument.values_collapse",
+    "FortyTwoI.Lab.FullArgument.conjugate_product_real",
+    "FortyTwoI.Lab.FullArgument.conjugate_42",
+    "FortyTwoI.Lab.FullArgument.witness_shadow",
+    "FortyTwoI.Lab.FullArgument.witness_not_onLine",
+    "FortyTwoI.Lab.FullArgument.partner_onLine",
+    "FortyTwoI.Lab.FullArgument.shadow_not_sufficient",
+    "FortyTwoI.Lab.FullArgument.selector_not_entailed",
+    "FortyTwoI.Lab.FullArgument.selector_exists",
+    "FortyTwoI.Lab.FullArgument.collision_shape",
+    "FortyTwoI.Lab.FullArgument.content_does_not_collide",
+    "FortyTwoI.Lab.FullArgument.full_argument"
+  ],
+  "related_versions": [
+    "0.42.424202701020040",
+    "0.42.424202701020100"
+  ],
+  "fingerprint": "fcd7fedadcd7cb33eb55eea158f0ce0fa8df3dd7a05d92dca45e9a77bb7dcf8c"
+}

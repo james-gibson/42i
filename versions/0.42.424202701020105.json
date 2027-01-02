@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020105",
+  "date": "2027-01-02",
+  "title": "Bridge decomposition: certificate is inert",
+  "summary": "H_bridge is OneSided up to Iff.rfl; three of its four primitives are theorems, the combinatorial certificate adds nothing, and the anchor does not force the inequality, so the obligation is the analytic inequality alone.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "ce7ee403688b67e643e0fef46c74294d33940f27",
+    "path": "FortyTwoI/CheckBridgeDecomposition.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.BridgeDecomposition.bridge_decomposition",
+    "statement": "(FortyTwoI.Lab.BridgeDecomposition.PlanePair ∧\n      FortyTwoI.Lab.BridgeDecomposition.Quorum ∧ FortyTwoI.Lab.BridgeDecomposition.ChainCert) ∧\n    (FortyTwoI.Lab.BridgeDecomposition.PlanePair ∧\n            FortyTwoI.Lab.BridgeDecomposition.Quorum ∧\n              FortyTwoI.Lab.BridgeDecomposition.ChainCert ∧ FortyTwoI.Lab.BridgeDecomposition.AnchorCert →\n          FortyTwoI.Lab.BridgeDecomposition.OneSided ↔\n        FortyTwoI.Lab.BridgeDecomposition.AnchorCert → FortyTwoI.Lab.BridgeDecomposition.OneSided) ∧\n      ¬∀ (Carrier : Type) (IsZero : Carrier → Prop) (departure : Carrier → ℝ),\n          (∃ z, IsZero z ∧ departure z = 0) → ∀ (z : Carrier), IsZero z → 0 ≤ departure z",
+    "statement_sha256": "cc682b21a585e5cee0ec565c32669e79f0544ba378baa60cbf464f1000fb62f1"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:47:00.440Z",
+    "command": "lake env lean publish-out/check-bridge-decomposition.lean  # #check FortyTwoI.Lab.BridgeDecomposition.bridge_decomposition; #print axioms FortyTwoI.Lab.BridgeDecomposition.bridge_decomposition",
+    "receipt": "receipts/0.42.424202701020105.json",
+    "receipt_sha256": "ff008889520a8edbbcde65f9d34b09737e20cfada624e235787a7f276dc1666c"
+  },
+  "track": "analytic-verified",
+  "phase": "1",
+  "milestone": "lab-port-phase-1",
+  "route": "exp/bridge-decomposition",
+  "bundle": [
+    "FortyTwoI.Lab.BridgeDecomposition.oneSided_iff_bridge",
+    "FortyTwoI.Lab.BridgeDecomposition.certificate_provable",
+    "FortyTwoI.Lab.BridgeDecomposition.certificate_inert",
+    "FortyTwoI.Lab.BridgeDecomposition.anchor_not_forcing",
+    "FortyTwoI.Lab.BridgeDecomposition.bridge_decomposition"
+  ],
+  "related_versions": [
+    "0.42.424202701020106",
+    "0.42.424202701020116"
+  ],
+  "fingerprint": "7243d489c71926b5625b72d16c35ae4847cbb243a32d564a0990a7a1a2adfed7"
+}

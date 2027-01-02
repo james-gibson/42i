@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020112",
+  "date": "2027-01-02",
+  "title": "Frame paradox: a frame change creates paradoxes",
+  "summary": "The same point on Re = 1/2 acquires negative departure in a rotated frame, so the paradox value is frame-dependent; only the twin frame, fixed by 1 - star s = s, has no paradox.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "8be187fddfe4d255982bfb73ef2b91b55df73f95",
+    "path": "FortyTwoI/CheckFrameParadox.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.FrameParadox.paradox_in_rotated_frame",
+    "statement": "∃ s, s.re = 1 / 2 ∧ (FortyTwoI.Lab.FrameParadox.rot (Real.pi / 2) s).re < 1 / 2",
+    "statement_sha256": "9f1de7e7e021d980f4b1fbf46913d13fc998535492321287b4eb4db72704a9dd"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:54:00.221Z",
+    "command": "lake env lean publish-out/check-frame-paradox.lean  # #check FortyTwoI.Lab.FrameParadox.paradox_in_rotated_frame; #print axioms FortyTwoI.Lab.FrameParadox.paradox_in_rotated_frame"
+  },
+  "track": "negative-control",
+  "phase": "2",
+  "milestone": "lab-port-phase-2",
+  "route": "exp/frame-paradox",
+  "bundle": [
+    "FortyTwoI.Lab.FrameParadox.rot_re",
+    "FortyTwoI.Lab.FrameParadox.paradox_in_rotated_frame",
+    "FortyTwoI.Lab.FrameParadox.twin_fixes_line"
+  ],
+  "verdict": "scope-boundary"
+}

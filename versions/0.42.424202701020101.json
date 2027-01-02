@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020101",
+  "date": "2027-01-02",
+  "title": "Converse shape: symmetry alone is insufficient",
+  "summary": "tau-invariance fixes the place 1/2 but admits (s-3)(s+2) with an off-line zero; automorphy therefore cannot be substituted for a converse theorem, and H_bridge is the named converse hypothesis.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "911767c67733aef10c8b12aa798c2e6515d02aea",
+    "path": "FortyTwoI/CheckConverseShape.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.ConverseShape.converse_needs_more",
+    "statement": "∃ f g,\n    FortyTwoI.Lab.ConverseShape.TauInvariant f ∧\n      FortyTwoI.Lab.ConverseShape.TauInvariant g ∧\n        FortyTwoI.Lab.ConverseShape.ZerosOnLine f ∧ ¬FortyTwoI.Lab.ConverseShape.ZerosOnLine g",
+    "statement_sha256": "97b909b6526e572c26076e9619c05042eb6187e82f7b98a8f8cdf3111f674d89"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:43:00.296Z",
+    "command": "lake env lean publish-out/check-converse-shape.lean  # #check FortyTwoI.Lab.ConverseShape.converse_needs_more; #print axioms FortyTwoI.Lab.ConverseShape.converse_needs_more",
+    "receipt": "receipts/0.42.424202701020101.json",
+    "receipt_sha256": "ca2f67735417e4aad035d5e05e355ec1a9378fe1af69fc39598527132c1e3d66"
+  },
+  "track": "analytic-verified",
+  "phase": "1",
+  "milestone": "lab-port-phase-1",
+  "route": "exp/converse-shape",
+  "bundle": [
+    "FortyTwoI.Lab.ConverseShape.tau_involution",
+    "FortyTwoI.Lab.ConverseShape.online_instance",
+    "FortyTwoI.Lab.ConverseShape.offline_instance",
+    "FortyTwoI.Lab.ConverseShape.offline_zero",
+    "FortyTwoI.Lab.ConverseShape.offline_not_on_line",
+    "FortyTwoI.Lab.ConverseShape.symmetry_not_sufficient",
+    "FortyTwoI.Lab.ConverseShape.converse_needs_more",
+    "FortyTwoI.Lab.ConverseShape.pairing_is_conj_iff_line"
+  ],
+  "related_versions": [
+    "0.42.424202701020102",
+    "0.42.424202701020103",
+    "0.42.424202701020104"
+  ],
+  "fingerprint": "290ef560c638089ac24af20364b2133e6e008f61cf74dc8a26d91ec93cd4ac5d"
+}

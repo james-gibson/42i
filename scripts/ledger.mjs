@@ -29,6 +29,10 @@ export const SITE = {
 export const STANDARD_AXIOMS = ['Classical.choice', 'Quot.sound', 'propext']
 
 export const STATUSES = ['verified', 'conditional', 'retracted']
+export const TRACKS = ['analytic-verified', 'negative-control', 'correspondence']
+export const DEFAULT_TRACK = 'analytic-verified'
+/** Legacy records predate `track` and belong to the primary analytic track. */
+export const trackOf = (version) => version.track ?? DEFAULT_TRACK
 export const ID_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 
 /**
@@ -224,13 +228,20 @@ export function targetStatus(target, versions) {
 }
 
 export function countsOf(versions, targets) {
+  // Headline counts cover the primary analytic track only. Negative controls and
+  // cross-domain correspondences are real receipts, kept in their own tracks so
+  // they never inflate the headline verified count or the target tally.
+  const primary = versions.filter((v) => trackOf(v) === DEFAULT_TRACK)
   return {
-    verified: versions.filter((v) => v.status === 'verified').length,
-    conditional: versions.filter((v) => v.status === 'conditional').length,
-    retracted: versions.filter((v) => v.status === 'retracted').length,
+    verified: primary.filter((v) => v.status === 'verified').length,
+    conditional: primary.filter((v) => v.status === 'conditional').length,
+    retracted: primary.filter((v) => v.status === 'retracted').length,
     versions: versions.length,
     targets: targets.length,
     proved: targets.filter((t) => targetStatus(t, versions).state === 'proved').length,
+    tracks: Object.fromEntries(
+      TRACKS.map((track) => [track, versions.filter((v) => trackOf(v) === track).length]),
+    ),
   }
 }
 
@@ -452,6 +463,9 @@ export function validateCore(record, root) {
   }
   if (typeof record.title !== 'string' || !record.title.trim()) errors.push('title: must be non-empty')
   if (typeof record.summary !== 'string' || !record.summary.trim()) errors.push('summary: must be non-empty')
+  if (record.track !== undefined && !TRACKS.includes(record.track)) {
+    errors.push(`track: must be one of ${TRACKS.join(', ')}`)
+  }
   checkSpec(record.spec, root, errors)
   checkProof(record.proof, errors)
   checkTheorem(record.theorem, errors)

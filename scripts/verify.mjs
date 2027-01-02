@@ -49,6 +49,7 @@ const required = [
   'sitemap.xml',
   'llms.txt',
   'ledger.json',
+  'correspondences.json',
   'contract/index.html',
   'assets/styles.css',
 ]
@@ -188,6 +189,23 @@ for (const target of targets) {
   if (!home.includes(`id="target-${target.id}"`)) fail('target', `home page does not render target ${target.id}`)
   const state = targetStatus(target, versions).state
   if (!home.includes(`badge-${state}`)) fail('target', `home page does not show ${target.id} as ${state}`)
+}
+const history = read(join(dist, 'history/index.html'))
+for (const track of ['negative-control', 'correspondence']) {
+  if (expectedCounts.tracks[track] > 0 && !history.includes(`id="${track}"`)) {
+    fail('track', `history page has no ${track} section`)
+  }
+}
+const correspondenceVersions = versions.filter((v) => (v.track ?? 'analytic-verified') === 'correspondence')
+const companion = JSON.parse(read(join(dist, 'correspondences.json')))
+if (companion.entries?.length !== correspondenceVersions.length) {
+  fail('correspondences', 'correspondences.json does not list every correspondence version')
+}
+for (const version of correspondenceVersions) {
+  const entry = companion.entries?.find((candidate) => candidate.id === version.id)
+  if (!entry || !entry.matches || !entry.breaks) {
+    fail('correspondences', `correspondences.json has no labelled match/break for ${version.id}`)
+  }
 }
 
 // --- 7. links resolve inside the mount -----------------------------------

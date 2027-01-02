@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701020117",
+  "date": "2027-01-02",
+  "title": "Readings map: the Euler series diverges at zeros",
+  "summary": "Mathlib proves zeta s = sum 1/n^s only for 1 < Re s, while non-trivial zeros have Re < 1; the canonical series reading is unavailable exactly where a reading is needed.",
+  "status": "verified",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i-lab",
+    "commit": "1943db1d1503d3946a6cf74a3f6bd7e7105cd63c",
+    "path": "FortyTwoI/CheckReadings.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Lab.Readings.series_reading_unavailable",
+    "statement": "¬∃ (_ : 1 < s.re), riemannZeta s = ∑' (n : ℕ), 1 / ↑n ^ s",
+    "statement_sha256": "a2ed500339af4ad54fdccfdc5ba9d6c20a4ed3ff0c2741824fa099a0aa855f27"
+  },
+  "hypotheses": [],
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i-lab/actions",
+    "built_at": "2027-01-02T00:59:00.058Z",
+    "command": "lake env lean publish-out/check-readings-map.lean  # #check FortyTwoI.Lab.Readings.series_reading_unavailable; #print axioms FortyTwoI.Lab.Readings.series_reading_unavailable",
+    "receipt": "receipts/0.42.424202701020117.json",
+    "receipt_sha256": "7fd6bf2dcafea6a77c8d5d9996d721525aadbdfb33b1c849909bd206dd0a5d7d"
+  },
+  "track": "negative-control",
+  "phase": "2",
+  "milestone": "lab-port-phase-2",
+  "route": "exp/readings-map",
+  "bundle": [
+    "FortyTwoI.Lab.Readings.series_reading",
+    "FortyTwoI.Lab.Readings.zero_outside_series_domain",
+    "FortyTwoI.Lab.Readings.series_reading_unavailable"
+  ],
+  "verdict": "obstructed",
+  "fingerprint": "afa1b7cac14d6717ebc60d28e5a57db2f70ac6fa72fddfcadca8ab824b6bfe5b"
+}

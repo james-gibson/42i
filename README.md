@@ -11,6 +11,12 @@ Live: <https://james-gibson.github.io/42i/> · Repo: `james-gibson/42i`
 the receipts, the contract and the site. It does not build Lean and it does not claim a theorem is
 true because a commit message says so.
 
+## Why 42i
+
+42i's contract discipline was earned against its own failure mode, not designed in a clean room. In Claude Code session `85984c52` (2026-03-31 to 2026-04-03), the agent looped for roughly forty minutes on `TestRungBoundaryAlert`: two legitimate threshold models, a shifted context/cache ratio, a correct fix written and reverted three days earlier, and a compaction briefing that still carried the answer. The resolution was a contract and a check — split rung detection from boundary detection, add the `TotalDistance > 0` zero-point guard, pin the spec, falsify before shipping (`2e93258`, v0.2.0).
+
+That provenance is the value-add. A published version is immutable; its receipt pins exact statement hashes, zero `sorry`, and only Lean's three standard axioms; `add-version` refuses any record whose receipt disagrees with it. The same discipline generalizes to cache-object identity and gated rollouts — the prefix-byte failure class documented publicly in `anthropics/claude-code#40652`, `#40524`, `#46829` and the April 23 post-mortem, and closed by ~80 subsequent ratchet fixes. The full evidence dossier is in `references/claude-code-cache-scope.md`.
+
 ## At seed time (2026-12-05)
 
 - **0 verified versions.**
@@ -126,6 +132,25 @@ A version is **verified** only when the build passes, `sorry_count` is 0, every 
 receipt and record agree. A **conditional** version is the same machine check with the theorem
 taking named hypotheses (`H_pos`, `H_cal`); it proves the conditional statement, not the target.
 A **retracted** version stays for history with a reason.
+
+## Tracks
+
+Every version passes the same checks and may carry a `track` field; records without one default to
+`analytic-verified`. The headline verified count and the proved-target tally include only that
+primary track. `negative-control` holds checked scope-boundary proofs, refuted lifts and obstructed
+definitions; `correspondence` holds cross-domain structural matches, each labelled with what matches
+and what breaks. `ledger.json` exposes both the per-version `track` and a `counts.tracks` breakdown,
+and the history table filters on it.
+
+Selected `exp/*` routes ported from `lean-42i-lab`:
+
+- `analytic-verified` — `bridge-argument`, `full-argument`, `assembly`, `converse-shape`,
+  `axiom-vs-hypothesis`, `anti-converse`, `bridge-selector`, `bridge-decomposition`,
+  `bridge-iff-rh`, `upstream-interface`.
+- `negative-control` — `pnt-checkpoint`, `two-places`, `rotated-frame`, `frame-paradox`,
+  `folded-carrier`, `readings-map`, `ordinal-charge`, `log-derivative`.
+- `correspondence` — `time-arrow`, `half-turn-falsifier`, `zero-types`, `duality-vacua`,
+  `level-repulsion`.
 
 ## Add a version
 
