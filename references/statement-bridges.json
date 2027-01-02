@@ -178,10 +178,43 @@
         "exp/witness-asymmetry",
         "exp/numeric-shadow"
       ]
+    },
+    {
+      "conditional_probe": "FortyTwoI.Bridge.escape_probe_witness_nonempty / halting_probe_oracle_exists",
+      "equivalence_checked": true,
+      "external": {
+        "challenges": [
+          "lean/ComparatorChallenges/NewtonianEscapeThreshold.lean",
+          "lean/ComparatorChallenges/NewtonianHaltingProbability.lean",
+          "lean/ComparatorChallenges/NewtonianEntanglement.lean"
+        ],
+        "declarations": [
+          "OAI.MathematicalPhysics.NewtonianMotion.positiveVolumeEscape",
+          "OAI.MathematicalPhysics.NewtonianMotion.gaussianHaltingProbability",
+          "OAI.MathematicalPhysics.NewtonianEntanglement.sixBodyEntanglement"
+        ],
+        "family": "391",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "license_code": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "id": "oai-391-newtonian-paradox",
+      "lean_bridge": "FortyTwoI.Bridge.escape_statement_bridge / halting_statement_bridge / entanglement_statement_bridge",
+      "patch": "skillz/patches/statement-bridges/0005-*.patch + 0006-*.patch",
+      "probe": "Positive phase-volume escape gives a substantive exists-falsifier (rh-paradox / falsifier-vacuity); survival probability equal to a universal halting probability realizes oracle/witness-asymmetry in Newtonian gravity; uniform divergence of six-body cut entropy across every bipartition realizes no_uniform_gap.",
+      "status": "patch-ready",
+      "target_42i": [
+        "exp/rh-paradox",
+        "exp/falsifier-vacuity",
+        "exp/oracle",
+        "exp/witness-asymmetry",
+        "no_uniform_gap"
+      ],
+      "verification": "compiled in lean-42i-bridge-wt @8a85fef on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; git apply --check clean on public lean-42i main @3d56a87"
     }
   ],
   "generated": "2027-01-02",
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Three bridges are patch-ready (compile-verified in a worktree, not yet applied to public lean-42i main); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
+  "status_note": "Four bridges are patch-ready (compile-verified in a worktree, not yet applied to public lean-42i main); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
 }
