@@ -11,11 +11,41 @@ Live: <https://james-gibson.github.io/42i/> · Repo: `james-gibson/42i`
 the receipts, the contract and the site. It does not build Lean and it does not claim a theorem is
 true because a commit message says so.
 
-## Why 42i
+## Why 42i — value-add intention
 
-42i's contract discipline was earned against its own failure mode, not designed in a clean room. In Claude Code session `85984c52` (2026-03-31 to 2026-04-03), the agent looped for roughly forty minutes on `TestRungBoundaryAlert`: two legitimate threshold models, a shifted context/cache ratio, a correct fix written and reverted three days earlier, and a compaction briefing that still carried the answer. The resolution was a contract and a check — split rung detection from boundary detection, add the `TotalDistance > 0` zero-point guard, pin the spec, falsify before shipping (`2e93258`, v0.2.0).
+42i is a contract discipline earned against its own failure mode.
 
-That provenance is the value-add. A published version is immutable; its receipt pins exact statement hashes, zero `sorry`, and only Lean's three standard axioms; `add-version` refuses any record whose receipt disagrees with it. The same discipline generalizes to cache-object identity and gated rollouts — the prefix-byte failure class documented publicly in `anthropics/claude-code#40652`, `#40524`, `#46829` and the April 23 post-mortem, and closed by ~80 subsequent ratchet fixes. The full evidence dossier is in `references/claude-code-cache-scope.md`.
+Its origin is Claude Code session `85984c52` (2026-03-31 to 2026-04-03): an agent looped for
+roughly forty minutes on `TestRungBoundaryAlert`, which admitted **two legitimate solutions**.
+A shifted context/cache ratio re-opened the fork on each turn; the correct fix had already been
+written and reverted three days earlier, and the last compaction briefing still carried it. The
+resolution was not more intelligence but a contract and a check — split rung detection from
+boundary detection, add the `TotalDistance > 0` zero-point guard, pin the spec, falsify before
+shipping (`2e93258`, v0.2.0).
+
+Everything 42i publishes inherits that rule:
+
+- **Immutable pinned records.** A version is a record plus a receipt: exact statement hashes,
+  pinned commit/toolchain/mathlib, zero `sorry`, only `propext` / `Classical.choice` /
+  `Quot.sound`. `add-version` refuses a receipt that disagrees with its record; status is derived
+  by the guard, never authored.
+- **Fail closed on shape, not on an open list.** The check tests the invariant — prefix identity,
+  axiom allowlist, hash agreement, `cache_read` monotonicity — rather than a catalogue of
+  previously seen bugs. Missing requirements, not bad code, are the target; the list of failure
+  classes stays open, so the gate must be structural.
+- **Tracks that don't inflate the headline.** Ten analytic-verified routes, eight negative-control
+  routes, and five cross-domain correspondences: dead ends and analogies strengthen the record
+  without raising the verified count. All 23 receipts in this ledger were compile-checked with
+  `#check` and `#print axioms` on their pinned branches; an "incompatible header" cache collision
+  was resolved by rebuilding from source rather than relaxing a gate.
+- **Control evidence, not just patches.** The same failure class at API scale — `cch=` prefix
+  mutation, gated TTL shifts, unannounced header clearing, ~80 late ratchets, and no quantified
+  confound in the S-1 growth narrative — is documented in `references/claude-code-cache-scope.md`.
+  42i's intention is to surface the missing requirement and the disclosure decision *before* a
+  release is certified, instead of after an incident forces the ratchet.
+
+**In one line:** 42i turns an incident into a gate, and the gate into a signed receipt — so a
+shifted base fails closed before it can be mistaken for progress.
 
 ## At seed time (2026-12-05)
 
