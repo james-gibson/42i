@@ -5,7 +5,7 @@ prose: each version pins a Lean repository, commit, toolchain, mathlib commit an
 statement, and carries a receipt that the build passed, `sorry` is zero, and the axioms are within
 Lean's three standard ones.
 
-Live: <https://james-gibson.github.io/42i/> · Repo: `james-gibson/42i`
+Live: <https://james-gibson.github.io/42i/> · Repo: `james-gibson/42i` · [Citation appendix and external attributions](CREDITS.md)
 
 **The Lean development lives in another repository.** This repository is the ledger: the records,
 the receipts, the contract and the site. It does not build Lean and it does not claim a theorem is
