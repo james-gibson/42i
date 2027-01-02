@@ -137,7 +137,8 @@
       ],
       "patch": "skillz/patches/statement-bridges/0010-*.patch",
       "probe": "Does a checked statement bridge force the general-number-field stub in exp/dedekind-grh to be annotated as closed by external equivalence rather than by local continuation?",
-      "public_commit": "62a13d82ffe761b03e7d3e6c02d71ef12c044d9a",
+      "proof_pin": "62a13d82ffe761b03e7d3e6c02d71ef12c044d9a (tag 384-erh-bridge-pin; fixture blobs byte-identical to main)",
+      "public_commit": "90b01f34b1828901c33e6278b8a80620430bd0e4",
       "status": "published",
       "target_42i": [
         "exp/dedekind-grh",
@@ -342,7 +343,7 @@
       "falsifier_target": "exp/dedekind-grh (general-number-field stub), exp/address-ring:no_lift (universal reading)",
       "inversion_claim": "For every number field K and every analytic continuation Z of its Dedekind zeta function, all zeros in the critical strip 0 < Re s < 1 have Re s = 1/2. Restated as an unproven 42i slot with an Iff.rfl bridge and a conditional zero-exclusion probe, this is the exact test fixture a 42i-native copy of family 384 must pass; no upstream proof is imported.",
       "lean_bridge": "FortyTwoI.Bridge.erh_statement_bridge / erh_probe_no_left_zeros",
-      "ledger_action": "Published negative-control receipts 0.42.424202701021410 and 0.42.424202701021411 pinned to public lean-42i @62a13d8; finite 42i theorems survive, no dated retraction. Also published zero-exclusion probe receipt 0.42.424202701021407 for family 389 GRH.",
+      "ledger_action": "Published negative-control receipts 0.42.424202701021410 and 0.42.424202701021411 pinned to lean-42i @62a13d8 (tag 384-erh-bridge-pin; fixture blobs byte-identical to public main @90b01f3); finite 42i theorems survive, no dated retraction. Also published zero-exclusion probe receipt 0.42.424202701021407 for family 389 GRH.",
       "patch": "skillz/patches/statement-bridges/0010-bridge-OAI-384-extended-RH-statement-bridge-and-zero.patch"
     }
   ],
