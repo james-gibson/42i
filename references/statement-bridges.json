@@ -269,6 +269,35 @@
         "no_uniform_gap"
       ],
       "verification": "compiled in lean-42i-bridge-wt @8a85fef on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; git apply --check clean on public lean-42i main @3d56a87"
+    },
+    {
+      "conditional_probe": "FortyTwoI.Bridge.strong_artin_probe_frobenius_match",
+      "equivalence_checked": true,
+      "external": {
+        "challenge": "lean/ComparatorChallenges/StrongArtin.lean",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.strongArtin",
+        "family": "389",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "license_code": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "id": "oai-389-strong-artin",
+      "lean_bridge": "FortyTwoI.Bridge.strong_artin_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701021424",
+        "0.42.424202701021425"
+      ],
+      "patch": "skillz/patches/statement-bridges/0012-*.patch",
+      "probe": "Granting strong Artin as an unproven 42i slot, every irreducible Galois representation has a cuspidal automorphic counterpart whose Satake parameters match geometric Frobenius eigenvalues at unramified places; probes universal no_lift, charge-classification and named-factor readings.",
+      "public_commit": "7983c032bf28d722c1cb5c232700a99e6c1be083",
+      "status": "published",
+      "target_42i": [
+        "exp/address-ring:no_lift (universal reading)",
+        "exp/charge-classification",
+        "exp/named-factor"
+      ],
+      "verification": "compiled in lean-42i @7983c03 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; shared Langlands apparatus deduplicated against FortyTwoI/Bridge/OAI/GRH.lean; git apply --check clean on public lean-42i main @01804e8"
     }
   ],
   "generated": "2027-01-02",
@@ -369,9 +398,25 @@
       "lean_bridge": "FortyTwoI.Bridge.ns_breakdown_statement_bridge / ns_breakdown_probe_substantive_witness",
       "ledger_action": "Published negative-control receipts 0.42.424202701021419 and 0.42.424202701021420 pinned to public lean-42i @01804e8; finite 42i theorems survive, no dated retraction.",
       "patch": "skillz/patches/statement-bridges/0011-bridge-OAI-388-Millennium-breakdown-statement-bridge.patch"
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/StrongArtin.lean",
+        "citation": "@misc{OAI:The-arithmetic-tensor-curve-December-30-2026, author={{OpenAI}}, year={2026}}",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.strongArtin",
+        "family": "389",
+        "license": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "falsifier_target": "exp/address-ring:no_lift (universal reading), exp/charge-classification, exp/named-factor",
+      "inversion_claim": "Every irreducible finite-dimensional Galois representation over a number field corresponds to a cuspidal automorphic representation with matching unramified locus and Frobenius/Satake eigenvalues. Restated as an unproven 42i slot with an Iff.rfl bridge and a conditional Frobenius/Satake probe; no upstream proof is imported.",
+      "lean_bridge": "FortyTwoI.Bridge.strong_artin_statement_bridge / strong_artin_probe_frobenius_match",
+      "ledger_action": "Published negative-control receipts 0.42.424202701021424 and 0.42.424202701021425 pinned to public lean-42i @7983c03; finite 42i theorems survive, no dated retraction.",
+      "patch": "skillz/patches/statement-bridges/0012-bridge-OAI-389-spine-strong-Artin-statement-bridge.patch"
     }
   ],
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Seventeen negative-control receipts 0.42.424202701020811..021420 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8 (tag 384-erh-bridge-pin), 01804e8; 11 patches 0001..0011; 6 inversions in james-gibson/42i/references/statement-bridges.json. All 13 families now have at least one pinned candidate or published bridge; remaining uncovered items are the 389 Langlands spine (7 declarations) and families 379, 380, 381, 382, 383, 386, 390."
+  "status_note": "Nineteen negative-control receipts 0.42.424202701020811..021425 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8 (tag 384-erh-bridge-pin), 01804e8, 7983c03; 12 patches 0001..0012; 7 inversions in james-gibson/42i/references/statement-bridges.json. All 13 families have at least one pinned candidate or published bridge; 389 spine now has strong Artin published alongside GRH. Remaining uncovered: 389 spine (globalLanglandsGroup, galoisReciprocity, langlandsFunctoriality, generalizedRamanujan, hasseWeil, blochKato) and families 379, 380, 381, 382, 383, 386, 390."
 }

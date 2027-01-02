@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "7983c032bf28d722c1cb5c232700a99e6c1be083",
+    "path": "FortyTwoI/CheckStrongArtinBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:13:10.574Z",
+    "command": "lake env lean FortyTwoI/CheckStrongArtinBridge.lean  # #check @FortyTwoI.Bridge.strong_artin_probe_frobenius_match; #print axioms FortyTwoI.Bridge.strong_artin_probe_frobenius_match",
+    "receipt": "receipts/0.42.424202701021425.json",
+    "receipt_sha256": "4c0549336e60513ec8f3851b87a0add24b6328776279500a91b3b625c3f6b409"
+  },
+  "falsifier_target": [
+    "exp/address-ring:no_lift (universal reading)",
+    "exp/charge-classification",
+    "exp/named-factor"
+  ],
+  "external_anchor": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/StrongArtin.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.strongArtin",
+  "id": "0.42.424202701021425",
+  "verdict": "ledger-inversion",
+  "title": "Adversarial probe: strong Artin → Frobenius/Satake match against no_lift",
+  "summary": "Conditional consequence of the family-389 spine strong Artin statement: granting it as an unproven 42i slot, every irreducible Galois representation is matched by a cuspidal automorphic representation whose Satake parameters equal geometric Frobenius eigenvalues at unramified places. Test assertion for a 42i-native copy; NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "theorem": {
+    "name": "FortyTwoI.Bridge.strong_artin_probe_frobenius_match",
+    "statement": "∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  FortyTwoI.Bridge.StrongArtinSlot F →\n    ∃ C A,\n      ∀ (E : Type) [inst_2 : Field E] [inst_3 : NumberField E] [inst_4 : Algebra F E] [IsGalois F E],\n        (∀ (v : OAI.NumberTheory.Langlands.FinPlace F), ∃ w, OAI.NumberTheory.Langlands.Challenges.Above w v) ∧\n          (∀ (v : OAI.NumberTheory.Langlands.FinPlace F) (w : OAI.NumberTheory.Langlands.FinPlace E),\n              OAI.NumberTheory.Langlands.Challenges.Above w v →\n                ∃ σ, OAI.NumberTheory.Langlands.Challenges.Geometric v w σ) ∧\n            ∀ (n : ℕ),\n              n ≠ 0 →\n                ∀ (ρ : Gal(E/F) →* OAI.NumberTheory.Langlands.Challenges.GLC n),\n                  OAI.NumberTheory.Langlands.Challenges.Irreducible ρ →\n                    ∃ π,\n                      (A n).Cusp π ∧\n                        ∀ (v : OAI.NumberTheory.Langlands.FinPlace F) (w : OAI.NumberTheory.Langlands.FinPlace E),\n                          OAI.NumberTheory.Langlands.Challenges.Above w v →\n                            (OAI.NumberTheory.Langlands.Challenges.Unramified (A n) π v ↔\n                                ∀ (σ : Gal(E/F)), OAI.NumberTheory.Langlands.Challenges.Inertia w σ → ρ σ = 1) ∧\n                              (OAI.NumberTheory.Langlands.Challenges.Unramified (A n) π v →\n                                ∀ (σ : Gal(E/F)),\n                                  OAI.NumberTheory.Langlands.Challenges.Geometric v w σ →\n                                    (A n).SatakeMatch π v (OAI.NumberTheory.Langlands.Challenges.roots (ρ σ)))",
+    "statement_sha256": "38481847c1f3f518125530b96f49400956d05a06b9d4d5c2c629eef983d6e2f5"
+  },
+  "probe": "openai/math@a2bbc6f family 389 spine (strong Artin), Apache-2.0; 42i probe: no_lift, charge-classification, named-factor",
+  "statement_scope": "Conditional probe only: granting the upstream strong Artin statement as an unproven slot, extract the Frobenius/Satake match assertion. Finite 42i theorems survive; no dated retraction. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "fingerprint": "16ef389de91a15505ad82d8abcec3e671b9cebc87d793da3da20189ee2498d37"
+}
