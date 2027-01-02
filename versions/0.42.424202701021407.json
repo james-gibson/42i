@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021407",
+  "date": "2027-01-02",
+  "title": "Adversarial probe: OAI family 389 GRH → IncompleteRH zero exclusion",
+  "summary": "Conditional consequence of the family-389 GRH statement bridge: granting the upstream GRH statement as an unproven 42i slot, grh_probe_no_left_incomplete extracts IncompleteRH for every cuspidal Satake datum — every zero with 0 < Re s lies on Re s = 1/2. Statement-level test fixture for a 42i-native GRH copy; NOT a proof of GRH and NOT an imported upstream proof.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "statement-bridge",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "8a85fefca867d6964e6afb52a50a6f139679e6a3",
+    "path": "FortyTwoI/CheckStatementBridges.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.grh_probe_no_left_incomplete",
+    "statement": "∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  FortyTwoI.Bridge.GrhContentSlot F →\n    ∃ C A,\n      (∀ (n : ℕ), n ≠ 0 → (A n).Sound ∧ ∃ π, (A n).Cusp π) ∧\n        ∀ (n : ℕ),\n          n ≠ 0 →\n            ∀ (π : OAI.NumberTheory.Langlands.Challenges.Global C n)\n              (S : Finset (OAI.NumberTheory.Langlands.FinPlace F))\n              (α : OAI.NumberTheory.Langlands.FinPlace F → Multiset ℂ),\n              (A n).Cusp π → (A n).SatakeAway π S α → OAI.NumberTheory.Langlands.Challenges.IncompleteRH S α",
+    "statement_sha256": "3ac23a29e6e3d389423be00e5d8f82aae1bc8fe70e18b642dfbc791d073547ff"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T09:55:41.163Z",
+    "command": "lake env lean FortyTwoI/CheckStatementBridges.lean  # #check @FortyTwoI.Bridge.grh_probe_no_left_incomplete; #print axioms FortyTwoI.Bridge.grh_probe_no_left_incomplete",
+    "receipt": "receipts/0.42.424202701021407.json",
+    "receipt_sha256": "b38085d32de3c897a1c39e3242815da6ab8ef739641165d9abb5a04e753595b4"
+  },
+  "probe": "openai/math family 389 (GRH), Apache-2.0; 42i probe: no_lift, H_bridge, charge-classification",
+  "falsifier_target": [
+    "exp/address-ring:no_lift (universal reading)",
+    "H_bridge",
+    "exp/charge-classification"
+  ],
+  "statement_scope": "Statement-bridge test fixture: restates upstream GRH as an unproven 42i slot and extracts the zero-exclusion consequence conditionally. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "external_anchor": "openai/math family 389 (GRH), Apache-2.0; OAI.NumberTheory.Langlands.Challenges.grandRiemannHypothesis / IncompleteRH",
+  "fingerprint": "d1f4d69d85f84389da2c30845ea28013baa58129027ac8b0c416a283999fed69"
+}

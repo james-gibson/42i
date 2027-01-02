@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021411",
+  "date": "2027-01-02",
+  "title": "Adversarial probe: OAI family 384 ERH → no strip zeros off Re s = 1/2",
+  "summary": "Conditional consequence of the family-384 ERH content slot: every analytic continuation of the Dedekind zeta function of K has all zeros with 0 < Re s < 1 on Re s = 1/2. Zero-exclusion assertion a 42i-native copy must meet; NOT a proof of ERH and NOT an imported upstream proof.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "ledger-inversion",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "62a13d82ffe761b03e7d3e6c02d71ef12c044d9a",
+    "path": "FortyTwoI/CheckExtendedRHBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.erh_probe_no_left_zeros",
+    "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K],\n  FortyTwoI.Bridge.ErhContentSlot K →\n    ∀ (Z : ℂ → ℂ), OAI.NumberTheory.ERH.IsDedekindZeta K Z → ∀ (s : ℂ), 0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2",
+    "statement_sha256": "19cd5edba703cbd2269ba119117db50e9c3858eb34e17c138d40555d55b92c68"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T09:59:10.436Z",
+    "command": "lake env lean FortyTwoI/CheckExtendedRHBridge.lean  # #check @FortyTwoI.Bridge.erh_probe_no_left_zeros; #print axioms FortyTwoI.Bridge.erh_probe_no_left_zeros"
+  },
+  "probe": "openai/math@a2bbc6f family 384 (extended RH), Apache-2.0; 42i probe: exp/dedekind-grh stub, universal no_lift reading",
+  "falsifier_target": [
+    "exp/dedekind-grh",
+    "exp/address-ring:no_lift (universal reading)"
+  ],
+  "statement_scope": "Conditional probe only: granting the upstream family-384 statement as an unproven slot, extract the zero-exclusion assertion. Finite 42i theorems survive; no dated retraction. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "external_anchor": "openai/math@a2bbc6f family 384, lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean (Apache-2.0); OAI.NumberTheory.ERH.extended_riemann_hypothesis"
+}

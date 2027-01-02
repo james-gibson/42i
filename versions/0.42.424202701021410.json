@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021410",
+  "date": "2027-01-02",
+  "title": "Statement bridge: OAI family 384 extended RH ↔ 42i ERH content slot",
+  "summary": "Statement identity between adapted openai/math@a2bbc6f family 384 extended_riemann_hypothesis (Apache-2.0) and the 42i ERH content slot, to give a 42i-native copy an exact test fixture. NOT a proof of ERH and NOT an imported upstream proof.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "statement-bridge",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "62a13d82ffe761b03e7d3e6c02d71ef12c044d9a",
+    "path": "FortyTwoI/CheckExtendedRHBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.erh_statement_bridge",
+    "statement": "∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K],\n  OAI.NumberTheory.ERH.extended_riemann_hypothesis K ↔ FortyTwoI.Bridge.ErhContentSlot K",
+    "statement_sha256": "75c2cb472b7843cc974b1f9902c0334d4baee6373dda7c1e633a3cf858018a6e"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T09:58:13.951Z",
+    "command": "lake env lean FortyTwoI/CheckExtendedRHBridge.lean  # #check @FortyTwoI.Bridge.erh_statement_bridge; #print axioms FortyTwoI.Bridge.erh_statement_bridge",
+    "receipt": "receipts/0.42.424202701021410.json",
+    "receipt_sha256": "1b3225b7ef65697cddb3f7424d210ebcc0e0127d9bde11d816f10d8f0cb08bf9"
+  },
+  "probe": "openai/math@a2bbc6f family 384 (extended RH), Apache-2.0; 42i probe: exp/dedekind-grh, no_lift",
+  "falsifier_target": [
+    "exp/dedekind-grh",
+    "exp/address-ring:no_lift (universal reading)"
+  ],
+  "statement_scope": "Statement bridge / test fixture only: restates the upstream family-384 statement as an unproven 42i proposition. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "external_anchor": "openai/math@a2bbc6f family 384, lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean (Apache-2.0); OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+  "fingerprint": "23d52bd32fc23a20032339be952fe4620036900ce242412efb6533eb3145dce4"
+}

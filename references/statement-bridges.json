@@ -119,7 +119,8 @@
       ]
     },
     {
-      "equivalence_checked": false,
+      "conditional_probe": "FortyTwoI.Bridge.erh_probe_no_left_zeros",
+      "equivalence_checked": true,
       "external": {
         "challenge": "lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean",
         "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
@@ -129,12 +130,20 @@
         "repo": "https://github.com/openai/math"
       },
       "id": "oai-384-extended-riemann-hypothesis",
-      "lean_bridge": null,
+      "lean_bridge": "FortyTwoI.Bridge.erh_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701021410",
+        "0.42.424202701021411"
+      ],
+      "patch": "skillz/patches/statement-bridges/0010-*.patch",
       "probe": "Does a checked statement bridge force the general-number-field stub in exp/dedekind-grh to be annotated as closed by external equivalence rather than by local continuation?",
-      "status": "candidate",
+      "public_commit": "62a13d82ffe761b03e7d3e6c02d71ef12c044d9a",
+      "status": "published",
       "target_42i": [
-        "exp/dedekind-grh"
-      ]
+        "exp/dedekind-grh",
+        "exp/address-ring:no_lift (universal reading)"
+      ],
+      "verification": "compiled in lean-42i @62a13d8 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; git apply --check clean on public lean-42i"
     },
     {
       "equivalence_checked": true,
@@ -319,9 +328,25 @@
       "lean_bridge": "FortyTwoI.Bridge.beal_statement_bridge / beal_probe_fermat",
       "ledger_action": "Published negative-control ledger-inversion receipts 0.42.424202701021328 and 0.42.424202701021228 pinned to public lean-42i @f5e6914; finite no_lift theorem survives.",
       "patch": "skillz/patches/statement-bridges/0009-inversion-beals-conjecture.patch"
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean",
+        "citation": "@misc{OAI:The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026, author={{OpenAI}}, year={2026}}",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+        "family": "384",
+        "license": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "falsifier_target": "exp/dedekind-grh (general-number-field stub), exp/address-ring:no_lift (universal reading)",
+      "inversion_claim": "For every number field K and every analytic continuation Z of its Dedekind zeta function, all zeros in the critical strip 0 < Re s < 1 have Re s = 1/2. Restated as an unproven 42i slot with an Iff.rfl bridge and a conditional zero-exclusion probe, this is the exact test fixture a 42i-native copy of family 384 must pass; no upstream proof is imported.",
+      "lean_bridge": "FortyTwoI.Bridge.erh_statement_bridge / erh_probe_no_left_zeros",
+      "ledger_action": "Published negative-control receipts 0.42.424202701021410 and 0.42.424202701021411 pinned to public lean-42i @62a13d8; finite 42i theorems survive, no dated retraction. Also published zero-exclusion probe receipt 0.42.424202701021407 for family 389 GRH.",
+      "patch": "skillz/patches/statement-bridges/0010-bridge-OAI-384-extended-RH-statement-bridge-and-zero.patch"
     }
   ],
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Six bridge/probe statements and six ledger-inversion statements are published as negative-control receipts in james-gibson/42i (versions 0.42.424202701020811..021328, pinned to public lean-42i @f5e6914); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
+  "status_note": "Fifteen negative-control receipts 0.42.424202701020811..021411 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8; 9 published bridge families (384 ERH, 385 Beal, 387 strong BSD, 388 NS stable blowup, 389 GRH + ATC I/IX, 391 Newtonian paradox, plus hexagon oscillation); 10 patches 0001..0010; 5 inversions in james-gibson/42i/references/statement-bridges.json. Remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
 }
