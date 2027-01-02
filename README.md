@@ -43,6 +43,10 @@ Everything 42i publishes inherits that rule:
   confound in the S-1 growth narrative — is documented in `references/claude-code-cache-scope.md`.
   42i's intention is to surface the missing requirement and the disclosure decision *before* a
   release is certified, instead of after an incident forces the ratchet.
+- **A side ledger for absences.** `references/absent-disclosures.json` records disclosure
+  *types* verified absent from pinned public bytes, with the reason explicitly unadjudicated
+  and a named falsifier to retire each entry. It never enters `versions/`, `receipts/`, or
+  the headline counts, and `scripts/verify-absent-disclosures.mjs` guards it.
 
 **In one line:** 42i turns an incident into a gate, and the gate into a signed receipt — so a
 shifted base fails closed before it can be mistaken for progress.

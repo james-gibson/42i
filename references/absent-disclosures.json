@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "site": "42i — absent disclosures (side ledger)",
+  "generated": "2027-01-02T04:15:00Z",
+  "note": "A side ledger of disclosure *types* verified absent from pinned public documents. An absence receipt records the inspection, not an allegation: it asserts that a specific kind of determination or disclosure does not appear in the pinned bytes, leaves the reason explicitly unadjudicated, and names the artifact that would retire the entry. It does not enter versions/, receipts/, counts, or the proved-target tally.",
+  "witness": {
+    "dossier": "references/claude-code-cache-scope.md",
+    "argument": "references/42i-layers-of-protection.md",
+    "universe": "technology:42i_cache_scope:2027"
+  },
+  "entries": [
+    {
+      "id": "absent-s1a1-cache-confound",
+      "status": "absent-in-public-record",
+      "document": {
+        "label": "Anthropic, PBC — Form S-1/A-1 (filed 2026-11-02, Registration No. 333-299633)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+        "sha256": "58526e616a1ab1ece4d4e8377dd1b2d5096350d1819ac7a5cdd1dc1d8cf12274",
+        "plain_text_chars": 1592879
+      },
+      "disclosure_type": "quantified defect share or materiality determination connecting confirmed cache/context defects to the Run-Rate Revenue growth narrative",
+      "expected_presence_basis": [
+        "Apr 23 post-mortem confirmed the Mar 26 clear_thinking_20251015 / keep:1 bug caused cache misses that drove reports of usage limits draining faster.",
+        "The S-1/A-1 defines Run-Rate Revenue as trailing 28-day consumption fees x 13 plus subscription fees x 12 — the same measurement window.",
+        "The S-1/A-1 growth narrative attributes recent Run-Rate Revenue growth to rapid initial customer adoption and expansion."
+      ],
+      "search_evidence": {
+        "prompt_caching_occurrences": 1,
+        "cache_occurrences": 1,
+        "degradation_occurrences": 7,
+        "context": "prompt caching appears once as a product capability ('up to one hour, reducing cost by up to approximately 97%'); 'degradation' appears seven times in general model/data/training or competitive-risk context, none tied to the April post-mortem; p.69 caveats Run-Rate Revenue as non-GAAP and non-indicative.",
+        "explicitly_checked_absent": [
+          "no quantified share of trailing-28-day consumption attributable to cache misses",
+          "no disclosure of the Mar 26-Apr 10 cache-miss defect as a driver or confound",
+          "no documented materiality determination or disclosure decision"
+        ]
+      },
+      "possible_reasons_unadjudicated": [
+        "the confound was quantified and judged immaterial",
+        "the confound was not quantified before filing",
+        "a legal determination of no disclosure obligation was made and not published",
+        "a disclosure control failed to surface the question"
+      ],
+      "falsifier": "A public filing, exhibit, or signed determination naming the quantified defect share (or stating it was evaluated and found immaterial) for the trailing 28-day windows underlying Run-Rate Revenue.",
+      "closed_by": null
+    },
+    {
+      "id": "absent-s1a3-policy-confound-separation",
+      "status": "absent-in-public-record",
+      "document": {
+        "label": "Anthropic, PBC — Form S-1/A-3 (SEC filing, NRR definition and risk factors)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm",
+        "sha256": "6a7e14513afee09563ed57e1ec02c1781e8b3c341c39a9b5a708463d64768875",
+        "plain_text_chars": null
+      },
+      "disclosure_type": "separation of company-induced cache-rebuild consumption from policy-violating / non-recurring consumption in the disclosed retention and churn vocabulary",
+      "expected_presence_basis": [
+        "S-1/A-3 defines Net Revenue Retention (~900% as of Sep 30, 2026) as reflecting 'customer expansion, contraction, and churn' for metered Qualified Customers, excluding Pro/Max/Ultra subscribers.",
+        "S-1/A-3 separately discloses that revenue includes amounts from customers later found violating usage policy, with enforcement in Aug-Sep 2026 expected to reduce that share.",
+        "The Apr 23 post-mortem and ~80 subsequent prefix-stability fixes document an internal source of non-durable consumption distinct from customer policy violations."
+      ],
+      "search_evidence": {
+        "churn_occurrences": 1,
+        "context": "NRR definition mentions expansion, contraction, and churn once; the non-recurring-revenue discussion is limited to usage-policy violations and enforcement, with no category for company-induced cache rebuilds.",
+        "explicitly_checked_absent": [
+          "no separation of harness/API-induced re-sends from organic consumption in NRR or MD&A",
+          "no release-cohort or cache-fill segmentation of the growth curve"
+        ]
+      },
+      "possible_reasons_unadjudicated": [
+        "the company-induced share was judged immaterial to NRR",
+        "the taxonomies were not designed to separate mechanism of consumption",
+        "a legal determination was made and not published",
+        "a disclosure control failed to surface the question"
+      ],
+      "falsifier": "A public disclosure that quantifies or bounds company-induced cache-rebuild consumption separately from organic expansion and policy-violating usage in the retention or growth discussion.",
+      "closed_by": null
+    }
+  ]
+}
