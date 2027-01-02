@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use the 42i ledger of verified versions, please cite it as below."
+title: "42i — verified versions"
+type: software
+authors:
+  - given-names: James
+    family-names: Gibson
+    orcid: "https://orcid.org/0009-0002-7142-8912"
+identifiers:
+  - type: url
+    value: "https://james-gibson.github.io/42i/"
+    description: "Canonical 42i ledger identifier (live site)"
+repository-code: "https://github.com/james-gibson/42i"
+url: "https://james-gibson.github.io/42i/"
+version: "0.1.0"
+abstract: >-
+  A ledger of verified versions of the 42i formal proof effort. Each version
+  pins a Lean repository, commit, toolchain, mathlib commit and theorem
+  statement, and carries a receipt that the build passed, sorry is zero, and
+  the axioms are within Lean's three standard ones.

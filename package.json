@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "A ledger of verified versions of the 42i formal proof.",
+  "author": "James Gibson (https://orcid.org/0009-0002-7142-8912)",
   "homepage": "https://james-gibson.github.io/42i/",
   "scripts": {
     "build": "node scripts/build.mjs",
