@@ -387,7 +387,7 @@
       "verification": "compiled in lean-42i @05f4868 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; shared Langlands apparatus deduplicated against OAI/StrongArtin.lean and OAI/GRH.lean; git apply --check clean on public lean-42i main @0d32510"
     },
     {
-      "conditional_probe": "FortyTwoI.Bridge.hassequel_probe_analytic_law / FortyTwoI.Bridge.analytic_law_probe_critical_zeros",
+      "conditional_probe": "FortyTwoI.Bridge.hasse_weil_probe_analytic_law / FortyTwoI.Bridge.analytic_law_probe_critical_zeros",
       "equivalence_checked": true,
       "external": {
         "challenge": "lean/ComparatorChallenges/HasseWeil.lean",
