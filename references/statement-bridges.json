@@ -302,9 +302,26 @@
       "lean_bridge": "FortyTwoI.Bridge.bsd_statement_bridge / bsd_probe_analytic_from_arithmetic",
       "ledger_action": "Published negative-control ledger-inversion receipts 0.42.424202701021326 and 0.42.424202701021226 pinned to public lean-42i @6597d03; finite no_lift theorem survives.",
       "patch": "skillz/patches/statement-bridges/0008-inversion-strong-BSD-over-Q.patch"
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/Beal.lean",
+        "citation": "@misc{OAI:Beals-conjecture-and-primes-of-order-three-December-14-2026, author={{OpenAI}}, year={2026}}",
+        "declaration": "BealConjecture.beal_conjecture",
+        "family": "385",
+        "license": "Apache-2.0",
+        "paper": "Beal's conjecture and primes of order three",
+        "repo": "https://github.com/openai/math",
+        "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+      },
+      "falsifier_target": "exp/three-times, exp/atom-molecule, four + eight = 12 collision reading",
+      "inversion_claim": "For A^x + B^y = C^z with A,B,C nonzero and x,y,z > 2, 1 < gcd{A,B,C}; equal exponents give Fermat's Last Theorem, and the paper also solves Nagell-Ljunggren and the signed Catalan equation over Q. A structural shared-factor obstruction at exponent 3+ inverts any 42i reading that shape-level coprime decompositions extend to content.",
+      "lean_bridge": "FortyTwoI.Bridge.beal_statement_bridge / beal_probe_fermat",
+      "ledger_action": "Published negative-control ledger-inversion receipts 0.42.424202701021328 and 0.42.424202701021228 pinned to public lean-42i @f5e6914; finite no_lift theorem survives.",
+      "patch": "skillz/patches/statement-bridges/0009-inversion-beals-conjecture.patch"
     }
   ],
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Six bridge/probe statements and four ledger-inversion statements are published as negative-control receipts in james-gibson/42i (versions 0.42.424202701020811..021326, pinned to public lean-42i @6597d03); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
+  "status_note": "Six bridge/probe statements and six ledger-inversion statements are published as negative-control receipts in james-gibson/42i (versions 0.42.424202701020811..021328, pinned to public lean-42i @f5e6914); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
 }

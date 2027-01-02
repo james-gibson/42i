@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021328",
+  "date": "2027-01-02",
+  "title": "Statement bridge: OAI family 385 Beal conjecture ↔ 42i shared-factor slot",
+  "summary": "Statement identity between adapted openai/math family 385 BealConjecture.beal_conjecture (Apache-2.0) and the 42i shared-factor slot; ledger inversion input against three-times, atom-molecule and four+eight=12 collision readings, NOT a proof of Beal.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "ledger-inversion",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "f5e691467294929ca06139028895165ae2d93ecf",
+    "path": "FortyTwoI/CheckBealBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.beal_statement_bridge",
+    "statement": "BealConjecture.beal_conjecture_Statement ↔ FortyTwoI.Bridge.BealSharedFactorSlot",
+    "statement_sha256": "69d31a9dea112b2716154ebc34b4f459e54f5ea24e10fbac45d4e2ecd84e1b69"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T09:34:45.695Z",
+    "command": "lake env lean FortyTwoI/CheckBealBridge.lean  # #check @FortyTwoI.Bridge.beal_statement_bridge; #print axioms FortyTwoI.Bridge.beal_statement_bridge",
+    "receipt": "receipts/0.42.424202701021328.json",
+    "receipt_sha256": "079206a03338a1ea8a7d696544c0b8c7079ff45e43d5efd12c83de2f755044c5"
+  },
+  "falsifier_target": [
+    "exp/three-times",
+    "exp/atom-molecule",
+    "four + eight = 12 collision reading"
+  ],
+  "external_anchor": "openai/math family 385, OAI:Beals-conjecture-and-primes-of-order-three-December-14-2026 (Apache-2.0); BealConjecture.beal_conjecture",
+  "statement_scope": "Statement bridge / conditional probe only; external Beal proof is cited, not formalized here, and no priority claim is made.",
+  "fingerprint": "d81e0516a3d6af02a47061268c57555875a1b9131c2598009c11ae4d82f77dc8"
+}

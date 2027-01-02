@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021228",
+  "date": "2027-01-02",
+  "title": "Adversarial probe: FLT as a conditional consequence of Beal",
+  "summary": "Conditional consequence of the Beal statement: equal exponents n > 2 admit no coprime solution (FermatLastTheorem). Inverts any 42i reading of exponent-3 coprime decompositions; does not assume the external theorem in 42i.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "ledger-inversion",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "f5e691467294929ca06139028895165ae2d93ecf",
+    "path": "FortyTwoI/CheckBealBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.beal_probe_fermat",
+    "statement": "FortyTwoI.Bridge.BealSharedFactorSlot → ∀ {A B C n : ℕ}, A ≠ 0 → B ≠ 0 → C ≠ 0 → 2 < n → A ^ n + B ^ n = C ^ n → Finset.gcd {A, B, C} id = 1 → False",
+    "statement_sha256": "bdcb284438fab997f58af26bd4295547eeae8ae70f8a5065ad60a35d0214a6ec"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T08:52:45.695Z",
+    "command": "lake env lean FortyTwoI/CheckBealBridge.lean  # #check @FortyTwoI.Bridge.beal_probe_fermat; #print axioms FortyTwoI.Bridge.beal_probe_fermat",
+    "receipt": "receipts/0.42.424202701021228.json",
+    "receipt_sha256": "739b25945d9f25db0d0b56b33a1028dfd6bd522cbe44520468ba824f4d007d50"
+  },
+  "falsifier_target": [
+    "exp/three-times",
+    "exp/atom-molecule",
+    "four + eight = 12 collision reading"
+  ],
+  "external_anchor": "openai/math family 385, OAI:Beals-conjecture-and-primes-of-order-three-December-14-2026 (Apache-2.0); BealConjecture.beal_conjecture",
+  "statement_scope": "Statement bridge / conditional probe only; external Beal proof is cited, not formalized here, and no priority claim is made.",
+  "fingerprint": "a9540d8313fb6d0a81464867490ea92c1557a98e8942aa9fc1877d7c65a66c1f"
+}
