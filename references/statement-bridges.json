@@ -285,9 +285,26 @@
       "inversion_claim": "For a connection M, dim Ext(1,M) classes splitting outside a finite set S minus dim Hom(1,M) equals the order at zero of the finite L-function of the Tate dual of M with S omitted: an algebraic dimension count recovers an analytic order of vanishing.",
       "lean_bridge": null,
       "ledger_action": "Cited as inversion input for Paper I; statement bridge to BlochKato.lean remains a candidate pending deduplication of the Langlands challenge files."
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/FCStrongBSD.lean",
+        "citation": "@misc{OAI:The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026, author={{OpenAI}}, year={2026}}",
+        "declaration": "WeierstrassCurve.Affine.Rat.strongBSD",
+        "family": "387",
+        "license": "Apache-2.0",
+        "paper": "The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q",
+        "repo": "https://github.com/openai/math",
+        "url": "https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf"
+      },
+      "falsifier_target": "exp/address-ring:no_lift (universal reading), exp/witness-asymmetry",
+      "inversion_claim": "The BSD leading coefficient formula holds for every elliptic curve over Q: meromorphic order at s=1 equals algebraic rank and the trailing coefficient equals the arithmetic bsdQuotient (period, regulator, Sha, Tamagawa). The example of conductor-389 curve E and twists F0, F1 recovers L(E,1)/2 from the central value of L(E,s)L(F0,s)/L(F1,s)^2 and twist coefficients. An algebraic/arithmetic shadow determines an analytic leading coefficient, inverting any universal reading of 42i no_lift.",
+      "lean_bridge": "FortyTwoI.Bridge.bsd_statement_bridge / bsd_probe_analytic_from_arithmetic",
+      "ledger_action": "Published negative-control ledger-inversion receipts 0.42.424202701021326 and 0.42.424202701021226 pinned to public lean-42i @6597d03; finite no_lift theorem survives.",
+      "patch": "skillz/patches/statement-bridges/0008-inversion-strong-BSD-over-Q.patch"
     }
   ],
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Six bridge/probe statements and two ledger-inversion statements are published as negative-control receipts in james-gibson/42i (versions 0.42.424202701020811..021321, pinned to public lean-42i @2a39b1f); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
+  "status_note": "Six bridge/probe statements and four ledger-inversion statements are published as negative-control receipts in james-gibson/42i (versions 0.42.424202701020811..021326, pinned to public lean-42i @6597d03); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
 }

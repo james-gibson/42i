@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021226",
+  "date": "2027-01-02",
+  "title": "Adversarial probe: BSD analytic order and leading coefficient from arithmetic quotient",
+  "summary": "Conditional consequence of the family-387 statement: analytic order at s=1 equals algebraic rank and leading coefficient equals the arithmetic bsdQuotient (period, regulator, Sha, Tamagawa). Inverts any universal 42i no_lift claim; does not assume the external theorem.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "ledger-inversion",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "6597d0336ab0cab477fcd37b42f6931f917a657d",
+    "path": "FortyTwoI/CheckBSDBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.bsd_probe_analytic_from_arithmetic",
+    "statement": "∀ (E : WeierstrassCurve.Affine ℚ) [inst : WeierstrassCurve.IsElliptic E] [inst_1 : Module.Finite ℤ E.Point], FortyTwoI.Bridge.BsdLeadingCoefficientSlot E → ∃ L, meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point) ∧ meromorphicTrailingCoeffAt L 1 = ↑(WeierstrassCurve.Affine.NumberField.bsdQuotient E)",
+    "statement_sha256": "42c274992036d72d8766342e102e57f6e94fbc52cbe92c16d160c1659d343fd4"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T08:50:26.879Z",
+    "command": "lake env lean FortyTwoI/CheckBSDBridge.lean  # #check @FortyTwoI.Bridge.bsd_probe_analytic_from_arithmetic; #print axioms FortyTwoI.Bridge.bsd_probe_analytic_from_arithmetic",
+    "receipt": "receipts/0.42.424202701021226.json",
+    "receipt_sha256": "3336298bf2cfa11687ad088a989fc7fde69eb27fd1c64a6400293dd28e9bf1e8"
+  },
+  "falsifier_target": [
+    "exp/address-ring:no_lift (universal reading)",
+    "exp/witness-asymmetry"
+  ],
+  "external_anchor": "openai/math family 387, OAI:The-arithmetic-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026 (Apache-2.0); Mathlib WeierstrassCurve.Affine.Rat.strongBSD",
+  "statement_scope": "Statement bridge / conditional probe only; external BSD proof is cited, not formalized here, and no priority claim is made.",
+  "fingerprint": "1fade80a4681c6b93c332dae925597e6e14b2bda75143def1be8f0c19e4cbf9e"
+}
