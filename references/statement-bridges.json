@@ -31,7 +31,8 @@
       "verification": "compiled in lean-42i-bridge-wt @a5d1762 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; git apply --check clean on public lean-42i main @3d56a87"
     },
     {
-      "equivalence_checked": false,
+      "conditional_probe": "FortyTwoI.Bridge.ns_breakdown_probe_substantive_witness",
+      "equivalence_checked": true,
       "external": {
         "challenge": "lean/ComparatorChallenges/NavierStokes.lean",
         "declaration": "OAI.MathematicalPhysics.NavierStokes.Millennium.navier_stokes_breakdown_R3",
@@ -41,13 +42,20 @@
         "repo": "https://github.com/openai/math"
       },
       "id": "oai-388-navier-stokes-breakdown-r3",
-      "lean_bridge": null,
+      "lean_bridge": "FortyTwoI.Bridge.ns_breakdown_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701021419",
+        "0.42.424202701021420"
+      ],
+      "patch": "skillz/patches/statement-bridges/0011-*.patch",
       "probe": "Does the existence of a breakdown witness in R3 collapse the distinction between a substantive not-exists and an unstated falsifier in 42i's falsifier-vacuity table?",
-      "status": "candidate",
+      "public_commit": "01804e8ec58945084431b23d57c46d7fa157e9c5",
+      "status": "published",
       "target_42i": [
         "exp/falsifier-vacuity",
         "exp/witness-asymmetry"
-      ]
+      ],
+      "verification": "compiled in lean-42i @01804e8 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; git apply --check clean on public lean-42i main @90b01f3"
     },
     {
       "conditional_probe": "FortyTwoI.Bridge.grh_probe_no_left_incomplete",
@@ -345,9 +353,25 @@
       "lean_bridge": "FortyTwoI.Bridge.erh_statement_bridge / erh_probe_no_left_zeros",
       "ledger_action": "Published negative-control receipts 0.42.424202701021410 and 0.42.424202701021411 pinned to lean-42i @62a13d8 (tag 384-erh-bridge-pin; fixture blobs byte-identical to public main @90b01f3); finite 42i theorems survive, no dated retraction. Also published zero-exclusion probe receipt 0.42.424202701021407 for family 389 GRH.",
       "patch": "skillz/patches/statement-bridges/0010-bridge-OAI-384-extended-RH-statement-bridge-and-zero.patch"
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/NavierStokes.lean",
+        "citation": "@misc{OAI:Robust-blowup-in-unforced-3D-Navier-Stokes-IV-December-31-2026, author={{OpenAI}}, year={2026}}",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.MathematicalPhysics.NavierStokes.Millennium.navier_stokes_breakdown_R3",
+        "family": "388",
+        "license": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "falsifier_target": "exp/falsifier-vacuity, exp/witness-asymmetry",
+      "inversion_claim": "For every positive viscosity there exist decay-class initial velocity and force for which no global smooth Navier-Stokes solution exists on R3. Restated as an unproven 42i slot with an Iff.rfl bridge and a conditional substantive-witness probe; the 42i distinction between a substantive not-exists and an unstated falsifier is the test target. No upstream proof is imported.",
+      "lean_bridge": "FortyTwoI.Bridge.ns_breakdown_statement_bridge / ns_breakdown_probe_substantive_witness",
+      "ledger_action": "Published negative-control receipts 0.42.424202701021419 and 0.42.424202701021420 pinned to public lean-42i @01804e8; finite 42i theorems survive, no dated retraction.",
+      "patch": "skillz/patches/statement-bridges/0011-bridge-OAI-388-Millennium-breakdown-statement-bridge.patch"
     }
   ],
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Fifteen negative-control receipts 0.42.424202701020811..021411 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8; 9 published bridge families (384 ERH, 385 Beal, 387 strong BSD, 388 NS stable blowup, 389 GRH + ATC I/IX, 391 Newtonian paradox, plus hexagon oscillation); 10 patches 0001..0010; 5 inversions in james-gibson/42i/references/statement-bridges.json. Remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
+  "status_note": "Seventeen negative-control receipts 0.42.424202701020811..021420 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8 (tag 384-erh-bridge-pin), 01804e8; 11 patches 0001..0011; 6 inversions in james-gibson/42i/references/statement-bridges.json. All 13 families now have at least one pinned candidate or published bridge; remaining uncovered items are the 389 Langlands spine (7 declarations) and families 379, 380, 381, 382, 383, 386, 390."
 }

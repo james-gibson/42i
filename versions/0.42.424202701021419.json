@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021419",
+  "date": "2027-01-02",
+  "title": "Statement bridge: OAI family 388 Millennium breakdown ↔ 42i slot",
+  "summary": "Statement identity between adapted openai/math@a2bbc6f family 388 navier_stokes_breakdown_R3 (Apache-2.0) and the 42i breakdown slot, to give a 42i-native copy an exact test fixture. NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "statement-bridge",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "01804e8ec58945084431b23d57c46d7fa157e9c5",
+    "path": "FortyTwoI/CheckNSBreakdownBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.ns_breakdown_statement_bridge",
+    "statement": "∀ (nu : ℝ) (hnu : nu > 0),\n  OAI.MathematicalPhysics.NavierStokes.Millennium.navier_stokes_breakdown_R3 nu hnu ↔\n    FortyTwoI.Bridge.NsBreakdownSlot nu hnu",
+    "statement_sha256": "a3da29d799555e6413c68e3203b5ce1c95e6d03e8d557595b3f083ae77c44749"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:07:11.643Z",
+    "command": "lake env lean FortyTwoI/CheckNSBreakdownBridge.lean  # #check @FortyTwoI.Bridge.ns_breakdown_statement_bridge; #print axioms FortyTwoI.Bridge.ns_breakdown_statement_bridge",
+    "receipt": "receipts/0.42.424202701021419.json",
+    "receipt_sha256": "62ed9d528e253c4f77ccf048c00b6e6f0db3045f8c180f367ec77136b8c271e7"
+  },
+  "probe": "openai/math@a2bbc6f family 388 (Millennium breakdown), Apache-2.0; 42i probe: exp/falsifier-vacuity, exp/witness-asymmetry",
+  "falsifier_target": [
+    "exp/falsifier-vacuity",
+    "exp/witness-asymmetry"
+  ],
+  "statement_scope": "Statement bridge / test fixture only: restates the upstream family-388 Millennium breakdown statement as an unproven 42i proposition. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "external_anchor": "openai/math@a2bbc6f family 388, lean/ComparatorChallenges/NavierStokes.lean (Apache-2.0); OAI.MathematicalPhysics.NavierStokes.Millennium.navier_stokes_breakdown_R3",
+  "fingerprint": "c1197fd62c4dab5c4a4ed9e0106ab8719c904beb168f989b4e963910ba0d6aba"
+}

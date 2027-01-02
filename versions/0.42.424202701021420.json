@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021420",
+  "date": "2027-01-02",
+  "title": "Adversarial probe: OAI family 388 breakdown → substantive exists-witness",
+  "summary": "Conditional consequence of the family-388 Millennium breakdown statement: granting it as an unproven 42i slot, failure of global regularity is witnessed by an explicit initial velocity and force in the decay class, probing substantive not-exists vs vacuous falsifier. NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "ledger-inversion",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "01804e8ec58945084431b23d57c46d7fa157e9c5",
+    "path": "FortyTwoI/CheckNSBreakdownBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.ns_breakdown_probe_substantive_witness",
+    "statement": "∀ (nu : ℝ) (hnu : nu > 0),\n  FortyTwoI.Bridge.NsBreakdownSlot nu hnu →\n    ∃ u₀ f,\n      OAI.MathematicalPhysics.NavierStokes.Millennium.InitialVelocityConditionDecay u₀ ∧\n        OAI.MathematicalPhysics.NavierStokes.Millennium.ForceConditionDecay f ∧\n          ¬∃ v p, OAI.MathematicalPhysics.NavierStokes.Millennium.NavierStokesExistenceAndSmoothnessRn nu u₀ f v p",
+    "statement_sha256": "009d822e54c57a07ecf60efdc75aa2b106f14f093aef6abf998c806aab5c3364"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:08:10.540Z",
+    "command": "lake env lean FortyTwoI/CheckNSBreakdownBridge.lean  # #check @FortyTwoI.Bridge.ns_breakdown_probe_substantive_witness; #print axioms FortyTwoI.Bridge.ns_breakdown_probe_substantive_witness",
+    "receipt": "receipts/0.42.424202701021420.json",
+    "receipt_sha256": "185623e955fea68a2c469abae05360221c1875979b1bec986b1ddf14bf87a6dd"
+  },
+  "probe": "openai/math@a2bbc6f family 388 (Millennium breakdown), Apache-2.0; 42i probe: exp/falsifier-vacuity, exp/witness-asymmetry",
+  "falsifier_target": [
+    "exp/falsifier-vacuity",
+    "exp/witness-asymmetry"
+  ],
+  "statement_scope": "Conditional probe only: granting the upstream family-388 statement as an unproven slot, extract the substantive exists-witness consequence. Finite 42i theorems survive; no dated retraction. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "external_anchor": "openai/math@a2bbc6f family 388, lean/ComparatorChallenges/NavierStokes.lean (Apache-2.0); OAI.MathematicalPhysics.NavierStokes.Millennium.navier_stokes_breakdown_R3",
+  "fingerprint": "3a2485ec9fa0c660b91989087b4c000ffa167dda66bec83157afdbe4b123ba7c"
+}
