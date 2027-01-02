@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "0.42.424202701021321",
+  "date": "2027-01-02",
+  "title": "Ledger inversion: universal no_lift refuted by a section-degree countermodel",
+  "summary": "Finite inversion witness (NOT a refutation of exp/address-ring's theorem): a shadow-invariant section coexists with the 42i toy obstruction, so the universal reading of no_lift is false. Motivated by openai/math family 389 Papers I and IX (Apache-2.0): section degrees determine zeros on Re s=1/2 and dim Ext - dim Hom gives orders of vanishing.",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "verdict": "ledger-inversion",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "2a39b1ff44b60bd9e813d7614343526d0a4ed353",
+    "path": "FortyTwoI/CheckLedgerInversion.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorem": {
+    "name": "FortyTwoI.Bridge.universal_no_lift_refuted",
+    "statement": "¬ ∀ (g : FortyTwoI.Bridge.InversionGeometry), ¬ FortyTwoI.Bridge.HasSection g",
+    "statement_sha256": "09920c2c8053ec75a3d134f06daba1741d70699f9fca4f5e4297b6732fde54cb"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T09:27:41.963Z",
+    "command": "lake env lean FortyTwoI/CheckLedgerInversion.lean  # #check @FortyTwoI.Bridge.universal_no_lift_refuted; #print axioms FortyTwoI.Bridge.universal_no_lift_refuted"
+  },
+  "falsifier_target": [
+    "exp/address-ring:no_lift (universal reading)",
+    "exp/charge-classification (secondary)"
+  ],
+  "external_anchor": "openai/math family 389 Papers I and IX (Apache-2.0); OAI:The-arithmetic-tensor-curve-I-December-30-2026, OAI:The-arithmetic-tensor-curve-IX-December-30-2026",
+  "statement_scope": "Ledger inversion witness on a finite model of quantifier scope; does not formalize the arithmetic tensor curve, does not refute exp/address-ring's finite theorem, and makes no priority claim."
+}

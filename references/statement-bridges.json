@@ -254,7 +254,40 @@
     }
   ],
   "generated": "2027-01-02",
+  "inversions": [
+    {
+      "external": {
+        "citation": "@misc{OAI:The-arithmetic-tensor-curve-I-December-30-2026, author={{OpenAI}}, year={2026}}",
+        "family": "389",
+        "license": "Apache-2.0",
+        "paper": "I \u2014 The arithmetic tensor curve and the zeros of Euler products",
+        "repo": "https://github.com/openai/math",
+        "url": "https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf"
+      },
+      "falsifier_target": "exp/address-ring:no_lift (universal reading only; the finite Z/42 theorem survives), exp/charge-classification (secondary)",
+      "inversion_claim": "A finite place of norm q gives an orbit of period log q; returns give Euler factors; degrees of spaces of sections determine the zeros of the continued product with multiplicities, all on Re s=1/2. This constructs a shadow-to-place section on the content side, inverting any universal reading of 42i no_lift.",
+      "lean_bridge": "FortyTwoI.Bridge.universal_no_lift_refuted / ledger_inversion_witness",
+      "ledger_action": "Published ledger-inversion receipts 0.42.424202701021321 and 0.42.424202701021221 pinned to public lean-42i @2a39b1f; no dated retraction of the finite no_lift theorem, date-sensitive amendment of universal prose recorded in the inversion receipts.",
+      "patch": "skillz/patches/statement-bridges/0007-inversion-universal-no_lift-refuted.patch"
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/BlochKato.lean",
+        "citation": "@misc{OAI:The-arithmetic-tensor-curve-IX-December-30-2026, author={{OpenAI}}, year={2026}}",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.GaloisTheory.blochKato",
+        "family": "389",
+        "license": "Apache-2.0",
+        "paper": "IX \u2014 Higgs bundles, logarithmic connections, and orders of vanishing",
+        "repo": "https://github.com/openai/math",
+        "url": "https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.pdf"
+      },
+      "falsifier_target": "exp/address-ring:no_lift (universal reading), exp/witness-asymmetry",
+      "inversion_claim": "For a connection M, dim Ext(1,M) classes splitting outside a finite set S minus dim Hom(1,M) equals the order at zero of the finite L-function of the Tate dual of M with S omitted: an algebraic dimension count recovers an analytic order of vanishing.",
+      "lean_bridge": null,
+      "ledger_action": "Cited as inversion input for Paper I; statement bridge to BlochKato.lean remains a candidate pending deduplication of the Langlands challenge files."
+    }
+  ],
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Six bridge/probe statements published as negative-control receipts in james-gibson/42i (versions 0.42.424202701020811..021311, pinned to public lean-42i @8a85fef); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
+  "status_note": "Six bridge/probe statements and two ledger-inversion statements are published as negative-control receipts in james-gibson/42i (versions 0.42.424202701020811..021321, pinned to public lean-42i @2a39b1f); remaining entries are candidates with equivalence_checked=false and lean_bridge=null."
 }
