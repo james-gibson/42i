@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "05f4868fd3b1b78af55f2bb981aedb998c00a6ec",
+    "path": "FortyTwoI/CheckGlobalLanglandsGroupBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:31:10.369Z",
+    "command": "lake env lean FortyTwoI/CheckGlobalLanglandsGroupBridge.lean  # #check @FortyTwoI.Bridge.global_langlands_group_statement_bridge; #print axioms FortyTwoI.Bridge.global_langlands_group_statement_bridge",
+    "receipt": "receipts/0.42.424202701021501.json",
+    "receipt_sha256": "6409302419402e598fd421b427585e0da3e512bb0e48364ef18fe6e87f00ebec"
+  },
+  "falsifier_target": [
+    "exp/charge-classification",
+    "exp/named-factor",
+    "exp/address-ring:no_lift (universal reading)"
+  ],
+  "external_anchor": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/GlobalLanglandsGroup.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup",
+  "id": "0.42.424202701021501",
+  "verdict": "statement-bridge",
+  "title": "Statement bridge: OAI family 389 spine global Langlands group ↔ 42i slot",
+  "summary": "Statement identity between adapted openai/math@a2bbc6f family-389 globalLanglandsGroup (Apache-2.0, shared Langlands apparatus deduplicated against OAI/StrongArtin.lean and OAI/GRH.lean) and the 42i slot. Test fixture only; NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "theorem": {
+    "name": "FortyTwoI.Bridge.global_langlands_group_statement_bridge",
+    "statement": "∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup F ↔ FortyTwoI.Bridge.GlobalLanglandsGroupSlot F\nFortyTwoI.Bridge.global_langlands_group_probe_correspondence : ∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  FortyTwoI.Bridge.GlobalLanglandsGroupSlot F →\n    ∃ C A,\n      OAI.NumberTheory.Langlands.Challenges.Regular A ∧\n        ∃ K x x_1,\n          ∃ (_ : IsTopologicalGroup K) (_ : T2Space K) (_ : CompactSpace K),\n            ∃ φ I L x_5 x_6,\n              ∃ (_ : IsAlgClosure F L),\n                ∃ gal,\n                  OAI.NumberTheory.Langlands.Challenges.Compatible φ I gal ∧\n                    ∀ (n : ℕ), n ≠ 0 → OAI.NumberTheory.Langlands.Challenges.Correspondence A φ I n",
+    "statement_sha256": "3d2a945cc30a135b8a0f2d958778f9f3242e6e3e4d0ade18d0baa213a98c0bc7"
+  },
+  "statement_scope": "Statement bridge / test fixture only: restates upstream global Langlands group as an unproven 42i proposition. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "probe": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/GlobalLanglandsGroup.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup; 42i probe: exp/charge-classification, exp/named-factor, exp/address-ring:no_lift (universal reading)",
+  "fingerprint": "261c8c05a84ba1acd5b609b9aa2852d6b9da99678a515cb48ec939fdb133c353"
+}

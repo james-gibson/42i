@@ -356,6 +356,35 @@
         "exp/named-factor"
       ],
       "verification": "compiled in lean-42i @0d32510 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; shared Langlands apparatus deduplicated against OAI/StrongArtin.lean and OAI/GRH.lean; git apply --check clean on public lean-42i main @7983c03"
+    },
+    {
+      "conditional_probe": "FortyTwoI.Bridge.global_langlands_group_probe_correspondence",
+      "equivalence_checked": true,
+      "external": {
+        "challenge": "lean/ComparatorChallenges/GlobalLanglandsGroup.lean",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup",
+        "family": "389",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "license_code": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "id": "oai-389-global-langlands-group",
+      "lean_bridge": "FortyTwoI.Bridge.global_langlands_group_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701021501",
+        "0.42.424202701021502"
+      ],
+      "patch": "skillz/patches/statement-bridges/0015-*.patch",
+      "probe": "Granting the global Langlands group statement as an unproven 42i slot, a compact topological group with Galois-compatible inertia/Frobenius data matches cuspidal isomorphism classes at unramified places.",
+      "public_commit": "05f4868fd3b1b78af55f2bb981aedb998c00a6ec",
+      "status": "published",
+      "target_42i": [
+        "exp/charge-classification",
+        "exp/named-factor",
+        "exp/address-ring:no_lift (universal reading)"
+      ],
+      "verification": "compiled in lean-42i @05f4868 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; shared Langlands apparatus deduplicated against OAI/StrongArtin.lean and OAI/GRH.lean; git apply --check clean on public lean-42i main @0d32510"
     }
   ],
   "generated": "2027-01-02",
@@ -504,9 +533,25 @@
       "lean_bridge": "FortyTwoI.Bridge.generalized_ramanujan_statement_bridge / generalized_ramanujan_probe_unit_satake",
       "ledger_action": "Published negative-control receipts 0.42.424202701021434 and 0.42.424202701021435 pinned to public lean-42i @0d32510; finite 42i theorems survive, no dated retraction.",
       "patch": "skillz/patches/statement-bridges/0014-bridge-OAI-389-spine-generalized-Ramanujan-statement-bridge.patch"
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/GlobalLanglandsGroup.lean",
+        "citation": "@misc{OAI:The-arithmetic-tensor-curve-December-30-2026, author={{OpenAI}}, year={2026}}",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup",
+        "family": "389",
+        "license": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "falsifier_target": "exp/charge-classification, exp/named-factor, exp/address-ring:no_lift (universal reading)",
+      "inversion_claim": "A compact global Langlands group with Galois-compatible inertia and Frobenius data gives a bijection between cuspidal isomorphism classes and eligible homomorphisms with exact Satake comparison at unramified places. Restated as an unproven 42i slot with Iff.rfl bridge and conditional correspondence probe; no upstream proof is imported.",
+      "lean_bridge": "FortyTwoI.Bridge.global_langlands_group_statement_bridge / global_langlands_group_probe_correspondence",
+      "ledger_action": "Published negative-control receipts 0.42.424202701021501 and 0.42.424202701021502 pinned to public lean-42i @05f4868; finite 42i theorems survive, no dated retraction.",
+      "patch": "skillz/patches/statement-bridges/0015-bridge-OAI-389-spine-global-Langlands-group-statement-bridge.patch"
     }
   ],
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Twenty-three negative-control receipts 0.42.424202701020811..021435 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8 (tag 384-erh-bridge-pin), 01804e8, 7983c03, 0d32510; 14 patches 0001..0014; 9 inversions in james-gibson/42i/references/statement-bridges.json. Family 389 spine now has 4 published declarations (GRH, strongArtin, langlandsFunctoriality, generalizedRamanujan) plus Papers I/IX; remaining 389 spine: globalLanglandsGroup, galoisReciprocity, Hasse.hasseWeil, GaloisTheory.blochKato. Remaining uncovered families: 379, 380, 381, 382, 383, 386, 390."
+  "status_note": "Twenty-five negative-control receipts 0.42.424202701020811..021502 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8 (tag 384-erh-bridge-pin), 01804e8, 7983c03, 0d32510, 05f4868; 15 patches 0001..0015; 10 inversions in james-gibson/42i/references/statement-bridges.json. Family 389 spine now has 5 published declarations (GRH, strongArtin, langlandsFunctoriality, generalizedRamanujan, globalLanglandsGroup) plus Papers I/IX; remaining 389 spine: galoisReciprocity, Hasse.hasseWeil, GaloisTheory.blochKato. Remaining uncovered families: 379, 380, 381, 382, 383, 386, 390."
 }

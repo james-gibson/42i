@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "05f4868fd3b1b78af55f2bb981aedb998c00a6ec",
+    "path": "FortyTwoI/CheckGlobalLanglandsGroupBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:32:08.294Z",
+    "command": "lake env lean FortyTwoI/CheckGlobalLanglandsGroupBridge.lean  # #check @FortyTwoI.Bridge.global_langlands_group_probe_correspondence; #print axioms FortyTwoI.Bridge.global_langlands_group_probe_correspondence",
+    "receipt": "receipts/0.42.424202701021502.json",
+    "receipt_sha256": "8912c2f83bfa6dca4104366e7265f34dd81d4d93422ddd5011e95ae5981b831e"
+  },
+  "falsifier_target": [
+    "exp/charge-classification",
+    "exp/named-factor",
+    "exp/address-ring:no_lift (universal reading)"
+  ],
+  "external_anchor": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/GlobalLanglandsGroup.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup",
+  "id": "0.42.424202701021502",
+  "verdict": "ledger-inversion",
+  "title": "Adversarial probe: global Langlands group → Galois-compatible cuspidal correspondence",
+  "summary": "Conditional consequence of family-389 globalLanglandsGroup: granting it as an unproven 42i slot, a compact topological group carries Galois-compatible inertia/Frobenius data matched to cuspidal isomorphism classes at unramified places. Test assertion for a 42i-native copy; NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "theorem": {
+    "name": "FortyTwoI.Bridge.global_langlands_group_probe_correspondence",
+    "statement": "∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  FortyTwoI.Bridge.GlobalLanglandsGroupSlot F →\n    ∃ C A,\n      OAI.NumberTheory.Langlands.Challenges.Regular A ∧\n        ∃ K x x_1,\n          ∃ (_ : IsTopologicalGroup K) (_ : T2Space K) (_ : CompactSpace K),\n            ∃ φ I L x_5 x_6,\n              ∃ (_ : IsAlgClosure F L),\n                ∃ gal,\n                  OAI.NumberTheory.Langlands.Challenges.Compatible φ I gal ∧\n                    ∀ (n : ℕ), n ≠ 0 → OAI.NumberTheory.Langlands.Challenges.Correspondence A φ I n",
+    "statement_sha256": "35e899febbf675109c995f397965bcc8fe9b3a8c8314ec9d7afb2d60f37d12e4"
+  },
+  "statement_scope": "Conditional probe only: granting the upstream global Langlands group statement as an unproven slot, extract the Galois-compatible cuspidal correspondence. Finite 42i theorems survive; no dated retraction. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "probe": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/GlobalLanglandsGroup.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup; 42i probe: exp/charge-classification, exp/named-factor, exp/address-ring:no_lift (universal reading)",
+  "fingerprint": "c85074ddb9f77b108580d44d51bc8dc368aed4859b3cbf32c1a204e35a9624ce"
+}
