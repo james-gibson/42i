@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "generated": "2027-01-02",
+  "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
+  "status_note": "All entries below are candidates: equivalence_checked is false and lean_bridge is null until a zero-sorry, standard-axiom equivalence theorem is built in public lean-42i.",
+  "entries": [
+    {
+      "id": "oai-388-stable-first-singularities",
+      "status": "candidate",
+      "equivalence_checked": false,
+      "lean_bridge": null,
+      "external": {
+        "repo": "https://github.com/openai/math",
+        "family": "388",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "declaration": "OAI.MathematicalPhysics.NavierStokes.WholeSpace.stable_first_singularities",
+        "challenge": "lean/ComparatorChallenges/NavierStokesStableBlowup.lean",
+        "paper": "Robust blowup in unforced 3D Navier-Stokes IV: Stability of a self-sustaining cascade",
+        "license_code": "Apache-2.0"
+      },
+      "target_42i": [
+        "exp/half-turn-falsifier",
+        "exp/time-arrow",
+        "exp/falsifier-content",
+        "det_vacuous"
+      ],
+      "probe": "An open ball of initial data with a Holder-continuous singular event supplies a concrete exists-falsifier on the NS side; does 42i's unpaired-falsifier / no-transfer reading survive a statement bridge to this result, or does det_vacuous fire?"
+    },
+    {
+      "id": "oai-388-navier-stokes-breakdown-r3",
+      "status": "candidate",
+      "equivalence_checked": false,
+      "lean_bridge": null,
+      "external": {
+        "repo": "https://github.com/openai/math",
+        "family": "388",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "declaration": "OAI.MathematicalPhysics.NavierStokes.Millennium.navier_stokes_breakdown_R3",
+        "challenge": "lean/ComparatorChallenges/NavierStokes.lean",
+        "license_code": "Apache-2.0"
+      },
+      "target_42i": ["exp/falsifier-vacuity", "exp/witness-asymmetry"],
+      "probe": "Does the existence of a breakdown witness in R3 collapse the distinction between a substantive not-exists and an unstated falsifier in 42i's falsifier-vacuity table?"
+    },
+    {
+      "id": "oai-389-grh",
+      "status": "candidate",
+      "equivalence_checked": false,
+      "lean_bridge": null,
+      "external": {
+        "repo": "https://github.com/openai/math",
+        "family": "389",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "declaration": "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+        "challenge": "lean/ComparatorChallenges/GrandRiemannHypothesis.lean",
+        "paper": "The grand Riemann hypothesis and the generalized Ramanujan conjecture",
+        "license_code": "Apache-2.0"
+      },
+      "target_42i": ["no_lift", "H_bridge", "shadow.evidence-hygiene"],
+      "probe": "With GRH externally established, does any 42i shape-layer no_lift or H_bridge statement become false, vacuous, or newly decidable by equivalence rather than by 42i content?"
+    },
+    {
+      "id": "oai-389-grand-riemann-hypothesis",
+      "status": "candidate",
+      "equivalence_checked": false,
+      "lean_bridge": null,
+      "external": {
+        "repo": "https://github.com/openai/math",
+        "family": "389",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.grandRiemannHypothesis",
+        "challenge": "lean/ComparatorChallenges/GrandRiemannHypothesis.lean",
+        "license_code": "Apache-2.0"
+      },
+      "target_42i": ["exp/charge-classification", "exp/named-factor"],
+      "probe": "If the Langlands content side is externally proved, does charge classification from H_bridge remain load-bearing or become a re-expression of an imported theorem?"
+    },
+    {
+      "id": "oai-384-extended-riemann-hypothesis",
+      "status": "candidate",
+      "equivalence_checked": false,
+      "lean_bridge": null,
+      "external": {
+        "repo": "https://github.com/openai/math",
+        "family": "384",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
+        "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+        "challenge": "lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean",
+        "license_code": "Apache-2.0"
+      },
+      "target_42i": ["exp/dedekind-grh"],
+      "probe": "Does a checked statement bridge force the general-number-field stub in exp/dedekind-grh to be annotated as closed by external equivalence rather than by local continuation?"
+    },
+    {
+      "id": "hexagon-2612-00212v1",
+      "status": "candidate",
+      "equivalence_checked": false,
+      "lean_bridge": null,
+      "external": {
+        "record": "hexagon:2612.00212v1",
+        "url": "https://hexagonmath.org/2612.00212v1",
+        "theorem": "signed normalized convolution ratios have cluster set [-1,1] along even powers",
+        "source_sha256": "ed01acb912cb92c67a731260b21a8879c37c2de9be39a122b66e6004cfdd8529",
+        "license": "CC BY 4.0"
+      },
+      "target_42i": ["no_uniform_gap", "exp.bands"],
+      "probe": "A cluster set filling the whole admissible interval is the strongest external no_uniform_gap witness; does 42i's lattice floor or band logic survive an exact statement bridge?"
+    },
+    {
+      "id": "hexagon-2612-00111v1",
+      "status": "candidate",
+      "equivalence_checked": false,
+      "lean_bridge": null,
+      "external": {
+        "record": "hexagon:2612.00111v1",
+        "url": "https://hexagonmath.org/2612.00111v1",
+        "theorem": "FiveFiniteNative.classification (rational witness x=1/50, y=1/5, gap >3/1000)",
+        "source_sha256": "dfdb5f5c4df6cfa333360ecd23e7f676abcc48a7e60ff36fa4436396172b9c4c",
+        "license": "CC BY 4.0 (text); code NOASSERTION (stop-use for adoption)"
+      },
+      "target_42i": ["det_vacuous", "guard_fires"],
+      "probe": "Does this concrete forall-breaking exists-witness survive as a non-vacuous guard specimen after a statement bridge, with the native_decide trust boundary recorded?"
+    },
+    {
+      "id": "hexagon-2612-00240v1",
+      "status": "candidate",
+      "equivalence_checked": false,
+      "lean_bridge": null,
+      "external": {
+        "record": "hexagon:2612.00240v1",
+        "url": "https://hexagonmath.org/2612.00240v1",
+        "theorem": "IspMinimal.exists_no_invariant_subspace",
+        "source_sha256": "24cc21e7052003ea8fcbd237b18b1e17cdb45c7a067d881fe8a82fb30b884d2c",
+        "license": "CC BY 4.0"
+      },
+      "target_42i": ["lattice_floor", "exp/charge-collapse"],
+      "probe": "A nontrivial bounded operator with invariant-subspace lattice {0, l2}: does the floor+one-step shape bridge cleanly, or does the bridge show the analogy is only vocabulary?"
+    },
+    {
+      "id": "hexagon-2612-00176v2",
+      "status": "candidate",
+      "equivalence_checked": false,
+      "lean_bridge": null,
+      "external": {
+        "record": "hexagon:2612.00176v2",
+        "url": "https://hexagonmath.org/2612.00176v2",
+        "theorem": "Counting reduced decompositions is #P-complete even for 4321-avoiding permutations",
+        "source_sha256": "23543cada619850af856f92de953f121ddf163697e11e9d4cbf09d7fc058784d",
+        "license": "CC BY-NC-ND 4.0 (stop-use for adoption; citation only)"
+      },
+      "target_42i": ["exp/witness-asymmetry", "exp/numeric-shadow"],
+      "probe": "Does a #P counting wall bridge to a sharp 42i statement about deciding vs counting witnesses, given the source author explicitly disclaims checking it?"
+    }
+  ]
+}

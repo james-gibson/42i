@@ -22,6 +22,19 @@ pinned commits, axioms and independent checks. 42i's own experiment record
 remains 118/118 routes measured with **0 content-layer transfers**; no
 external proof is presented as a derivation from the 42i coordinate.
 
+**Purpose of statement bridges.** Where an external result has a checkable Lean
+statement, a *statement bridge* checks equivalence between that statement and
+a formulation in 42i notation. The point is less to prove their mathematics
+than to **use the mathematics they observed to try to break 42i**: each bridge
+names a 42i invariant it probes (`no_lift`, `lattice_floor`, `guard_fires`,
+`det_vacuous`, `no_uniform_gap`, `day-one-point`, the falsifier/phase slots).
+A bridge that leaves the invariant intact is a negative control, not a new
+verified result; one that breaks a 42i statement requires a dated retraction
+or amendment under the ledger's append-only contract. No priority claim is
+made over externally established results. Candidate bridges and the 42i
+invariant each one probes are listed in
+[`references/statement-bridges.json`](references/statement-bridges.json).
+
 | External anchor | Attribution | Pin / receipt | Role for 42i |
 |---|---|---|---|
 | RH and GRH for Dirichlet L-functions | Levent Alpöge, Luke Sernau et al. | `github.com/lsernau/grh-lean` @ `72fead1`; Lean 4.35.0, Mathlib `56a00585`; axioms `[propext, Classical.choice, Quot.sound]`; independently kernel-replayed | External content side of `H_bridge`; imported into this ledger as `lean-claim:ac2d64564163e52c` in `0.42.424202612290418` / `0.42.424202612290429`, explicitly an imported external proof, not a fresh 42i derivation. |
