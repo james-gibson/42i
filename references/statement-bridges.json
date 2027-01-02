@@ -385,6 +385,35 @@
         "exp/address-ring:no_lift (universal reading)"
       ],
       "verification": "compiled in lean-42i @05f4868 on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; shared Langlands apparatus deduplicated against OAI/StrongArtin.lean and OAI/GRH.lean; git apply --check clean on public lean-42i main @0d32510"
+    },
+    {
+      "conditional_probe": "FortyTwoI.Bridge.hassequel_probe_analytic_law / FortyTwoI.Bridge.analytic_law_probe_critical_zeros",
+      "equivalence_checked": true,
+      "external": {
+        "challenge": "lean/ComparatorChallenges/HasseWeil.lean",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil",
+        "family": "389",
+        "history": "https://github.com/openai/math/blob/main/history.md#december-31-2026",
+        "license_code": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "id": "oai-389-hasse-weil",
+      "lean_bridge": "FortyTwoI.Bridge.hasse_weil_statement_bridge",
+      "ledger_versions": [
+        "0.42.424202701021508",
+        "0.42.424202701021509"
+      ],
+      "patch": "skillz/patches/statement-bridges/0016-*.patch",
+      "probe": "Granting Hasse-Weil as an unproven 42i slot, hasse_weil_probe_analytic_law extracts AnalyticLaw; analytic_law_probe_critical_zeros extracts that every zero of the completed L-function lies on Re s = (m+1)/2.",
+      "public_commit": "996fd2de098d32c17a105c85a4b6d706e346b19f",
+      "status": "published",
+      "target_42i": [
+        "H_bridge",
+        "exp/named-factor",
+        "exp/address-ring:no_lift (universal reading)"
+      ],
+      "verification": "compiled in lean-42i @996fd2d on Lean 4.36.0, Mathlib fc4f59e5, zero sorry, axioms [propext, Classical.choice, Quot.sound]; git apply --check clean on public lean-42i main @05f4868"
     }
   ],
   "generated": "2027-01-02",
@@ -549,9 +578,25 @@
       "lean_bridge": "FortyTwoI.Bridge.global_langlands_group_statement_bridge / global_langlands_group_probe_correspondence",
       "ledger_action": "Published negative-control receipts 0.42.424202701021501 and 0.42.424202701021502 pinned to public lean-42i @05f4868; finite 42i theorems survive, no dated retraction.",
       "patch": "skillz/patches/statement-bridges/0015-bridge-OAI-389-spine-global-Langlands-group-statement-bridge.patch"
+    },
+    {
+      "external": {
+        "challenge": "lean/ComparatorChallenges/HasseWeil.lean",
+        "citation": "@misc{OAI:The-arithmetic-tensor-curve-December-30-2026, author={{OpenAI}}, year={2026}}",
+        "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+        "declaration": "OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil",
+        "family": "389",
+        "license": "Apache-2.0",
+        "repo": "https://github.com/openai/math"
+      },
+      "falsifier_target": "H_bridge, exp/named-factor, exp/address-ring:no_lift (universal reading)",
+      "inversion_claim": "For every smooth proper pure-dimension variety over a number field the completed L-function obeys AnalyticLaw: functional equation, prescribed poles only at m/2 and m/2+1, and every zero on Re s = (m+1)/2. Restated as an unproven 42i slot with Iff.rfl bridge and conditional zero-location probe; no upstream proof is imported.",
+      "lean_bridge": "FortyTwoI.Bridge.hasse_weil_statement_bridge / analytic_law_probe_critical_zeros",
+      "ledger_action": "Published negative-control receipts 0.42.424202701021508 and 0.42.424202701021509 pinned to public lean-42i @996fd2d; finite 42i theorems survive, no dated retraction.",
+      "patch": "skillz/patches/statement-bridges/0016-bridge-OAI-389-spine-Hasse-Weil-statement-bridge-and-zero-location-probe.patch"
     }
   ],
   "purpose": "Candidate statement bridges: check equivalence between an externally observed Lean statement and a formulation in 42i notation, in order to use that mathematics to try to break 42i invariants. Not proofs of the external results, not verified 42i records, and no priority claim over external work.",
   "schema": 1,
-  "status_note": "Twenty-five negative-control receipts 0.42.424202701020811..021502 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8 (tag 384-erh-bridge-pin), 01804e8, 7983c03, 0d32510, 05f4868; 15 patches 0001..0015; 10 inversions in james-gibson/42i/references/statement-bridges.json. Family 389 spine now has 5 published declarations (GRH, strongArtin, langlandsFunctoriality, generalizedRamanujan, globalLanglandsGroup) plus Papers I/IX; remaining 389 spine: galoisReciprocity, Hasse.hasseWeil, GaloisTheory.blochKato. Remaining uncovered families: 379, 380, 381, 382, 383, 386, 390."
+  "status_note": "Twenty-seven negative-control receipts 0.42.424202701020811..021509 pinned to public lean-42i commits 8a85fef, 2a39b1f, 6597d03, f5e6914, 62a13d8 (tag 384-erh-bridge-pin), 01804e8, 7983c03, 0d32510, 05f4868, 996fd2d; 16 patches 0001..0016; 11 inversions in james-gibson/42i/references/statement-bridges.json. Family 389 spine now has 6 published declarations (GRH, strongArtin, langlandsFunctoriality, generalizedRamanujan, globalLanglandsGroup, hasseWeil) plus Papers I/IX; remaining 389 spine: galoisReciprocity, GaloisTheory.blochKato. Remaining uncovered families: 379, 380, 381, 382, 383, 386, 390."
 }

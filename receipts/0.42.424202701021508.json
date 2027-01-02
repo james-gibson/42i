@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "996fd2de098d32c17a105c85a4b6d706e346b19f",
+    "path": "FortyTwoI/CheckHasseWeilBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:38:08.224Z",
+    "command": "lake env lean FortyTwoI/CheckHasseWeilBridge.lean  # #check @FortyTwoI.Bridge.hasse_weil_statement_bridge; #print axioms FortyTwoI.Bridge.hasse_weil_statement_bridge"
+  },
+  "falsifier_target": [
+    "H_bridge",
+    "exp/named-factor",
+    "exp/address-ring:no_lift (universal reading)"
+  ],
+  "external_anchor": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/HasseWeil.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil",
+  "id": "0.42.424202701021508",
+  "verdict": "statement-bridge",
+  "title": "Statement bridge: OAI family 389 spine Hasse-Weil ↔ 42i slot",
+  "summary": "Statement identity between adapted openai/math@a2bbc6f family-389 HasseWeil (Apache-2.0, standalone CategoryTheory algebraic-geometry apparatus) and the 42i slot. Test fixture only; NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "theorem": {
+    "name": "FortyTwoI.Bridge.hasse_weil_statement_bridge",
+    "statement": "∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil F ↔ FortyTwoI.Bridge.HasseWeilSlot F\nFortyTwoI.Bridge.hasse_weil_probe_analytic_law : ∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],\n  FortyTwoI.Bridge.HasseWeilSlot F →\n    ∀ (X : OAI.NumberTheory.Langlands.Challenges.Hasse.Variety F) (d : ℕ),\n      OAI.NumberTheory.Langlands.AG.PureDim X.obj.left d →\n        ∀ (m : ℕ),\n          ∃ D α,\n            OAI.NumberTheory.Langlands.Challenges.Hasse.AnalyticLaw m fun v =>\n              OAI.NumberTheory.Langlands.Challenges.Hasse.polynomial (α m v)\nFortyTwoI.Bridge.analytic_law_probe_critical_zeros : ∀ (m : ℕ) (P : OAI.NumberTheory.Langlands.FinPlace ℚ → Multiset ℂ),\n  (OAI.NumberTheory.Langlands.Challenges.Hasse.AnalyticLaw m fun v =>\n      OAI.NumberTheory.Langlands.Challenges.Hasse.polynomial (P v)) →\n    ∃ Λ, ∀ (s : ℂ), 0 < meromorphicOrderAt Λ s → s.re = (↑m + 1) / 2",
+    "statement_sha256": "c80f1ff8c89a4bdeebd73a3e7d6ceb35de6e2cef935898b06fc44264db7081c2"
+  },
+  "statement_scope": "Statement bridge / test fixture only: restates upstream Hasse-Weil as an unproven 42i proposition. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "probe": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/HasseWeil.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil; 42i probe: H_bridge, exp/named-factor, exp/address-ring:no_lift (universal reading)"
+}

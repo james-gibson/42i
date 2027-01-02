@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2027-01-02",
+  "status": "verified",
+  "hypotheses": [],
+  "track": "negative-control",
+  "spec": {
+    "path": "specs/2026-12-05-15aab2a4.md",
+    "sha256": "15aab2a4457d625b46674172a9fcd8e65d2cd238e2a8a5ba093a9c741b188ae6"
+  },
+  "proof": {
+    "repo": "https://github.com/james-gibson/lean-42i",
+    "commit": "996fd2de098d32c17a105c85a4b6d706e346b19f",
+    "path": "FortyTwoI/CheckHasseWeilBridge.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "checks": {
+    "build": "pass",
+    "sorry_scope": "import-closure",
+    "sorry_count": 0,
+    "repo_sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "run_url": "https://github.com/james-gibson/lean-42i/actions",
+    "built_at": "2027-01-02T10:39:08.314Z",
+    "command": "lake env lean FortyTwoI/CheckHasseWeilBridge.lean  # #check @FortyTwoI.Bridge.analytic_law_probe_critical_zeros; #print axioms FortyTwoI.Bridge.analytic_law_probe_critical_zeros",
+    "receipt": "receipts/0.42.424202701021509.json",
+    "receipt_sha256": "5bd8b864404d627cc2304ab279aa8dc14a99666e407be387554f40947be754ea"
+  },
+  "falsifier_target": [
+    "H_bridge",
+    "exp/named-factor",
+    "exp/address-ring:no_lift (universal reading)"
+  ],
+  "external_anchor": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/HasseWeil.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil",
+  "id": "0.42.424202701021509",
+  "verdict": "ledger-inversion",
+  "title": "Adversarial probe: Hasse-Weil AnalyticLaw → all completed-L zeros on critical line",
+  "summary": "Conditional zero-location consequence extracted from the family-389 Hasse-Weil AnalyticLaw: every zero of the completed L-function lies on Re s = (m+1)/2. Test assertion for a 42i-native copy of the analytic content; NOT a proof of the external theorem and NOT an imported upstream proof.",
+  "theorem": {
+    "name": "FortyTwoI.Bridge.analytic_law_probe_critical_zeros",
+    "statement": "∀ (m : ℕ) (P : OAI.NumberTheory.Langlands.FinPlace ℚ → Multiset ℂ),\n  (OAI.NumberTheory.Langlands.Challenges.Hasse.AnalyticLaw m fun v =>\n      OAI.NumberTheory.Langlands.Challenges.Hasse.polynomial (P v)) →\n    ∃ Λ, ∀ (s : ℂ), 0 < meromorphicOrderAt Λ s → s.re = (↑m + 1) / 2",
+    "statement_sha256": "465fa5a5a7753c6bc7e5c2ae7897aaccfea07b8c062cdfd99217ff4003779d52"
+  },
+  "statement_scope": "Conditional probe only: grants the AnalyticLaw clause as an unproven input and extracts the critical-line zero location. Finite 42i theorems survive; no dated retraction. NOT a proof of the external theorem, NOT an imported upstream proof, NOT a 42i content-layer transfer, NO priority claim.",
+  "probe": "openai/math@a2bbc6f family 389 spine, lean/ComparatorChallenges/HasseWeil.lean (Apache-2.0); OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil; 42i probe: H_bridge, exp/named-factor, exp/address-ring:no_lift (universal reading)",
+  "fingerprint": "3b2d4e0a1edfccd6f13cb9eddaeb3c4158d6967a16e996b1e63018eeb75518ec"
+}
